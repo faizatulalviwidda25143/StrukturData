@@ -2,7 +2,7 @@
 
 ## NAMA KELOPOK (STRUKTUR DATA)
 -Faizatul Alvi Widda (250411100143)
--
+-Rayhan Firdaus Pratama (250411100127)
 -
 
 
