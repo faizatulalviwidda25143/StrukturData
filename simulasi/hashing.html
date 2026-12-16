@@ -1,0 +1,29 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Simulasi Hashing</title><style>:root{--bg:#fbfaf7;--fg:#1d2330;--mut:#5d6675;--ac:#2b6cb0;--hl:#f2b134;--ok:#2f9e6b;--bd:#d8d5cc;--bar:#9db4d1;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#161a22;--fg:#e8e6df;--mut:#9aa3b2;--ac:#4a86c8;--hl:#e0a030;--ok:#2f9e6b;--bd:#333a46;--bar:#46628a}}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:720px;margin:0 auto;padding:20px}
+nav{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}nav a{color:var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.m{color:var(--mut);margin:6px 0}
+button,select,input{font:inherit;padding:6px 10px;border:1px solid var(--bd);border-radius:6px;background:transparent;color:inherit}
+button{cursor:pointer;background:var(--ac);color:#fff;border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:240px;padding-top:24px;margin:12px 0}
+.b{flex:1;background:var(--bar);border-radius:4px 4px 0 0;position:relative;min-height:6px}.b span{position:absolute;top:-21px;width:100%;text-align:center;font-size:13px}
+.h{background:var(--hl)}.o{background:var(--ok)}#msg{min-height:3em}</style><body><nav><a href=sorting.html>Sorting</a><a href=searching.html>Searching</a><a href=hashing.html>Hashing</a><a href=bst.html>Binary Search Tree</a></nav><h1>Simulasi Hashing</h1>
+<style>table{border-collapse:collapse;width:100%;max-width:420px}td{border:1px solid var(--bd);padding:6px 12px}td:first-child{width:60px;color:var(--mut)}tr.h td{background:var(--hl);color:#000}</style>
+<p class=m>Fungsi hash: key mod ukuran tabel. Coba masukkan 15, 22, 8 di tabel ukuran 7 untuk lihat collision.</p>
+<div class=row><label>Ukuran <select id=size><option>5<option selected>7<option>10<option>11</select></label><select id=mode aria-label=Metode><option value=p>Linear Probing<option value=c>Chaining</select><button id=rs>Reset</button></div>
+<div class=row><input id=key type=number placeholder="key" style="width:110px" aria-label=Key><button id=add>Tambah</button><button id=find>Cari</button></div>
+<p id=msg class=m style="min-height:3em"></p><table><tbody id=tb></tbody></table>
+<script>
+let m=7,mode='p',T=[],hl=-1;const $=id=>document.getElementById(id);
+function reset(){m=+$('size').value;mode=$('mode').value;T=Array.from({length:m},()=>mode=='p'?null:[]);hl=-1;$('msg').textContent='Tabel kosong. Masukkan key.';draw()}
+function draw(){$('tb').innerHTML=T.map((v,i)=>`<tr class="${i==hl?'h':''}"><td>${i}</td><td>${mode=='p'?(v===null?'':v):v.join(' → ')}</td></tr>`).join('')}
+function key(){const v=parseInt($('key').value);if(isNaN(v)){$('msg').textContent='Isi key dengan angka bulat.';return null}return v}
+$('add').onclick=()=>{const v=key();if(v===null)return;let i=((v%m)+m)%m,s=`h(${v}) = ${v} mod ${m} = ${i}`;
+if(mode=='p'){let c=0;while(T[i]!==null&&c<m){s+=`. Slot ${i} terisi (${T[i]}), coba slot ${(i+1)%m}`;i=(i+1)%m;c++}if(c==m){$('msg').textContent=s+'. Tabel penuh!';return}T[i]=v}
+else if(T[i].length){s+=`. Collision dengan ${T[i].join(', ')}, disambung di chain`;T[i].push(v)}else T[i].push(v);
+hl=i;$('msg').textContent=s+`. Disimpan di slot ${i}`;draw();$('key').value='';$('key').focus()};
+$('find').onclick=()=>{const v=key();if(v===null)return;let i=((v%m)+m)%m,s=`h(${v}) = ${v} mod ${m} = ${i}`,ok=false;
+if(mode=='p'){let c=0;while(T[i]!==null&&T[i]!==v&&c<m){s+=`. Slot ${i} bukan ${v}, lanjut ke ${(i+1)%m}`;i=(i+1)%m;c++}ok=c<m&&T[i]===v}else ok=T[i].includes(v);
+hl=ok?i:-1;$('msg').textContent=s+(ok?`. Ketemu di slot ${i}`:`. ${v} tidak ditemukan`);draw()};
+$('rs').onclick=reset;$('size').onchange=reset;$('mode').onchange=reset;reset();
+</script>
