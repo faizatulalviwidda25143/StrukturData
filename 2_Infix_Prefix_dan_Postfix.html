@@ -1,0 +1,1464 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2. INFIX PREFIX dan POSTFIX &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '2_Infix_Prefix_dan_Postfix';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="3.1 Sorting" href="3_1_Sorting.html" />
+    <link rel="prev" title="1. STACK" href="1_Stack.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/zoom.png" class="logo__image only-light" alt="My sample book - Home"/>
+    <img src="_static/zoom.png" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome to your Jupyter Book
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_Stack.html"><strong>1. STACK</strong></a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>2. INFIX PREFIX dan POSTFIX</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_1_Sorting.html"><strong>3.1 Sorting</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="3_2_Sorting.html"><strong>3.2 Sorting</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="3_3_Sorting.html"><strong>3.3 Sorting</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="4_Searching.html"><strong>4. Searching</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="5_Hashing.html"><strong>5. Hashing</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="6_Linked_List.html"><strong>6. Linked List</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="7_Tree_Binary_Tree_%26_Parsing.html"><strong>7. Tree, Binary Tree &amp; Parsing</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="8_Graph_dan_Graph_Traversal.html"><strong>8. Graph dan Graph Traversal</strong></a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2F2_Infix_Prefix_dan_Postfix.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/2_Infix_Prefix_dan_Postfix.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>2. INFIX PREFIX dan POSTFIX</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pendahuluan-ekspresi-matematika">1. Pendahuluan Ekspresi Matematika</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pengertian-infix-prefix-dan-postfix">2. Pengertian Infix, Prefix, dan Postfix</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-infix-expression">A. Infix Expression</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-prefix-expression">B. Prefix Expression</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-postfix-expression">C. Postfix Expression</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operator-precedence-prioritas-operator">3. Operator Precedence (Prioritas Operator)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contoh-penerapan">Contoh penerapan</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-dan-contoh-ketiga-notasi">4. Perbandingan dan Contoh Ketiga Notasi</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simulasi-sederhana">Simulasi sederhana</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#konversi-infix-ke-postfix">5. Konversi Infix ke Postfix</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#langkah-langkah-konversi">Langkah-langkah konversi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contoh-manual">Contoh manual</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ilustrasi-proses-stack-pada-konversi-postfix">6. Ilustrasi Proses Stack pada Konversi Postfix</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tracing-ekspresi-a-b-c">Tracing ekspresi <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementasi-program-infix-ke-postfix">7. Implementasi Program Infix ke Postfix</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-alur-program">Penjelasan alur program</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#postfix-evaluation-evaluasi-postfix">8. Postfix Evaluation (Evaluasi Postfix)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#langkah-langkah-evaluasi">Langkah-langkah evaluasi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Contoh manual</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#program-postfix-evaluation">9. Program Postfix Evaluation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Penjelasan alur program</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#konversi-infix-ke-prefix">10. Konversi Infix ke Prefix</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contoh">Contoh</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prefix-evaluation-evaluasi-prefix">11. Prefix Evaluation (Evaluasi Prefix)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#langkah-langkah-evaluasi-prefix">Langkah-langkah evaluasi Prefix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Contoh manual</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#program-infix-ke-prefix-evaluasi-prefix-dan-kesimpulan">12. Program Infix ke Prefix, Evaluasi Prefix, dan Kesimpulan</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-program-infix-ke-prefix">A. Program Infix ke Prefix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-program-evaluasi-prefix">B. Program Evaluasi Prefix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-kesimpulan">C. Kesimpulan</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="infix-prefix-dan-postfix">
+<h1><strong>2. INFIX PREFIX dan POSTFIX</strong><a class="headerlink" href="#infix-prefix-dan-postfix" title="Link to this heading">#</a></h1>
+<hr class="docutils" />
+<section id="pendahuluan-ekspresi-matematika">
+<h2>1. Pendahuluan Ekspresi Matematika<a class="headerlink" href="#pendahuluan-ekspresi-matematika" title="Link to this heading">#</a></h2>
+<p>Ekspresi matematika adalah susunan nilai atau simbol yang dihubungkan oleh operator untuk menghasilkan suatu nilai. Dalam pemrograman, ekspresi digunakan untuk melakukan perhitungan, membandingkan nilai, dan menentukan hasil dari suatu proses.</p>
+<p>Sebuah ekspresi umumnya terdiri dari dua bagian penting:</p>
+<ul class="simple">
+<li><p><strong>Operand</strong>, yaitu nilai atau data yang dikenai operasi. Contohnya angka <code class="docutils literal notranslate"><span class="pre">5</span></code>, <code class="docutils literal notranslate"><span class="pre">10</span></code>, atau variabel <code class="docutils literal notranslate"><span class="pre">A</span></code> dan <code class="docutils literal notranslate"><span class="pre">B</span></code>.</p></li>
+<li><p><strong>Operator</strong>, yaitu simbol yang menunjukkan operasi yang dilakukan. Contohnya <code class="docutils literal notranslate"><span class="pre">+</span></code> untuk penjumlahan, <code class="docutils literal notranslate"><span class="pre">-</span></code> untuk pengurangan, <code class="docutils literal notranslate"><span class="pre">*</span></code> untuk perkalian, dan <code class="docutils literal notranslate"><span class="pre">/</span></code> untuk pembagian.</p></li>
+</ul>
+<p>Ekspresi yang sama dapat ditulis dalam beberapa bentuk notasi. Tiga bentuk yang dipelajari pada materi ini adalah Infix, Prefix, dan Postfix. Perbedaannya terletak pada posisi operator terhadap operand.</p>
+<p>Dalam kehidupan sehari-hari, manusia lebih sering menggunakan bentuk Infix. Namun, komputer dapat memproses bentuk Prefix atau Postfix dengan bantuan Stack sehingga urutan operasi menjadi lebih jelas.</p>
+<p><strong>Contoh ekspresi:</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code> dan <code class="docutils literal notranslate"><span class="pre">B</span></code> merupakan operand.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">+</span></code> merupakan operator.</p></li>
+<li><p>Hasil operasi adalah penjumlahan nilai A dan B.</p></li>
+</ul>
+<p>Dengan memahami bagian-bagian tersebut, kita dapat mempelajari bagaimana ekspresi ditulis, dikonversi, dan dievaluasi oleh program.</p>
+</section>
+<section id="pengertian-infix-prefix-dan-postfix">
+<h2>2. Pengertian Infix, Prefix, dan Postfix<a class="headerlink" href="#pengertian-infix-prefix-dan-postfix" title="Link to this heading">#</a></h2>
+<section id="a-infix-expression">
+<h3>A. Infix Expression<a class="headerlink" href="#a-infix-expression" title="Link to this heading">#</a></h3>
+<p>Infix adalah bentuk penulisan ekspresi yang menempatkan operator di antara dua operand. Bentuk ini paling umum digunakan dalam perhitungan matematika sehari-hari.</p>
+<p>Contoh: <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span></code> atau <code class="docutils literal notranslate"><span class="pre">(A</span> <span class="pre">+</span> <span class="pre">B)</span> <span class="pre">*</span> <span class="pre">C</span></code>.</p>
+<p>Kelebihannya adalah mudah dibaca manusia. Namun, pada ekspresi yang lebih panjang, tanda kurung dan aturan prioritas operator perlu diperhatikan agar urutan perhitungan tidak salah.</p>
+</section>
+<section id="b-prefix-expression">
+<h3>B. Prefix Expression<a class="headerlink" href="#b-prefix-expression" title="Link to this heading">#</a></h3>
+<p>Prefix adalah bentuk penulisan ekspresi yang menempatkan operator sebelum operand. Notasi ini juga dikenal sebagai <em>Polish Notation</em>.</p>
+<p>Contoh: <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">A</span> <span class="pre">B</span></code> berarti A ditambah B. Contoh lainnya <code class="docutils literal notranslate"><span class="pre">*</span> <span class="pre">+</span> <span class="pre">A</span> <span class="pre">B</span> <span class="pre">C</span></code> berarti hasil A + B dikalikan C.</p>
+<p>Prefix tidak memerlukan tanda kurung untuk menunjukkan urutan operasi apabila susunan ekspresinya sudah benar.</p>
+</section>
+<section id="c-postfix-expression">
+<h3>C. Postfix Expression<a class="headerlink" href="#c-postfix-expression" title="Link to this heading">#</a></h3>
+<p>Postfix adalah bentuk penulisan ekspresi yang menempatkan operator setelah operand. Notasi ini juga dikenal sebagai <em>Reverse Polish Notation</em>.</p>
+<p>Contoh: <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">B</span> <span class="pre">+</span></code> berarti A ditambah B. Contoh lainnya <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">B</span> <span class="pre">+</span> <span class="pre">C</span> <span class="pre">*</span></code> berarti hasil A + B dikalikan C.</p>
+<p>Postfix dapat dievaluasi dengan Stack karena operand dimasukkan terlebih dahulu, kemudian operator mengambil operand yang diperlukan.</p>
+<p><img alt="Perbandingan notasi" src="data:image/png;base64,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Ehoaqnvuucd6n5aWpj/++KMEIwKAK0/2TkZXCkcHLXedt0pCZGSk2w5gF1ucQFFLSkqSl5eXUlJSSjoU4IpG0vwCyszM1JAhQ0o6jAL54IMPVLp0aaeyCRMmaNasWS51x44d63JRj4yM1OjRo4sxQgBAUUhPT9ecOXOs9zfccINCQkKUmJholV3sQ7Tk9gurS01UVJTT+z179pRQJACKWkpKinr16qWaNWsqODhYpUqVUnR0tB5++GGtXLmypMO7oCZOnKihQ4dq9erVJR0KUORSUlI0dOhQt8+LAQBc/HxKOoArzRdffKFBgwY5jVd6vv7zn/+oS5cuudapUKFCoeYdHh6u//f//p969OjhVP7AAw9o3bp1VkJ969atGjhwoFMdLy8vffzxxwoJCSnUsgEAF86CBQt07NgxSZKvr6/atm0r6VyPc8cXot99951GjRpVUiFeUdLS0pze+/n5lVAkAIpKWlqaevbsqenTp0uSQkJCVKdOHWVmZmrLli1677339P7776tv375688035e3tXcIRF7+JEydq0aJFioyMVGxsbEmHg0tElSpVFB0drbCwsJIOJVcpKSkaNmyYkpOT1blz55IOBwBQQCTNLzBjjJ5//nl9//33RTbPhg0b6s477yyy+eV077336ssvv9SMGTOsst27d+uxxx7TJ598Yg3LkvMGv2/fvmrTpk2xxQUAKDrZe5EnJiZaX3jecMMNGjRokCRp8+bNWr9+verXr18iMV5Jcg7HUrdu3RKKBEBRyMjI0I033qjFixerdOnSGj16tO655x75+/tLkk6ePKn33ntPgwcP1tixY3Xo0CFNnjy5hKMGLk4jR47UyJEjSzoMAMBljuFZSsDMmTO1ZMmSkg6jQN5//32VLVvWqezTTz/VjBkz9P/+3//T4sWLnabVqlVLr7766oUMEQBQSMYYpy9Gr7/+euv/jRs3VuXKla33/MS4+K1cuVJffvml9b5hw4Z8UQFc4oYPH67FixcrICBA8+fPV+/eva2EuSQFBwdrwIABmj59ury8vPT5559r0qRJJRgxAADAlY2k+QVSo0YNp/eDBw8uoUgKp3LlynrnnXdcyh944AE999xzTmU2m00TJkxQUFDQhQoPAHAeli1bpt27d1vvb7jhBuv/Xl5eTg9zvtjHNb8UGWN04sQJrV69Wi+99JKSkpJ09uxZSVJAQIDGjRtXwhECOB/Hjh3TG2+8IUkaOHCgmjRp4rHuzTffbA2LOHz4cGVlZTlNz/7choULF6p9+/YqW7asgoODdc0112jq1Km5xrJjxw49+uijio6OVlBQkEJDQ9WsWTO9++67ysjIcKmfkpIiLy8vRUZGSpI++ugjNWvWTKGhofLy8tKRI0ckSampqRo1apTatm2riIgI+fv7q0yZMmrZsqU+/PBDl/VwzHfRokWSpF69ejk9l2Lo0KEu23DYsGFq3LixgoODFRISotjYWL300ks6fvy423V1PEQyJSVFa9asUbdu3VS5cmV5e3vrzTffzHU7ufPll18qMTFRoaGhCg0NVdu2bTVv3rxc26xdu1b33XefoqKiFBAQoNKlSyspKUmff/652/oTJ06Ul5eXkpKSlJGRodGjR1vrnP05U2vXrtWwYcPUokULVatWTX5+fipfvrw6dOigr776KteY9u7dqwcffFDh4eEKCAhQrVq1NGjQIJdfDWd36tQpTZ06VXfffbfq16+v0NBQBQUFqW7dunriiSfO67kby5cv180336wyZcooJCRETZo00Ycffphrm8I+CHT+/Pl67LHHFBcXpwoVKsjf31/Vq1fXXXfd5fF5AjkfCDt//ny1a9dOpUuXts47d78i9/Ly0rBhwyRJkyZNcjq+k5KSrHp79+7VO++8o44dO6pmzZoKDAxUaGioEhISNGbMGJ05cybXbTB06FD9+++/euyxxxQVFSU/Pz+noWAKs875cb7n5KpVq3TbbbepQoUKCgwMVGxsrN59912Xa0V2Bw8e1HPPPaeYmBiFhIQoODhYsbGxGjlypNvjN+e+++abb5SUlKSyZcvKy8vLepZCUeyDEydO6Nlnn1WNGjXk7++vatWqqW/fvjp8+LDH9dm8ebO6d+9ubYMGDRrotddeU2Zmpsc2AC4wgwIZMmSIkeT0Sk5OdqozYcIElzqDBw82tWvXdir76aefcp3vhAkTXJafnJzsUm/IkCEFXo/U1FSX+eTncOjSpYvbdtlfTz75ZIHjAQCUnOeee866hleuXNlkZWU5TZ88ebI13cvLy+zevbuEIs1d9s+i1NTUkg7H4u4zPj+v+Ph48/vvv5d0+ADO05QpU4wk4+3tbfbt25dn/eXLl1vXgSVLljhNc5S/9tprxmazmbCwMNO0aVNTpUoVa9qzzz7rdr7ff/+9CQ4ONpJMYGCgiYmJMZGRkcbLy8tIMh06dDBnzpxxarNw4UIjyURERJiHH37YSDJVq1Y18fHxpmzZsubw4cPGGGN69+5tJJmgoCBTq1YtEx8fbyIjI62Yunbt6jTflStXmsTERBMaGmokmdq1a5vExETr9dFHH1l1d+zYYd1H2Ww2ExMTY2JiYozNZjOSTHR0tNm5c6fL+kZERBhJZtiwYcbf398EBQWZJk2amFq1apk333wzz/2Q/X5pzJgxRpIpX768adq0qSlXrpw1bdy4cW7bjx8/3vj4+BhJplSpUqZx48YmPDzcatezZ0+XNo77yFatWplOnToZSSYqKso0bdrUVK9e3ap33XXXGUkmNDTUREdHm6ZNm5qqVata837qqafcxrR161YrBh8fHxMbG2uio6ONJJOQkGC6d+/u9j70559/to7h8PBwc/XVV5t69eqZwMBA62+HLVu25LlNc5oxY4bx9fW1tlHTpk2t+Pr372/tw5yf6Y57Ynf3y7nx9va29mNMTIyJjY01ZcqUMZKMr6+v+eabb1zaZD8OPvjgA+Pl5WXKly9vmjRpYrX18vIyX3zxhVO7xMREU716dSPJVKxY0en47tevn1Xv5ZdfNpJMQECAiYqKMvHx8aZGjRpWrImJiS7nZfZt8Mgjj5iIiAhjs9lMw4YNTePGjc1//vOf81rnvJzvOTlixAgTEBBgnZOOckmme/fuLn+HGmPM0qVLTYUKFYwk4+fnZ+rWrWtq165trV9cXJw5dOiQU5vs++7VV181kkyFChVMfHy8qVy5slm1alWR7IPHH3/cNGzY0NhsNtOgQQNTt25dp7jctf3jjz9MqVKlrOU2adLEREVFGUmmc+fOpnXr1kaSWbhwYYH3D4CiQ9K8gAqbNB8yZIj1B7Pj1bx581znm9+keV6vnPEZU/ik+f79+60PK3evunXrmlOnThV0swIASlD9+vWt63iPHj1cph84cMC6EcotQVDSLpekeXBwsOnfv785cOBASYcOoAj069fPSDIxMTH5qp+VlWUlk19//XWnaY7rhK+vr+nbt685ffq01WbcuHHWtfrHH390ard+/XoTFBRkvL29zWuvveaUxFm9erWpW7eukc519MnOkTT39vY2gYGB5quvvrKmnTlzxmRmZhpjjJk1a5b59ddfrfcOGzduNNdee62RZD7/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cvwSOvuvgi91JbEfJ06cKC8vL/Xs2fOCLROXrsvxvAMuFzwItAi0atVKDz/8sCQpPT1d69ev17hx43Ts2DGnekOHDtWdd97pciOc3X/+8x916dJFWVlZ2rNnj77++mv99ttvTnX27dunSZMm6bHHHstXfH369FHr1q0LuFauypcvn2dP7oYNGxZ6/u+++64WLVqk/fv3W2XTp0/XF198oW7dulllDzzwgMuXBj179tRNN91U6GUDAC49x44d08KFC633119/vfWvY7iwFStW6J9//nEa7uRSkJaW5vTez8+vhCIBUNRSUlI0adIkLV68WHv37pXNZlN4eLjatm2rBx54QFdffXVJh3jBTJw4Udu3b1fnzp0VGxtb0uEAAABYSJoXgaioKN15551OZb169VJsbKxOnz5tlaWnp2vatGkaOHCgx3k1bNjQaV5PPvmkWrRo4ZI4/+233/KdNG/WrJlLfIURHBxcJPPxpHz58nrvvfd0++23O5X37dtXSUlJqlixoj788EPNmTPHaXq1atX05ptvFltcAICL0+zZs5Weni7p3Hjgji+IExISVLZsWR06dEjGGM2YMcPtL5cuZjmHY6lbt24JRQKgqKSlpalnz56aPn26JCkkJER16tRRZmamtmzZovfee0/vv/+++vbtqzfffNN6PsPlbOLEiVq0aJEiIyNJmgMAgIsKw7MUk+joaN16660u5atWrSrQfLy8vNzO58iRI4UN7aJ222236a677nIqO3jwoB5++GHt3LlTAwYMcGnz4YcfKiws7EKFCAC4SHz77bfW/1u1aqWAgABJks1mU7t27dzWuxSsXLlSX375pfW+YcOGql+/fglGBOB8ZWRk6MYbb9T06dNVunRpffjhhzp48KBWrVqlP//8UwcOHNDo0aPl5+ensWPHqkePHiUdMgAAwBWNpHkxioiIcCk7fPhwgecTGBjoUhYeHl6omC4Fb7/9tqpUqeJU9vXXX6t169YuQ948+OCD1s/xAQBXjrNnz2r27NnW++zjmOd8n5KSclE/C8QYoxMnTmj16tV66aWXlJSUpLNnz0qSAgICNG7cuBKOEMD5Gj58uBYvXqyAgADNnz9fvXv3lr+/vzU9ODhYAwYM0PTp0+Xl5aXPP/9ckyZNKsGIAQAArmwkzYvRjh07XMrKlClT4PksX77cpSwhIaFQMV0KypYtq/Hjx7uUp6amOr2PiIjQ6NGjL1RYAICLSM5EeM4vULO/z5lgL2lt2rSxHkrm5eUlm82mUqVKKS4uTkOGDNHx48clSfHx8Vq4cKFatGhRwhEDOB/Hjh3TG2+8IUkaOHCgmjRp4rHuzTffbPUyHz58uLKyspymO64b27dv18KFC9W+fXuVLVtWwcHBuuaaazR16tRcY9mxY4ceffRRRUdHKygoSKGhoWrWrJneffddZWRkuNR3PBja8VDojz76SM2aNVNoaKi8vLysX7+mpqZq1KhRatu2rSIiIuTv768yZcqoZcuW+vDDD13WwzHfRYsWSTo3tGX266LjuRTZt+GwYcPUuHFjBQcHKyQkRLGxsXrppZesa2ZOkZGR8vLyUkpKitasWaNu3bqpcuXK8vb2LtTQjl9++aUSExMVGhqq0NBQtW3bVvPmzcu1zdq1a3XfffcpKipKAQEBKl26tJKSkvT555+7re94gGRSUpIyMjI0evRoa51Lly7tNN9hw4apRYsWqlatmvz8/FS+fHl16NBBX331Va4x7d27Vw8++KDCw8MVEBCgWrVqadCgQS7P0sju1KlTmjp1qu6++27Vr19foaGhCgoKUt26dfXEE08U+mHVS5cuVbdu3VS1alX5+fkpLCxMtWrVUpcuXTweywcPHtRzzz2nmJgYhYSEKDg4WLGxsRo5cmSu6+BwIfajJ47jPikpyWOdpKQk67jNbujQodbDRc+cOaMhQ4aoTp06CgwMVEREhJ599lmdOnVKkpSVlaWxY8cqNjZWwcHBqlChgnr16qUDBw4UKF6HM2fO6I033lBCQoJCQ0MVGBiounXr6umnn/Y4T8d6TJw4UampqbrnnntUpUoVBQQEqG7duhoxYoTOnDnjcZknTpzQyJEjFR8fr7CwMGuZAwcO1KFDh9y2yX59XLRokTp16qQKFSrIZrNZvzo8cuSIPv74Y91+++2qU6eOdT1p3LixXnzxRY+dLLJv/7Nnz2rkyJGqV6+eAgICVLFiRd17773auXOnx/UpzHkH4CJgUCBDhgwxkpxeycnJLvU2bdpkAgICXOq+8sorVp3k5GSX6UOGDDHGGJOVlWV27dplXn/9dWOz2ZzqVK1a1Zw6dcptfK1bt3aZZ14vxzKzW7hwYYHn4+lwchfThAkT8tzW7raP4+Xl5WV++umnPOcBACi47J8BERERJR2OW4888ogV41VXXeW2TkxMjFXnjjvuuMAR/h93fzvk9goODjb9+/c3Bw4cKLGYARSdKVOmGEnG29vb7Nu3L8/6y5cvt64HS5YscZrmKH/ttdeMzWYzYWFhpmnTpqZKlSrWtGeffdbtfL///nsTHBxsJJnAwEATExNjIiMjjZeXl5FkOnToYM6cOePUxvF5EBERYR5++GHrXiQ+Pt6ULVvWHD582BhjTO/evY0kExQUZGrVqmXi4+NNZGSkFVPXrl2d5rty5UqTmJhoQkNDjSRTu3Ztk5iYaL0++ugjq+6OHTtM7dq1jSRjs9lMTEyMiYmJse6RoqOjzc6dO13WNyIiwkgyw4YNM/7+/iYoKMg0adLE1KpVy7z55pt57ofU1FQr/jFjxhhJpnz58qZp06amXLly1rRx48a5bT9+/Hjj4+NjJJlSpUqZxo0bm/DwcKtdz549XdpMmDDBSDKtWrUynTp1MpJMVFSUadq0qalevbpV77rrrjOSTGhoqImOjjZNmzY1VatWteb91FNPuY1p69atVgw+Pj4mNjbWREdHG0kmISHBdO/e3e292s8//2wdw+Hh4ebqq6829erVM4GBgUaSqVy5stmyZUue2zS7mTNnOm2fRo0amUaNGpkyZcoYSaZx48YubZYuXWoqVKhgJBk/Pz9Tt25dU7t2bePt7W0kmbi4OHPo0CGnNiW5H3PmCRznU+vWrT1uF8e988KFC53KHX9LdO/e3bRo0cLYbDbTsGFDU6tWLesc7tixo8nKyjJdunQxkkydOnVM/fr1re0TExNjTp8+7XHZ7hw+fNgkJCRY6xsdHW3i4uKMr6+vte///PNPj+sxePBgU6ZMGePr62vi4uKsc1mSSUpKcpvX2Lx5s6lZs6Z1nNasWdPUr1/fWmZkZKRJTU11aeeY78iRI43NZjOlS5c2TZs2NVdddZX55ptvjDHGfPrpp0aS8fX1NdWrVzdNmzY1tWvXNn5+ftb6/fvvvy7zdmz/u+66y7Rt29bavg0bNrTiql69utu2hT3vAJQ8kuYF5O7Gt1WrVmbKlClmypQpZtKkSWbgwIEmLCzMpZ6fn5/TxT23pLCnV0REhPnrr788xnc5Jc2PHDli/VGU89W7d+882wMACudSSJpXq1bNivGBBx5wW+epp56y6oSGhrokgy6UnH87hIeHm5o1a1qvGjVqmIoVK7p8SR4QEGBGjhxpsrKySiRuAEWjX79+VsIqP7Kysqxk8uuvv+40zXF98PX1NX379rUSYFlZWWbcuHHWdeTHH390ard+/XoTFBRkvL29zWuvveZ0PVy9erWpW7euleDKzvF54O3tbQIDA81XX31lTTtz5ozJzMw0xhgza9Ys8+uvv1rvHTZu3GiuvfZaI8l8/vnnLuvquE/I7d4gMTHRSqJmT8xu2rTJNGjQwGMS0pE09/b2Nvfdd585ceKENS0tLc3j8hyyJ1t9fX3Nf//7X5ORkWGMMebs2bPm+eeft6atXbvWqe2CBQuMzWYzwcHB5qOPPnLaLikpKdaXHB988IFTO0ey1dvb25QvX94sXrzYbczTp083q1atcol5xYoVpk6dOkaS+fXXX12mX3PNNUaSiY+Pd/qiYenSpaZixYpW8i/n/ti+fbuZOnWqOXr0qFP58ePHrc+4Dh06eNiS7jVq1MhIMgMHDnRJ5K5bt868//77TmX79u0zlSpVMtK5LwWOHTtmTUtNTbWOs7vvvtupXUnux+JImvv6+pr69eubzZs3W9Pmz59v7bvbb7/dhIeHm2XLllnTV61aZX0ZkXO75uXuu++2EsIrVqywyvfs2WNatWplJY9z7kPHevj6+poWLVqY3bt3W9N+/fVX6wuL5557zqndqVOnTL169Ywkc++99zp90XjgwAFzyy23GEkmMTHRJVbHfvb29jbPP/+8SU9Pd5qvMcasWbPGzJgxw+UacPDgQfPQQw8ZSebBBx90mXf27V+7dm2nLwp27NhhxZxzfYwp/HkHoOSRNC+ggvYWy/4aOXKk07wKmjQfOHCgxx7mDpdT0vyXX35xSSA4XvXq1ctzWwAA3HPczBXV60JbtmyZ0/KzJ3Gymz9/vlO9OXPmXOBIz8n5t0POG2GH48ePm5kzZ5oWLVo41X/88ccvbMAAilTnzp2NJNO5c+d8t4mNjTWSzJNPPulU7rguNGzY0O0Xao77izZt2jiVd+vWzUgyL774otvlrVq1ynh5eZnQ0FCnv7Gz3xOMGjUq3/Fnt3nzZiPJ3HDDDS7T8kqap6SkGOlcD/MNGza4TP/zzz+tXraLFi1ymuZImjdq1MhKkhZE9mRrp06d3NZxxN+rVy+nckfP3I8//thtu++++85I53rYZ5f983n69OkFjtkYY+bNm2ckmT59+jiVO7alt7e3217hU6dOLdC9WnaOLzb27NmT7zb+/v5Gkjly5Ei+6j/zzDNGkunRo4fb6bt27TIhISHGZrM5JSZLcj8WR9Lcy8vLKSHucMcdd+T6d5Fj+916660el53Ttm3bPH4RZ8y5LzKCgoKMJDNp0iS36+Hn52d27drl0taxjUqVKmWOHz9ulb/77rtGOtcLPeeXcMYYc+LECavjRM4vhvLaz/lRrVo1Exwc7HLNyP633O+//+7S7uuvvzaS6y8kivO8A1D8fIRi5+/vr+HDh+upp546r/m89tprCg0N1aBBgwrUrk+fPmrdurXH6Q0bNszXfMqXL6+33367QMsurLS0NPXs2dNl/EOHDRs26IUXXtCoUaMuSDwAgIvHd999Z/3fx8dH1113ndt6LVq0UHBwsE6ePGm1u5gfHh0SEqJOnTrpxhtvVI8ePTR58mRJ0ptvvqmOHTuqffv2JRwhgMJwjLkdEhKS7zbBwcGSzo3l7U6/fv3k5eXltnzSpElavHix0tLSFBQUpPT0dH3//feSpAcffNDt/GJjYxUZGanU1FStXLlS1157rUud5OTkXGM+cuSIpk2bpt9++0179uzRqVOnZIyxpq9atSrX9u44nkdx/fXXq27dui7TY2Ji1L59e82dO1dz5sxRq1atXOrce++98vb2LvCys3v00Ufdlvfr10+LFi3SnDlzrLJ//vlHf/zxh4KCgnT33Xe7bdexY0f5+vpq8+bN2r17t8LDw52mh4aG6rbbbss1pr1792rKlClatmyZ9u/fr9OnT0uSNU50zu3t2JY33nijatas6TK/Ll26qEqVKh7HJzfGaN68eZo1a5a2bNmiY8eOWfdqmzdvliStXr3a5cHcnlx11VXavHmzpk2b5vG4zO7LL7+U5PkYDg8Pt54FsnjxYt11110udS70fiwOsbGxatq0qUv51VdfrWnTpqlMmTK6/fbb3U6XpK1bt+Z7WT/++KOysrJUv359dejQwWV6xYoVdc8992j8+PGaM2eO9TyG7G6//Xa32+Wuu+7Sk08+qcOHD+vXX3+1/j5z7Of7779fNpvrI/iCg4PVvn17TZgwQSkpKW6vVT179sx1vTIyMjRjxgzNnz9fqampOnnypHUsHzt2TCdPntTmzZvdXnMaN26s5s2bu5Q7ynJu3/M97wCULJLmxcDx4Jt69eqpTZs26tWrl6pVq5avtv/5z3/UpUsXHTp0SHPmzLH+wJXOPdDjueeeU+XKldWrV698x9OsWTPdeeedBV6PnIKDg4tkPvkxcOBAbdmyJdc6r7/+um6//XZdc801FyQmALhchIaGuv3D3eHUqVPavXu3pHNJ6YiIiAsVWr5kT5o3b95cYWFhbuv5+/srKSlJP/zwgyRpxowZeuedd9wmmi4mNptNb7/9tmbMmGEl21599VWS5sAlqlSpUpLOPdguvxxf9oWGhrqdXr9+/VzLMzMztWXLFjVq1EibN2/WqVOnZLPZdMcdd3hc5sGDByWdSxbmVL58eVWoUMFj25SUFHXt2tWahzv//vuvx2mebNy4UVLunXxiYmI0d+5c/fXXX26n16tXr8DLzSmv7b1nzx4dO3ZMoaGhWrNmjTW9bdu2Hufp+Cz6559/XJKKderUyTXRP23aNPXu3ds6TtzJub0d28fTunh7eys6Otpt8u748ePq3LmzFixY4HF57paZm6effloPPvigHnroIY0ZM0YdOnRQYmKikpKSVLlyZae6J0+e1LZt2yRJAwYMkI+P+zTGpk2bJLk/hqULvx+Lg6e/3xznp6fpFStWlFSw65Dj/GvQoIHHOjExMZLk8fzztM39/PxUq1YtLVu2TBs3brSS5n/++ackadSoURo3bpzbtjt27JDkeT/nds7v3r1bHTt2dNq/7ng6lmvXru22vFKlSpJct+/5nHcASh5J8yKQnJysiRMnFsm8GjZsaCWmH3nkET333HMaOXKkU50nnnhCN998s8qXL18ky7zYLFq0SGPHjnUqCw4OVnJyst59912rLCsrSz179tTq1asVGBh4ocMEgEvW7bff7rYXkkNKSoratGkjSapatWqeX2JeSNu2bdP//vc/6/0vv/yS7yT4rl27tHz5csXHxxdXeEWmTJkyatu2rfUFwaJFi6xeowAuLY7OM/nt4WmMsRKEnjreOBJgOQUFBSkkJEQnTpywvnQ7cuSIpHN/O//66695Lj8tLc2lzNHz3Z1jx45ZCfNu3brpscceU926dRUWFiYfHx9lZWXJ29tbGRkZeS47J8c6OBJS7jgSrI66BYk9vzxt7+xxHT9+XKGhodb2TktLK5btnZqaqh49eig9PV19+/ZVcnKyateurVKlSsnb21vbtm1TzZo1dfbsWad2jmSep3XJuT7ZDRgwQAsWLFCNGjU0YsQIXXvttapUqZL8/f0lST169NCnn37qsszcPPDAAwoLC9Po0aO1fPlybdq0SWPHjpXNZlOHDh30xhtvWD19HdtUkpYuXZrnvN1tU+nC78fi4OnYcPwtlNf07L/+yEtRnH/5Od6yt3Vs97yS2pLnbZ7b+dOzZ0+tWbNGcXFxGjZsmJo0aaLy5cvLz89PktSqVSv9/PPPHo9lT/N21yteOr/zDkDJc39m46IxbNgw1alTx6ns6NGjGj58eAlFVLxOnjypXr16uXyYv/rqq/p//+//ufwUatOmTRo8ePCFDBEAUIKy9zIvifYXUvbeYhkZGRfVlxcA8i8xMVGStH79eu3fvz/P+itXrrSGZXE39IAkj/NJS0uzkjSOHu6OYWGCgoJkzj3TKtdXXkMb5DRr1iwdPHhQCQkJmjJlihITE1WuXDmrN3Bhepg7ONZh3759Huvs3bvXqW5x8LS9s8eVc3vXr18/X9s7KSmpQLFMmzZN6enp6tKli8aOHav4+HiVLl3a6pnuaXs74srtGHS3nTMyMjRlyhRJ536xdeedd+qqq66yEua5LTMv3bp10x9//KEDBw7o22+/1eOPP66KFStqzpw5ateunQ4fPuwUuyP+vLbp0KFD3S6vpPdjfhLXuf164EIrivMvP8db9raO7f7HH3/kuc0L2nFxz549mjdvngIDAzV37lzdfPPNCg8PtxLm0vldr9wp7HkH4OJA0vwi5+vr6/ZDf/z48ZflxfXpp59WamqqU1mbNm30yCOPyNvbW5MmTXLpVf7WW2/pl19+uZBhAgBKyLfffmv932azyd/fP89X9t4/2dtf7LInJKSC/aQawMWjY8eOCg0NVWZmpsfhBrJz/OKyZs2aHn8Zs379erflGzZskHTuJ/+OL95q164tPz8/paWlufydXRQc82zRooXb3pZLlizx2DavXwpFR0dLktauXeuxjmOau/GHi0pe27ty5crWUDqOoWS2bdumU6dOFXksju3tbvx2yfP2dmwfT+uSmZlpDW+S3YEDB3TixAmVLVvW7TAdGRkZWr58eb5i96RcuXK69dZb9cYbb2jDhg0KDw/Xrl27NHPmTElSWFiY9auL3I6FvJT0fnT0Us7tPt4xPvzFoCjOP0/b/OzZs9avbxzLkf5vu5/PfvZk+/btks4N3+LuV/uHDx92ew6cj8KedwAuDiTNLwF33HGHy9hZp06dyvdDMJcuXaqpU6fm+tq1a1dxhF4gP/30k9577z2nspCQEH388cfWH9R16tRxGa4mKytLvXr1umA/iQMAlIx///3X6SfSffr00enTp/N8ZX8Q97p16wr0EKySlHN8yzJlypRQJADOR2hoqPr37y9JeuWVV7RixQqPdWfOnKlJkyZJkgYPHuzxJ//vvPOO23JHwr1ly5ZWgi4oKEidOnWSJI0ZM6ZwK5ELx7BR7sbkNcZo9OjRHts6OsN4SkreeOONks49kNDdmMnr1q3T3LlzneoWh7y2d/aHX9asWVNxcXE6ffq0x3bnI7ftffr0ab399ttu2zlinD17tjX8T3ZfffWV9TwTd8s7duyY2/utTz75JF+/oMiv0qVLW2NSZ4+na9euks4916qwSno/1qpVS9K5Lz7cJc4nT56so0ePFsmyisL1118vm82mDRs2WOdZdgcPHtSnn34qyfP59/XXX7s9Vj///HMdOnRIISEh1q9xpP/bz2+//XaBhvvJD8exvG/fPre9/d94441CDSOVm8KedwAuDiTNLwE2m02DBg1yKX/vvfdyfdhO9nrdu3fP9bVs2bLiCD3fjh8/rt69e7t8eI0aNUqRkZFOZY899phat27tVLZlyxYNHDiwuMMEAJSgmTNnKjMz03qf/eY2Nzlv5C6FIVoyMzO1cOFC672/v/9F90BWAPn3wgsvKDExUadPn1a7du308ccf68yZM9b0kydPasyYMerSpYuMMerWrZt69erlcX5//fWX+vfvb83DGKMPPvhAn3zyiSTp2Wefdao/fPhwBQcH65133tEzzzxjDXvhkJaWpm+++UYPPPBAgdfN0eN5+vTp1oOXpXN/399///36448/PLZ19IZfvHix2yRW69at1aJFC2VlZal79+5OSaetW7eqe/fuMsaodevWatmyZYFjz685c+botddeU1ZWlqRz1+hhw4YpJSVFvr6+GjBggFP90aNHy9vbW4MGDdKoUaNcks1HjhzRZ599pqeffrrAsTi297vvvut0D7d//3516dJFO3fudNsuKSlJzZo1U2Zmpu6++26nTlPLly9X//795evr69IuLCxMjRo1UkZGhvr166fTp09b07788ks9+uijCggIKNA6HDt2TN26ddNPP/3kkqT84YcfrC/ImzRpYpU/++yzqlSpkmbOnKnk5GSXRGx6errmzp1rJV3dKen9WLp0abVo0cIajz77/H766Sc9/vjjbvdBSYmKilL37t0lnRuDfvXq1da0ffv2qVu3bkpLS1OdOnXUrVs3t/Mwxqh79+7WMC6S9Pvvv1vbrF+/fk7D7zzwwAOqV6+eVq1apVtuucVlaLrMzEz98ssvuv/++wvc8a9+/foqV66cdu3apRdffNH6mzIrK0vvvPOO/vvf/xb4WM5LYc87ABcJgwIZMmSIkeT0Sk5OLtS8kpOTXeY1ZMgQt3XT09NNRESES/2BAwc61WvdurVLnfy8vvnmG6f5LFy40KVOREREodbTXUwTJkxwqvPAAw+41LnuuutMVlaW23lu27bNhISEONX38vIyKSkphYoRAPB/sn8GFPbaXxw6d+5sxeXn52dOnDiRr3bp6ekmNDTUatuyZctijtRZzr8dFi5cmGeb0aNHO7Xp1KlT8QcKoFidOHHC3HbbbdZ5HRISYuLi4kyjRo1MYGCg9fdsnz59zNmzZ93Ow9H2tddeMzabzYSFhZn4+HhTpUoVa9pTTz3ltu3cuXNN6dKljSTj4+NjGjRoYJo1a2bq1KljvL293V7zHZ8HeX0W3HXXXdbyo6KiTJMmTUxQUJDx8vIyEyZMsKbl9MsvvxgvLy9rGS1btjStW7d2ulfYsWOHqVWrlpFkbDabadSokYmJiTE2m81IMnXq1DE7d+50mbfj3ik/11x3UlNTrbjHjBljJJkKFSqY+Ph4U65cOWva2LFj3bb/5JNPTEBAgJFk/P39TePGjU1CQoKJioqy1rl169ZObRzbKmd5dhkZGaZly5bW8VKnTh0TFxdnfH19jZ+fnxk/frzHfbZ582ZTuXJl6xiIi4szdevWNZJMQkKC6d69u9t7tdmzZ1vHSFhYmGnSpImpWrWqkWTat29v7rnnHrftPDl8+LC1/QIDA01MTIyJj4834eHhVvm9997r0m7lypWmWrVq1rEQHR1tmjdvburVq2f8/PzcHmcluR/d5Ql+//134+/vb10Drr76anPVVVdZ9R33zjmPW8ffEp5yD3kdO/k9l3M6fPiwSUhIsLZTvXr1rONNkqlUqZL5888/Xdo51mPw4MGmTJkyxs/Pz8TFxZno6Ginv8fS0tJc2qamppoGDRpY9WrUqGGaN29uGjZsaF0rJZnU1FSndp7Ks3OcH47joGnTpqZChQpGkunVq1eht3/25edU2PMOQMmjp/klwtfXV88884xL+TvvvKNDhw6VQERFZ+7cufrggw+cykqVKqWPPvrI4ziHUVFRLj/1NMaoV69eF9XDUwAARePUqVNOPw3OPvRAXnx9fdWuXTvr/W+//ZavX2pdaOnp6Vq6dKl69erl1GvNZrN5fKgZgEtHcHCwvv76a/3000/q0aOHKlSooL/++ktbt25VtWrV9OCDD+qPP/7QuHHjrIdoetK1a1fNnz9f8fHx2rx5s44cOaKEhARNnjzZ4xCO7du3119//aXBgwcrJiZGf//9t1asWKFDhw4pMTFRI0eOdDsEQ35MmjRJI0aMUO3atfXPP/9o+/btatWqlebPn5/rg0UTExM1depUXXPNNTp06JB++eUXLVq0yBp7WJKuuuoqrVixQkOGDFH9+vW1ZcsWbd26VQ0aNNCwYcO0fPlya7zr4vLkk09q+vTpql27tv766y+dOXNGSUlJmjNnjvr27eu2zb333qt169apf//+qlmzprZs2aKVK1fq1KlTateund566y199tlnBY7F29tbs2fP1lNPPaXq1asrNTVVu3fv1s0336zff/9d7du399i2Vq1aWrFihXr37q3y5ctr/fr1Sk9P18CBA7Vw4UKnByJmd8MNN2jevHlq06aNMjIytGHDBpUtW1YjR47UDz/8YD2ENL9KlSqlzz77TD179lRUVJR27dqlVatWKT09Xe3bt9fnn39uDVOUXVxcnNauXauRI0cqISFB+/bt07Jly7R3717FxcXphRde0MqVKz0u92LYj82bN9eiRYuchj4pW7asxo0bpwkTJuR7PhdK6dKltXjxYr3++utq2rSpdu7cqfXr1ysqKkoDBgzQn3/+qZiYGI/tHcdc165dtWfPHqWmpqp27dp66aWXrIdy5hQZGanly5frnXfeUVJSko4cOaJly5bp77//Vt26dTVgwAD98ssvhfoF3gMPPKAvv/xSCQkJOn78uDZu3KjIyEi99957+uijjwo8v/wo7HkHoOR5GZPLo5sBAMAVJyUlRW3atJEkRUREOCUvSsqMGTN06623Wu9HjRrlNFZ5Xj788EOnYQc+/vjjXIc+KEpDhw7VsGHDrPfh4eEuN4lpaWk6cOCA27E03377bfXr16/Y4wRw8XN0KElNTXUZwhAALhZJSUlatGiRJkyYkOsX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AFyqfvjhB509e1aSVKNGDfXr18+a9v333ysrK6ukQiuwcuXK6cEHH9Ts2bNls/3fnzsM0wIAAAAAyAtJ82Jw+vRp7dmzRz/99JOef/551apVS2PGjPFYPzMzU8OGDdNVV12lhx9+WF988YU2b96sQ4cO6ezZszp48KA2bNigTz75RMnJyYqKitK7776bZxzbt29X8+bNdfvtt2vKlCnatGmTjh07poyMDB06dEhbt27VsmXL9Nlnn+mpp55Su3btNHv27KLcFCWqXr16eumll5zKMjMzlZycrDNnzrhtM3z4cK1Zs8apLCYmRkOGDCm2OAHgYpG9N/n111+vtm3bytfXV5J04MAB/fbbbyUVWqE1bdpUCQkJ1vuff/5ZmZmZJRgRAOBSsH37dpcOQJe7nj17euywBFeOYyQyMrLI5unoGJa9MxguDY59t3379pIOBUARIWl+AZw+fVpPPfWURo4c6TLt6NGjat++vYYOHapjx47la3779u1T3759deedd1o9AnM6fvy4rrvuOi1fvvy8Yr/UDRgwQM2bN3cq27Bhg1544QWXuqtWrdJ///tfpzJfX19NmjRJfn5+xRonAJS09PR0zZkzx3p/ww03KCQkRImJiVbZxTpES16ioqKs/2dkZOjAgQMlGI2zpKSkXH9VBeDyk5KSol69eqlmzZoKDg5WqVKlFB0drYcfflgrV64s6fAuqIkTJ2ro0KFavXp1SYeCy9SRI0c0dOhQDR06tKRDAQBcYngQaBFo1aqVHn74YUnnkg7r16/XuHHjXJLgQ4cO1Z133mndvGdlZal79+5auHChyzyTkpJ00003qUKFCtq1a5e+/PJLlz+ip02bpjJlymjcuHEu7d944w1t27bNqaxGjRq64447FBERocDAQB06dEjr16/X77//rrVr17rMo379+poyZYrbdX7ppZe0YcMGp7I+ffqodevWbuvnpl69enrxxRdzrdOsWbMCz1eSvL29NWnSJMXGxjoNazNmzBjdfvvtVkI9PT1dycnJysjIcGo/ePBgxcXFFWrZAHApWbBggfW55evrq7Zt20o61+Pc0dvpu+++06hRo0oqxEJLS0tzes8XoQBKQlpamnr27Knp06dLkkJCQlSnTh1lZmZqy5Yteu+99/T++++rb9++evPNN+Xt7V3CERe/iRMnatGiRYqMjFRsbGxJh4PL0JEjRzRs2DBJInEOACgQkuZFICoqSnfeeadTWa9evRQbG6vTp09bZenp6Zo2bZoGDhwoSXr//fddhkOx2Wz66KOP1LNnT6fygQMHatiwYdYHvsN7772nW2+9VTfccINT+ddff+30PjIyUqtXr1apUqXcrsP27ds1ceJEpwemVaxY0WW9si83Z9K8WbNmHuvnJrflFIU6depoxIgRevLJJ62yrKws9ezZU6tWrVJgYKBeeukl/e9//3NqFxcXx1jmAK4Y2XuRJyYmKiQkRNK5HueDBg2SJG3evFnr169X/fr1SyTGwsjKynL61VWFChVUtmzZEowIwJUoIyNDN954oxYvXqzSpUtr9OjRuueee+Tv7y9JOnnypN577z0NHjxYY8eO1aFDhzR58uQSjhoAAODKxfAsxSQ6Olq33nqrS/mqVasknXvgpLvhWp588kmXhLkkeXl5aejQoercubPLtJyJdEnasmWL0/u4uDiPCXPpXFJ96NChSkpK8ljnUta/f3+1aNHCqWzjxo0aPHiwVqxYoVdffdVpmp+fnyZNmiQfH75XAnD5M8ZoxowZ1vvrr7/e+n/jxo1VuXJl6/233357IUM7b++++67TA7m7detWgtEAuFINHz5cixcvVkBAgObPn6/evXtbCXNJCg4O1oABAzR9+nR5eXnp888/16RJk0owYgAAgCsbSfNiFBER4VJ2+PBhSdJvv/2mnTt3Ok3z8fHRs88+m+s83Y3FvWTJEv39999OZTkfcjZv3jzNnz8/X3Ffjmw2myZOnKjg4GCn8rfeeku33367y7AsQ4cOVUxMzIUMEQBKzLJly7R7927rffZfL3l5ealDhw7W+4t9XPOsrCwdOnRIixcv1v3336/HHnvMmhYREeH2i2YAKE7Hjh3TG2+8Iencr0ebNGnise7NN9+sHj16SDqXaM/KynKa7ngGwvbt27Vw4UK1b99eZcuWVXBwsK655hpNnTo111h27NihRx99VNHR0QoKClJoaKiaNWumd9991+XvYenc+OvZH3T40UcfqVmzZgoNDZWXl5eOHDkiSUpNTdWoUaPUtm1bRUREyN/fX2XKlFHLli314YcfuqyHY76LFi2SdO5Xuo51c3QWyrkNhw0bpsaNGys4OFghISGKjY3VSy+9pOPHj7td1+wPVFyzZo26deumypUry9vbW2+++Wau28mdL7/8UomJiQoNDVVoaKjatm2refPm5dpm7dq1uu+++xQVFaWAgACVLl1aSUlJ+vzzz93Wnzhxory8vJSUlKSMjAyNHj3aWufSpUs7zXfYsGFq0aKFqlWrJj8/P5UvX14dOnTQV199lWtMe/fu1YMPPqjw8HAFBASoVq1aGjRokMtQZtmdOnVKU6dO1d1336369esrNDRUQUFBqlu3rp544gnt2bMn12V6snTpUnXr1k1Vq1aVn5+fwsLCVKtWLXXp0sXjsXzw4EE999xziomJUUhIiIKDgxUbG6uRI0e6rEPPnj2dnmuS/Rhz98DGgsw7L+ezjxy2bNmiu+++W5UrV1ZAQIDq1aunUaNGuZxP+bVv3z4NGDBAdevWVWBgoHX+v/XWW0pPT3fb5nK55jg4niUzceJE7du3Tw8//LCqVasmf39/1ahRQ88995zTaAE5LV++XDfffLPKlCmjkJAQNWnSRB9++GGu2wDAJcygQIYMGWIkOb2Sk5Pd1r3jjjtc6nbr1s3jfBITE/MVQ3h4uEvbiRMnOtVp0KCBSx1JpkaNGua+++4z48aNM8uWLTNnz54t1HZo3bq1y7wnTJiQZ7sJEya4tGvdunWhYoiIiHCZ18KFC3Nt8/bbb7vdLtlfCQkJJiMjo1AxAcCl6LnnnrOugZUrVzZZWVlO0ydPnmxN9/LyMrt37y6hSN1//uT18vb2Nl26dDG7du0qsbg9yb4++fkcBXDpmTJlinUt2rdvX571ly9fbl0XlixZ4jTNUf7aa68Zm81mwsLCTNOmTU2VKlWsac8++6zb+X7//fcmODjYSDKBgYEmJibGREZGGi8vLyPJdOjQwZw5c8apzcKFC40kExERYR5++GEjyVStWtXEx8ebsmXLmsOHDxtjjOndu7eRZIKCgkytWrVMfHy8iYyMtGLq2rWr03xXrlxpEhMTTWhoqJFkateubRITE63XRx99ZNXdsWOHqV27tpFkbDabiYmJMTExMcZmsxlJJjo62uzcudNlfR33CsOGDTP+/v4mKCjINGnSxNSqVcu8+eabee6H1NRUK/4xY8YYSaZ8+fKmadOmply5cta0cePGuW0/fvx44+PjYySZUqVKmcaNGzvdx/Xs2dOljeNeqVWrVqZTp05GkomKijJNmzY11atXt+pdd911RpIJDQ010dHRpmnTpqZq1arWvJ966im3MW3dutWKwcfHx8TGxpro6GjrHqh79+5uP49+/vln6xgODw83V199talXr54JDAy0/nbYsmVLnts0u5kzZzptn0aNGplGjRqZMmXKGEmmcePGLm2WLl1qKlSoYCQZPz8/U7duXVO7dm3j7e1tJJm4uDhz6NAhq/6IESNM06ZNne63s7/27NlT6Hkb83/HSEREhEushd1HjuP29ddfN6GhoSYwMNA0adLEVKtWzWrbt2/fAm1rY4xZvXq1qVixopFkfH19TVxcnLXvJZlrr73WHD161KXd5XLNcXD83fXSSy+Z8PBw4+vra2JjY02NGjWsuG666Sa3bWfMmGF8fX2tY7Zp06bW+dS/f39r36WmpuZ/xwC4qJE0L6D8Js03bdpkAgICXOq+8sorxhhj7rnnHpdpDz30UL5i6NChg0vbF1980anOSy+9lK9EQkhIiLn99tvNDz/8UKDtUJRJ87xe7v4IMaZwSfOsrCzTpk0bj8sKCAgw69evL9C2AIBLXf369a3rYI8ePVymHzhwwEpO5JYguBAKmjSvWrWqeeutt8zp06dLLObckDQHLn/9+vUzkkxMTEy+6mdlZVnJ5Ndff91pmuN64evra/r27Wtd27Kyssy4ceOsa/WPP/7o1G79+vUmKCjIeHt7m9dee80pUbV69WpTt25dI8kMHjzYqZ0jgeXt7W0CAwPNV199ZU07c+aMyczMNMYYM2vWLPPrr79a7x02btxorr32WiPJfP755y7r6rgG5nb9S0xMtJKo2ROzmzZtsjoKueuE47hX8Pb2Nvfdd585ceKENS0tLc3j8hyyJ819fX3Nf//7X6tjzdmzZ83zzz9vTVu7dq1T2wULFhibzWaCg4PNRx995LRdUlJSrITjBx984NTOca/k7e1typcvbxYvXuw25unTp5tVq1a5xLxixQpTp04dI8n8+uuvLtOvueYaI8nEx8c7fdGwdOlSU7FiRSshmHN/bN++3UydOtUlqXr8+HHr/rhDhw4etqR7jRo1MpLMwIEDXT6j161bZ95//32nsn379plKlSpZCedjx45Z01JTU63j7O6773Zql30/enK+83Z3v1rYfeQ4bn19fc39999vjh8/bk2bNm2a8fLyMl5eXmbjxo0e1yenU6dOmZo1axpJpm3btmbv3r3WtGXLllmJX3d/A16u1xxfX19z0003mf3791vTUlJSrCT/3Llzndrt3bvXlC5d2kgyvXv3ts7HrKws8/HHHxtvb2/rSyCS5sDlg6R5AblLmrdq1cpMmTLFTJkyxUyaNMkMHDjQhIWFudTz8/OzLqA33nijy/RBgwblKwZ3PdgfeeQRpzonT540V199dYESC23atHH60MjNpZo0N+bcHzeOPwhzvl5++eV8rT8AXC42b97sdB2cPHmy23rZe2rdcMMNFzjK/5Pz86dmzZpOr8jISKuXWvZXlSpVCvwF8YVA0hy4/HXu3NlIMp07d853m9jYWCPJPPnkk07ljutFw4YNXX4VZIwxycnJ1t/12XXr1s1Irh1tHFatWmW8vLxMaGioOXXqlFXuSGBJMqNGjcp3/Nk5PmfcfXbklTRPSUkx0rke5hs2bHCZ/ueff1q9QxctWuQ0zXGv0KhRo0L9ijR7srVTp05u6zji79Wrl1N5QkKCkWQ+/vhjt+2+++47I53rYZ9d9nul6dOnFzhmY4yZN2+ekWT69OnjVO7Ylt7e3m57hU+dOrXQn0eOLzay99zOi7+/v5Fkjhw5kq/6zzzzjMfErjHG7Nq1y4SEhBibzeb0hUB+kubnO29P96ueeNpHxvzfcdugQQO3x+0tt9xiJJk33ngj38ubOHGikc51mPv3339dpn///ffWeZYz4Xu5XnMqVqzo9OWIw2OPPWakcz3Hsxs6dKiRzv1y391+6dOnjxU3SXPg8sGY5kVg8eLF6t69u7p3767k5GS98sorOnr0qEu9YcOGWWNznQ+bzXW3GWOc3gcFBSklJUX333+/2/ruLFy4ULfddpvLvC43v//+u86ePet22sKFCy/79QeA7LI/2NNmszmNX55d9nHOFyxY4HEM2Qtty5YtTq/U1FQdOnRI+/bt0wcffKCrrrpKkrRnzx7dcsst+vrrry9ofI4xdT29HOP5Sq5j+uZ85RzjF8ClwXG9DAkJyXcbx3N4jh075nZ6v3795OXl5bZcOnd/4hiDOT09Xd9//70k6cEHH3Q7v9jYWEVGRurYsWNauXKl2zrJycm5xnzkyBG9//77Sk5OVocOHdSyZUu1aNFCPXv2lCStWrUq1/buzJ49W9K5B1TXrVvXZXpMTIzat28vSZozZ47bedx7773y9vYu8LKze/TRR92WO7Z39mX/888/+uOPPxQUFKS7777bbbuOHTvK19dXmzdvdnqmiENoaKhuu+22XGPau3ev3njjDd11111q166dWrRooRYtWmjQoEGSXLe3Y1veeOONqlmzpsv8unTpoipVqnhcnjFGc+fO1eOPP66bbrpJrVq1spa5efNmSdLq1atzjTk7x+fztGnT8lX/yy+/lOT5GA4PD1d8fLyysrK0ePHifMdRnPMu6D7K7v7773d73DZv3lyStHXr1nzH4dj39957r8qWLesy/aabblJ0dLSysrI0d+5ct/O43K453bt3V6lSpVzKPW1fxzZ85JFH3O6X7M/QAXD58CnpAK4E/v7+Gj58uJ566imrrFy5ci71Dh06lK/5/fvvvy5l5cuXdykrVaqUPvjgA7344ouaMmWK5s+fryVLluSa6Pj11181b948j0mT4lCvXj29+OKLHqfnfHjn+di7d6/1we7OggUL9O6776pv375FtkwAuJhlf7Dn1Vdf7fbzRDqXsBg+fLikczdDs2fPVrdu3S5IjIVRsWJF3X///frPf/6jxMREbdiwQZmZmerdu7datGihihUrlnSIAK4QjsTMiRMn8t3m5MmTks4lT92pX79+ruWZmZnasmWLGjVqpM2bN+vUqVOy2Wy64447PC7z4MGDks4lfXMqX768KlSo4LFtSkqKunbtas3DHXf3MHnZuHGjJKlhw4Ye68TExGju3Ln666+/3E6vV69egZebU17be8+ePTp27JhCQ0O1Zs0aa3rbtm09ztORgPznn38UHh7uNK1OnTq5JvqnTZum3r17W8eJOzm3t2P7eFoXb29vRUdHu32o5/Hjx9W5c2ctWLDA4/LcLTM3Tz/9tB588EE99NBDGjNmjDp06KDExEQlJSWpcuXKTnVPnjypbdu2SZIGDBggHx/3aYxNmzZJcn8Me1Jc8y7MPsqudu3abssrVaokqWDXk/ycRw0bNtTGjRs9nkeX2zWnoNs3r/OnTp068vHxcftwUwCXLpLmxcDx5OZ69eqpTZs26tWrl6pVq+ZUp0aNGi7t1q1bl6/5r1271qXM3fwcqlevrmeeeUbPPPOMsrKytHbtWi1atEifffaZ/vjjD5f6ixYtuqBJ84oVK+rOO++8IMt66KGH8vxy4tlnn9WNN96Y6zYFgMvBgQMH9Ntvv1nvs/cmz6l58+YKCwuzfkn13XffXdRJc4cyZcro7bffVrt27SSd65U0fvx4Pf/88xdk+ZGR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m81moqOjTfPmzU29evWMn5+fx+PsgQcesP7eiYuLM61btzatW7c2e/bsOa95e0qan88+Ko6kuTHGrF692lSsWNFIMn5+fk77XpK55pprzNGjR13aXW7XnMImzY051+HEkRgPDQ018fHx1nnQv39/a9+RNAcuHyTNC6iok+bGGHP27FnzwgsvWN+A5/WqUKGCeeutt3Kd580331ygZLmPj4954YUX8h3zpZI0d9eT/7777vM4zyVLllgf4Nn/kNu4cWOhYgSAi1FGRoYpX768dZ1LTEzMd9ulS5c6XSML8tlRFAqaNM/MzDS33HKLU5tRo0ZdgEjzh6Q5cOX56aefTI8ePUxUVJQJDAw0wcHBpnbt2ubBBx80y5Yty7Wt43qRmppqFixYYNq1a2dKly5tAgMDTUJCgpk8eXKu7ffu3WsGDx5s4uLiTKlSpYyPj48pX768adWqlRk5cqTL37z5TWCdPXvWjBgxwtSuXdv4+vqacuXKmRtuuMH89NNPTnG7M23aNHPNNdeYUqVKWcnkIUOGONU5evSoGTJkiGnYsKEJCgoyQUFBJiYmxgwbNswcO3bM7XyLMmluzLle1ddee60pVaqUCQkJMUlJSWbOnDm5zmPr1q2mf//+pn79+iY4ONj4+PiYypUrm/bt25u33nrLJdmfn6S5Mee+gHnqqafMVVddZXx9fU2lSpXM7bffblasWOExkeuwa9cu07t3b1O5cmXj7+9vatSoYQYOHGhOnjxpkpOTPX4eLViwwLRp08YEBwdb23/kyJEmPT0913buZGRkmM8++8z07NnT1K9f35QtW9Y6Ftu3b28+//xzj788OHLkiBk5cqRp3ry5KV26tPH29jZlypQxzZo1My+88IJZuXKl2+315JNPmpo1azolwHMmNws679y2dWH3UXElzY05d/4/+eSTpnbt2sbf39+EhISY+Ph488Ybbzj98iW7y+2acz5Jc2PO/R3csWNHExYWZoKCgszVV19txo8fb4wxJM2By5CXMcYI+TZ06FANGzbMqSw5OdntOOQFdeTIEU2ZMkULFizQ6tWrdfDgQZ04cUJhYWGqUKGCmjZtquuuu07dunWzxvHKzd9//60FCxZo6dKlWrdunXbs2KFDhw4pLS1N/v7+1nhxLVu2VI8ePVSjRo18x5qUlOTyALgJEyaoZ8+eubabOHGievXq5VTWunVrpaSk5HvZDpGRkdqxY4dT2cKFC5WUlCTp3EM+H3roIafp1atX19q1a3N92OmgQYP0yiuvOJVdc801+uWXXzyOKwkAl5LFixerdevW1vuXX35Zzz//fL7aZmVlqVKlSjp48KAkqVGjRlqzZk2xxOlOzs8fT3/GHD9+XIsWLdKrr76qX375xSoPDw/Xxo0bFRISUuyx5kf29cnP5yiAK5vjGTypqamKjIws2WAAXPa45gC4kpE0BwDgCvPkk0/qjTfesN4vW7ZMTZs2zXf7e+65R5MnT7beb9u2TVFRUUUaoyc5k+Y1a9Z0mp6VlaUTJ07o4MGDLgn1UqVK6ccff9Q111xzQWLND5LmAAqCBBaAC4lrDoArmU9JBwAAAC6s7777zvp/hQoV1KRJkwK179ixo1PS/LvvvtPjjz9eVOEVyNatW/NVr3Xr1nr33XdVv379Yo6oYArzSysAAAAAQPEiaQ4AwBVk7dq12rZtm/W+Q4cOVi+i/Lr++utls9mUlZUlSfr2229LLGmek81mU0hIiMqUKaO6deuqadOm6tKli2JjY0s6NAAAAADAJYKkOQAAV5CGDRt6HAc8v8qVK6fMzMwiiqhg6JkNAAAAAChujGkOAAAAAAAAAICdraQDAAAAAAAAAADgYkHSHAAAAAAAAAAAO5LmAAAAAAAAAADYkTQHAAAAAAAAAMCOpDkAAAAAAAAAAHYkzQEAAAAAAAAAsCNpDgAAAAAAAACAHUlzAAAAAAAAAADsSJoDAAAAAAAAAGBH0hwAAAAAAOD/t2PHAgAAAACD/K33DKMwAoBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAmDQHAAAAAIBJcwAAAAAAWE5qKrB9eabvAAAAAElFTkSuQmCC" /></p>
+<div style="page-break-after: always;"></div>
+</section>
+</section>
+<section id="operator-precedence-prioritas-operator">
+<h2>3. Operator Precedence (Prioritas Operator)<a class="headerlink" href="#operator-precedence-prioritas-operator" title="Link to this heading">#</a></h2>
+<p><strong>Operator precedence</strong> adalah aturan yang menentukan operator mana yang dikerjakan lebih dahulu ketika sebuah ekspresi memiliki beberapa operator. Materi pada slide menjelaskan prinsip <strong>Highest Precedence and Left to Right</strong>, yaitu mendahulukan operator dengan prioritas tertinggi, kemudian untuk operator dengan tingkat yang sama dikerjakan dari kiri ke kanan.</p>
+<p>Urutan prioritas yang ditampilkan dalam materi adalah:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Prioritas</p></th>
+<th class="head"><p>Operator / Kelompok</p></th>
+<th class="head"><p>Keterangan</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Tertinggi</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(</span> <span class="pre">)</span></code></p></td>
+<td><p>Operasi di dalam tanda kurung</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">**</span></code></p></td>
+<td><p>Perpangkatan</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-x</span></code>, <code class="docutils literal notranslate"><span class="pre">+x</span></code></p></td>
+<td><p>Unary minus dan plus</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">/</span></code>, <code class="docutils literal notranslate"><span class="pre">%</span></code>, <code class="docutils literal notranslate"><span class="pre">//</span></code></p></td>
+<td><p>Perkalian dan pembagian</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code></p></td>
+<td><p>Penjumlahan dan pengurangan</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;=</span></code>, <code class="docutils literal notranslate"><span class="pre">!=</span></code>, <code class="docutils literal notranslate"><span class="pre">==</span></code></p></td>
+<td><p>Operator relasional</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">not</span></code></p></td>
+<td><p>Logika NOT</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">and</span></code></p></td>
+<td><p>Logika AND</p></td>
+</tr>
+<tr class="row-even"><td><p>Terendah</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">or</span></code></p></td>
+<td><p>Logika OR</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="contoh-penerapan">
+<h3>Contoh penerapan<a class="headerlink" href="#contoh-penerapan" title="Link to this heading">#</a></h3>
+<p>Ekspresi:</p>
+<p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C</span> <span class="pre">+</span> <span class="pre">D</span></code></p>
+<p>Perkalian dikerjakan lebih dahulu daripada penjumlahan. Karena operator <code class="docutils literal notranslate"><span class="pre">+</span></code> memiliki prioritas sama, penjumlahan dilakukan dari kiri ke kanan.</p>
+<p>Bentuk pengelompokannya:</p>
+<p><code class="docutils literal notranslate"><span class="pre">((A</span> <span class="pre">+</span> <span class="pre">(B</span> <span class="pre">*</span> <span class="pre">C))</span> <span class="pre">+</span> <span class="pre">D)</span></code></p>
+<p>Jadi, hasil perkalian B dengan C dijumlahkan dengan A, kemudian hasilnya dijumlahkan dengan D.</p>
+<p><strong>Catatan:</strong> Tanda kurung dapat digunakan untuk memperjelas urutan operasi dan mengubah urutan pengerjaan sesuai kebutuhan.</p>
+<div style="page-break-after: always;"></div>
+</section>
+</section>
+<section id="perbandingan-dan-contoh-ketiga-notasi">
+<h2>4. Perbandingan dan Contoh Ketiga Notasi<a class="headerlink" href="#perbandingan-dan-contoh-ketiga-notasi" title="Link to this heading">#</a></h2>
+<p>Ketiga notasi dapat mewakili operasi matematika yang sama. Hal yang membedakan adalah letak operatornya.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Infix</p></th>
+<th class="head"><p>Prefix</p></th>
+<th class="head"><p>Postfix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">A</span> <span class="pre">B</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">B</span> <span class="pre">+</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B</span> <span class="pre">C</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">B</span> <span class="pre">C</span> <span class="pre">*</span> <span class="pre">+</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(A</span> <span class="pre">+</span> <span class="pre">B)</span> <span class="pre">*</span> <span class="pre">C</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">*</span> <span class="pre">+</span> <span class="pre">A</span> <span class="pre">B</span> <span class="pre">C</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">B</span> <span class="pre">+</span> <span class="pre">C</span> <span class="pre">*</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">*</span> <span class="pre">B</span> <span class="pre">+</span> <span class="pre">C</span> <span class="pre">*</span> <span class="pre">D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">*</span> <span class="pre">A</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C</span> <span class="pre">D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C</span> <span class="pre">D</span> <span class="pre">*</span> <span class="pre">+</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">+</span> <span class="pre">C</span> <span class="pre">+</span> <span class="pre">D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">+</span> <span class="pre">+</span> <span class="pre">A</span> <span class="pre">B</span> <span class="pre">C</span> <span class="pre">D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">B</span> <span class="pre">+</span> <span class="pre">C</span> <span class="pre">+</span> <span class="pre">D</span> <span class="pre">+</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="simulasi-sederhana">
+<h3>Simulasi sederhana<a class="headerlink" href="#simulasi-sederhana" title="Link to this heading">#</a></h3>
+<p>Misalkan diketahui ekspresi:</p>
+<p><code class="docutils literal notranslate"><span class="pre">(A</span> <span class="pre">+</span> <span class="pre">B)</span> <span class="pre">*</span> <span class="pre">C</span></code></p>
+<p><strong>Langkah memahami ekspresi:</strong></p>
+<ol class="arabic simple">
+<li><p>Kerjakan operasi yang berada di dalam kurung, yaitu A + B.</p></li>
+<li><p>Kalikan hasil penjumlahan tersebut dengan C.</p></li>
+<li><p>Operator perkalian menjadi operasi utama yang menggabungkan hasil A + B dengan C.</p></li>
+</ol>
+<p>Maka:</p>
+<ul class="simple">
+<li><p>Infix: <code class="docutils literal notranslate"><span class="pre">(A</span> <span class="pre">+</span> <span class="pre">B)</span> <span class="pre">*</span> <span class="pre">C</span></code></p></li>
+<li><p>Prefix: <code class="docutils literal notranslate"><span class="pre">*</span> <span class="pre">+</span> <span class="pre">A</span> <span class="pre">B</span> <span class="pre">C</span></code></p></li>
+<li><p>Postfix: <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">B</span> <span class="pre">+</span> <span class="pre">C</span> <span class="pre">*</span></code></p></li>
+</ul>
+<p><strong>Kesimpulan contoh:</strong> Ketiga bentuk memiliki arti perhitungan yang sama. Prefix dan Postfix hanya mengubah posisi operator sehingga urutan operasinya dapat dibaca tanpa bergantung pada tanda kurung seperti pada Infix.</p>
+</section>
+</section>
+<section id="konversi-infix-ke-postfix">
+<h2>5. Konversi Infix ke Postfix<a class="headerlink" href="#konversi-infix-ke-postfix" title="Link to this heading">#</a></h2>
+<p>Konversi Infix ke Postfix adalah proses mengubah ekspresi yang operatornya berada di antara operand menjadi ekspresi yang operatornya berada setelah operand.</p>
+<p>Proses ini menggunakan struktur data Stack untuk menyimpan operator sementara. Sementara itu, operand langsung dimasukkan ke daftar hasil.</p>
+<section id="langkah-langkah-konversi">
+<h3>Langkah-langkah konversi<a class="headerlink" href="#langkah-langkah-konversi" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Buat Stack kosong untuk menyimpan operator dan daftar kosong untuk hasil Postfix.</p></li>
+<li><p>Baca token ekspresi Infix dari kiri ke kanan.</p></li>
+<li><p>Jika token adalah operand, masukkan langsung ke daftar hasil.</p></li>
+<li><p>Jika token adalah tanda kurung buka <code class="docutils literal notranslate"><span class="pre">(</span></code>, masukkan ke Stack.</p></li>
+<li><p>Jika token adalah tanda kurung tutup <code class="docutils literal notranslate"><span class="pre">)</span></code>, keluarkan operator dari Stack ke hasil sampai ditemukan tanda kurung buka.</p></li>
+<li><p>Jika token adalah operator, keluarkan operator yang berada di Stack selama prioritasnya lebih tinggi atau sama, kemudian masukkan operator saat ini.</p></li>
+<li><p>Setelah semua token dibaca, keluarkan seluruh operator yang masih tersisa di Stack ke hasil.</p></li>
+</ol>
+</section>
+<section id="contoh-manual">
+<h3>Contoh manual<a class="headerlink" href="#contoh-manual" title="Link to this heading">#</a></h3>
+<p>Ekspresi: <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C</span></code></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Token dibaca</p></th>
+<th class="head"><p>Isi Stack</p></th>
+<th class="head"><p>Hasil Postfix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A</p></td>
+<td><p>Kosong</p></td>
+<td><p>A</p></td>
+</tr>
+<tr class="row-odd"><td><p>+</p></td>
+<td><p>+</p></td>
+<td><p>A</p></td>
+</tr>
+<tr class="row-even"><td><p>B</p></td>
+<td><p>+</p></td>
+<td><p>A B</p></td>
+</tr>
+<tr class="row-odd"><td><p>*</p></td>
+<td><p>+, *</p></td>
+<td><p>A B</p></td>
+</tr>
+<tr class="row-even"><td><p>C</p></td>
+<td><p>+, *</p></td>
+<td><p>A B C</p></td>
+</tr>
+<tr class="row-odd"><td><p>Selesai</p></td>
+<td><p>Kosong</p></td>
+<td><p>A B C * +</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Operator <code class="docutils literal notranslate"><span class="pre">*</span></code> tetap berada di atas <code class="docutils literal notranslate"><span class="pre">+</span></code> karena prioritas perkalian lebih tinggi. Setelah seluruh operand dibaca, operator <code class="docutils literal notranslate"><span class="pre">*</span></code> dikeluarkan lebih dahulu, kemudian <code class="docutils literal notranslate"><span class="pre">+</span></code>.</p>
+<p><strong>Hasil akhir:</strong> <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">B</span> <span class="pre">C</span> <span class="pre">*</span> <span class="pre">+</span></code>.</p>
+<div style="page-break-after: always;"></div>
+</section>
+</section>
+<section id="ilustrasi-proses-stack-pada-konversi-postfix">
+<h2>6. Ilustrasi Proses Stack pada Konversi Postfix<a class="headerlink" href="#ilustrasi-proses-stack-pada-konversi-postfix" title="Link to this heading">#</a></h2>
+<p>Stack bekerja dengan prinsip <strong>LIFO (Last-In, First-Out)</strong>. Artinya, data yang terakhir dimasukkan akan menjadi data pertama yang dikeluarkan.</p>
+<p>Pada proses konversi Infix ke Postfix, Stack digunakan untuk menyimpan operator sementara. Operand tidak perlu menunggu di Stack karena dapat langsung ditambahkan ke hasil.</p>
+<p><img alt="Ilustrasi Stack" src="data:image/png;base64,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AD46BDrQrJTL5Tz22GMZP358Jk+enLlz5+bdd9+t9lhQdTU1Ndl4442zww47pG/fvunTp09atWq1Vh/jxRdfzNKlS1f5Jmw0zkEHHZQRI0ZUewwACkagA83GLbfckrPOOisvv/xytUeBwrrzzjtz+eWXp127djn77LNz8cUXr/I11o0xffr0fO9738uoUaNSW1ubOXPmpHXr1mtp4g9P586d66179dVXs/322690nyVLlmTOnDl11nXq1GmNHr9Dhw7ZZ599MmjQoPTv3z+lUmmNjgPA+kugA4VXLpdz+eWXZ+jQoSmXy9UeB5qFefPm5f/+3/+b6dOnZ/jw4amtrW3yMVYM82XLliVJjjvuuHofbdZcNHQ5+eTJk9OnT5+V7jN16tR6n4X+iU98YrWPteLnoLds2TIbb7zxaj+aDQCa5/9hgY+U66+/Pueff3699Ztsskm6d++eNm3aOBPFR96iRYsya9aszJw5s876m266KS1atMiYMWMafayGwvzII4/MBRdcsNo3VSuyQw89NF//+tfrrBs5cmS+9rWvrfTvkIY+Uu3QQw9d7WOt+DnoANBYAh0otHK5nGuuuabOuv79++ecc85Jr1690rJlyypNBsU0ffr0jBo1KpdccknlipObb745V111Vbp27brafdfHMF9ut912y/7775+//vWvlXWPPPJIfvSjH+Ub3/hGve0nTpyY6667rs66Dh06ZNCgQet8VgA+mnwOOlBoU6ZMybRp0yrLAwcOzNixY7PXXnuJc2jAdtttl4suuijXXnttZd2SJUsycuTIle4zffr0DBo0KDvuuGNGjBiRZcuW5cgjj8xDDz2UO++8c72I8+WuvPLKepf7f/Ob38zAgQNz9913Z/r06XnggQfyjW98I4cffniWLFlSZ9vvf//76dChw4c4MQAfJc6gA4U2YcKEOstDhgxxOTs0wqBBg/KNb3wjc+fOTZKMHz8+5513Xp1tnnjiiXz/+9/P2LFjK2fMDz/88Hzzm9/MHnvskSSZP3/+Gs9QU1NTuDeT23333TNixIiccsopdV5bPnbs2IwdO3aV+w4ZMiSDBw9e1yMC8BHmDDpQaK+++mrldk1NTXr16lXFaaD5qK2trUR2UvdnKUmuueaafOITn8iNN95YifMk+cMf/pADDjgg7dq1WytfRfwosRNPPDH33Xdfoz+DvHPnzhk2bFiuuOKKdTwZAB91zqADhbZw4cLK7bZt2zp7Dk3Qrl27yu0Vf5Y+TEX9md1zzz0zbdq0TJgwIbfffnv+/ve/5+WXX86bb76Ztm3bpnPnztljjz1yyCGH5KSTTkqbNm2qPTIAHwGlss8sAgrs9NNPzy9/+csk77050xtvvFHliaD5OO644/K73/0uSbLtttvmX//6V537n3jiifzgBz/ImDFjKmfRDzvssHzzm99cK1erFPESdwAoMpe4A8BH1M4775xRo0blqaeeyqBBg9KiRYvcddddOfDAA9O/f/888cQTadu27Rp/iXMAaBqBDgAfcdttt12GDRtWJ9THjx+fvfbaq/Ju7gDAuifQAYAkQh0Aqk2gAwB1rCrUTznllCxdurTaIwLAekmgAwANaijUb7311ixZsqTaowHAekmgAwCrtDzUZ8yYkSeeeMKbvwHAOuJz0AGARtlyyy2rPQIArNecQQcAAIACEOgAAABQAAIdAAAACkCgAwAAQAEIdAAAACgAgQ4AAAAFINABAACgAAQ6AAAAFIBABwAAgAIQ6AAAAFAAAh0AAAAKQKADAABAAQh0AAAAKACBDgAAAAUg0AEAAKAAaqo9AADN01tvvZUJEybk7rvvzpQpU/Laa69l9uzZadWqVTp27Jjtt98+vXv3zjHHHJN99tmn2uMCABSeQAegSd55551cddVVueyyy/LGG2/Uu3/RokWZN29eXnzxxfz5z3/OD3/4w2y//fa58MILM2DAgJRKpSpMDQBQfAIdgEb797//naOPPjqPPfZYnfXdu3fPrrvums6dO2fp0qWZNWtWpk6dmldeeSVJ8swzz+Skk07Kiy++mKFDh1ZjdACAwhPoADTKCy+8kH322SezZs1KkpRKpQwcODDf+ta3svPOO9fbvlwuZ8qUKfnpT3+a0aNHZ9myZXnnnXc+7LEBAJoNbxIHwGotWrQoJ554YiXOa2tr89vf/jajR49uMM6T9wK+d+/eGTFiRKZOnZpPfOITH+bIAADNjjPoAKzWpZdemilTplSWhw8fnn79+jV6/0984hN54IEH8uijj6794QAA1hPOoAOwSgsWLMjVV19dWT7++OPTv3//Jh+nbdu22XfffdfmaAAA6xWBDsAq3XzzzXnttdcqy+ecc04VpwEAWH8JdABW6Z577qnc7t69u7PgAADriEAHYJXuu+++yu299tqripMAAKzfBDoAqzRjxozK7ZW9YzsAAB+cQAdgpd56660sWbKkstyhQ4fqDQMAsJ4T6ACs1Ntvv11nuV27dlWaBABg/SfQAVipjTbaqM7yvHnzqjQJAMD6T6ADsFIbb7xxampqKstz586t3jAAAOs5gQ7AKm211VaV208++WQVJwEAWL8JdABWqU+fPpXbDz74YBUnAQBYvwl0AFbp4IMPrtyeMWNG/v73v1dxGgCA9ZdAB2CVTjzxxHTq1KmyfMUVV1RxGgCA9ZdAB2CV2rRpk7POOquyfMstt+SWW25p8nHmz5/v7DsAwCoIdABWa+jQodl9990ry6eeemruuOOORu//+OOPZ++9984f//jHdTEeAMB6QaADsFqtW7fOuHHj0qVLlyTJggUL0q9fv3zuc5/LP//5zwb3KZfLmTx5cgYNGpSePXvm8ccf/zBHBgBodmpWvwkAJNtss00efPDBHH300Xn88cezbNmyjBw5MiNHjkyPHj2y6667plOnTlm6dGlmzZqVRx99NK+88kqdY2y00UZVmh4AoPgEOgCN1qNHj0yaNClXXnllrrjiisydOzdJ8sILL+SFF15Y6X49e/bMhRdemH79+n0ocwIANEcCHYAmadeuXf6//+//y1lnnZXx48fn7rvvzsMPP5xXX301c+bMSatWrbLJJptkxx13zF577ZV+/frVef06AAANE+gArJH27dtn4MCBGThwYLVHAQBYL3iTOAAAACgAgQ4AAAAFINABAACgAAQ6AAAAFIBABwAAgAIQ6AAAAFAAAh0AAAAKQKADAABAAQh0AAAAKACBDgAAAAUg0AEAAKAABDoAAAAUgEAHAACAAhDoAAAAUAACHQAAAApAoAMAAEABCHQAAAAoAIEOAAAABSDQAQAAoAAEOgAAABSAQAcAAIACEOgAAABQAAIdAAAACkCgAwAAQAEIdAAAACgAgQ4AAAAFINABAACgAAQ60GyUy+VqjwDNip8ZAGheBDpQaLW1tZXb8+fPFxzQBPPmzavcXvFnCQAoJoEOFFqXLl0qt5csWZIpU6ZUcRpoPhYuXJiHH364srzizxIAUEwCHSi0I444os7ylVde6Sw6NMLw4cMzd+7cynLfvn2rNwwA0Cilsn/pAgVWLpfTs2fPTJs2rbKuf//+GTJkSHr37p2WLVtWcToolnK5nOnTp2f06NG55JJLKr/MqqmpycyZM9O1a9cqTwgArIpABwrvuuuuy+DBg+ut79ixY7p3754NN9wwpVKpCpNBcbz77rt55ZVXMnPmzHr3DRgwIGPGjKnCVABAUwh0oPDK5XKuuOKKnH/++S5vhyb67Gc/m2HDhnmTOABoBrwGHSi8UqmUc889N+PGjcvmm29e7XGgWdhoo43yne98JzfeeKM4B4Bmwhl0oFkpl8uZNm1axo8fn4ceeihvvvlmFi5cWO2xoOpqamrSvn377LDDDunbt2/23XfftGrVqtpjAQBNINABAACgAFziDgAAAAUg0AEAAKAABDoAAAAUgEAHAACAAhDoAAAAUAACHQAAAApAoAMAAEAB1FR7AICmKJfLeeyxxzJ+/PhMnjw5c+fOzbvvvlvtsaDqampqsvHGG2eHHXZI375906dPn7Rq1araYwEATVAql8vlag8B0Bi33HJLzjrrrLz88svVHgUKr127djn77LNz8cUXp0ULF8wBQHMg0IHCK5fLufzyyzN06ND4Kwuapn///hk+fHhqa2urPQoAsBoCHSi86667LoMHD663fpNNNkn37t3Tpk2blEqlKkwGxbFo0aLMmjUrM2fOrHffgAEDMmbMmCpMBQA0hUAHCq1cLqdnz56ZNm1aZV3//v1zzjnnpFevXmnZsmUVp4PimT59ekaNGpVLLrmkcsVJTU1NZs6cma5du1Z5OgBgVbwoDSi0KVOm1InzgQMHZuzYsdlrr73EOTRgu+22y0UXXZRrr722sm7JkiUZOXJkFacCABpDoAOFNmHChDrLQ4YMcTk7NMKgQYPSoUOHyvL48eOrNwwA0CgCHSi0V199tXK7pqYmvXr1quI00HzU1tZmjz32qCyv+LMEABSTQAcKbeHChZXbbdu2dfYcmqBdu3aV2yv+LAEAxSTQgWZDnEPT+JkBgOZFoAMAAEABCHQAAAAoAIEOAAAABSDQAQAAoAAEOgAAABSAQAcAAIACEOgAAJD3Pppwxa8WLVqkQ4cO2W+//fKLX/wi5XJ5pfvedddd+exnP5v/+q//Sm1tbTbddNN86lOfyo9//OO88847De7zwgsv1HvMli1bplOnTjn00ENzyy23rKun+oEsXrw4//u//5sjjjgim2++eVq3bp327dtn9913z7nnnpt//vOfjT5Wjx491ulHQp522mkplUqZOHHiOnuMdWVtzl4qldKjR4+18vjr+s9sRRdeeGFKpVKGDRv2gY/VXP5bqKn2AAAAUCSDBg1KkixdujTPPvts/va3v+X+++/Pn//854wZM6bOtgsXLsygQYNy0003pVQqpVevXunTp0/efPPN3H///Zk0aVKuvvrq3HnnnenZs2eDj9e2bduccMIJSd6L33/+85+5++67c/fdd+frX/96fvjDH67bJ9wETz31VI499tg888wzadWqVfbcc88ccMABmT9/fh599NFcccUVueqqq/KrX/2q8n0EGk+gAwDACt5/tu7uu+9O3759M3bs2Jx88sk56qijKveddNJJufXWW7PzzjtnzJgx2WWXXSr3vfPOOxk6dGh+/vOf56CDDsqjjz6a7t2713u8Tp061XvMYcOG5fOf/3wuvfTSnHzyyXWOWy0zZ87Mfvvtl9mzZ+e0007LZZddlk033bTONvfcc0/OO++8PP/881WakrXlBz/4Qb7xjW80+N8s645L3AEAYBUOOeSQnHrqqUmS3/3ud5X1Y8eOza233pouXbrknnvuqRfRG264YX72s59l0KBBeeONN3LGGWc0+jFPO+20HHTQQSmXy7ntttvWyvP4oM4444xKnP/617+uF+dJcvDBB2fSpEl1folB89StW7fsuOOO2XDDDas9ykeKQAcAgNX45Cc/mSR58cUXK+uuuOKKJMl3v/vddOnSZaX7XnbZZWndunX+8Ic/5Mknn/xAj7k2PPjgg03e58knn8z48ePTpk2byvNemdatW6dXr15rOl6S987W77TTTimVSrn00ksr68vlcsaMGZODDz44HTt2TG1tbT7+8Y/nwgsvXOlr/RuyqtdkDxs2LKVSKRdeeGGd9f/6179y4YUXZp999slmm22WVq1aZcstt8znPve5PPPMM6t8nEWLFuXiiy/OjjvumNatW6dfv36NnrUh77zzTn7wgx/kk5/8ZNq1a5d27dpl7733zvDhw1e536JFi3LBBRdk2223TW1tbbbZZpt897vfzcKFC+tt25jXbP/iF7/IrrvumjZt2mSzzTbLGWeckblz5zb5+dx+++3ZZ599suGGG2bTTTfNZz7zmZV+T5M1+/P7MI61Ngh0AABYjbfffjvJe/GZJK+99lomT56cUqmUgQMHrnLfTp065bDDDkuSTJgwYY0fc2245pprsvfee+fyyy9v0n7jx49Pkhx++OHp2LHjWpunIc8880z69OmTZ555Jv/7v/+boUOHJkmWLVuWk08+OSeddFImT56c3XbbLX379s38+fNz0UUX5aCDDsqCBQvW2Vy/+MUvcvHFF2f+/Pnp3bt3jjnmmGy88cYZOXJkevfunccee6zB/ZYtW5Z+/frl0ksvzbbbbptjjz023bp1W+M5Xn311eyzzz751re+lVmzZuWAAw7I/vvvn6eeeiqnnXZavvrVrza4X7lczmc+85n8+Mc/zk477ZQjjzwyc+bMySWXXJKjjjoqS5cubdIcQ4cOzZlnnplu3brliCOOSLlczg033JBjjjlmlW+o+H7XXXddjj322Dz44IPp3bt3DjnkkDz88MPZc8898+yzzzZppvWB16ADAMAqlMvl3HnnnUmSXXfdNUkyderUJMk222yTTTbZZLXH2GOPPXL77bfn0UcfbdRjLly4MHfffXedx1wbjjjiiHTv3j3nnXdeWrZsma997WuN2m/53Lvvvvtam6Uh//jHP3L44Yfnrbfeyk033ZTjjz++ct/ll1+eMWPG5MADD8yYMWOy2WabJXnvrPD//M//5Je//GUuuuiidfamev369csZZ5yRrbfeus76X//61/nCF76Qr33ta7nnnnvq7ffiiy+mdevWefrpp7PFFlt84Dk+//nP57HHHsvZZ5+dH/3oR5Vf4Lzyyis56qij8rOf/SxHHnlkDj/88Dr7/fvf/86yZcvy+OOPZ5tttkny3i+aDj744Pz5z3/OT3/600b/95AkI0eOzGOPPZYddtghSTJ79uzss88+ue+++/KXv/wlBx988GqPMWPGjAwZMiQbbLBB7rjjjsovshYvXpzPf/7zGTVqVKPnWV84gw4AAA1YunRppk+fni984QuZNGlSWrdunc9//vNJktdffz1J0rlz50Yda/kl8LNnz17ldosXL860adNywgkn5IUXXsimm26aE0888QM8i7q23nrrTJw4Md27d8+QIUPys5/9rFH7NfX5rol77723chb897//fZ04X7JkSS699NK0bds2Y8eOrcR5krRq1So//elPs9lmm+WGG27IsmXL1sl8e++9d704T94L5n333TcTJ07Mm2++2eC+P/jBD9ZKnD/66KMZP358evfunSuuuKLO1RVdu3bNDTfckCS59tprG9z/u9/9biXOk/f+PH/84x8nSaP/W1jukksuqcR58t6VIl/+8peTJH/9618bdYxf/epXWbhwYQYOHFiJ8yTZYIMN8pOf/OQj+fp3Z9ABAGAFDX3G80YbbZThw4dn2223XeuPN2PGjAYfs2vXrrnlllvSvn371R5jwIABjT47n6TymuOvfvWr2WyzzSof81Ytt99+ez772c+mbdu2GT9+fPbcc8869//jH//I7Nmzc8ghh6Rr16719m/Tpk322GOP/P73v8/06dPrhOPaNG/evNxxxx159NFHM2fOnCxevDhJ8p///CflcjnPPvtsvasMSqVSjj766LXy+H/84x+TvHc2v0WL+udal78m/aGHHmpw/wEDBtRbt/xlC88++2z+85//NPry+0MPPbTeuu233z7Je9+PxrjvvvtWOtemm26aQw89tM4bM34UCHQAAFjB8s/vbtGiRTbeeOPssssuOf744+u89nr5O5i/9tprjTrmq6++muS9s4zvt+LnoLds2TIdOnTI7rvvnuOOO67RZxBfeOGFPP30043a9v2Wnx1flaY+36b6zGc+kyVLlmTixIn14jx57/kl733kXUO/zFjR7Nmz10mg33PPPRkwYMAqvwfL3zdgRV26dFlr7yOw/Pvw7W9/O9/+9rdXul1Db/rWsWPHbLTRRg1uv9VWW+WNN97Iyy+/3OhA33LLLeutW378d999t1HHePnllyuP35CVvXnb+kygAwDACt7/meQN6dmzZ5LkueeeyxtvvLHaN077xz/+kSTZbbfd6t3X0OegN9UDDzzQ6G3nzp2bQw45JFOmTMlXv/rVRn3822677ZbRo0dXnsfaNnDgwIwcOTLnnXdeJkyYkHbt2tW5f/ll6x/72Mey7777rvJYDX38W1M0dIn8vHnz0r9//8yZMyff/e53M2DAgGy11VZp06ZNSqVSTjrppIwZM6bBN0erra39QPM0NFufPn3WydUcTdHQGfwiWJsvcVhXL5dYFYEOAABN1Llz5/Tq1StTpkzJ2LFjM3jw4JVu+/rrr+euu+5K8t6btFXTm2++mUMPPTRTpkzJ4MGDc/XVVzdqv759++b888/PH/7wh0b9QqKpfv3rX2fp0qW58cYbc+SRR2b8+PFp27Zt5f7lZ2t33HHHD/zLjOS91zjPmzevwfsa+li7++67L6+//npOOOGEXHTRRfXuf+655z7wTI2x/PvQr1+/nHvuuU3a94033sjbb7/d4Fn0f//730mSzTff/IMP2QTdunXL008/nRkzZmSnnXaqd/+MGTMa3K+pf36rsjaPtTYU89ceAABQcOecc06S5OKLL17lZc9Dhw7NwoULc/jhhzcYIR+ma665JpMnT84Xv/jF/PznP2/0fjvttFP69u2bBQsWrDYMFy1alClTpjRprpYtW2bEiBEZMGBA/vrXv+aoo46q87nmvXv3Tvv27XPvvfdmzpw5TTp2Q7p165bXX3+9wcv7//SnP9Vb98YbbyRp+LLuf/3rX+vsyoL3O+SQQ5Ikt9566xrtf9NNN9Vb98c//jFz5szJNtts84E+/m1N7Lfffiuda86cOZXX3L9fU//8VmVtHmttEOgAALAGBg4cmH79+mXWrFn59Kc/nSeeeKLO/e+8807OOuus/OpXv0rHjh1z3XXXVWnS/+frX/96hg0bluuvv361r+V+v+uvvz6dOnWqfKxYQ0Hz17/+NZ/61KcqH0vXFC1btsyoUaPSv3//TJw4MUcffXTlc81bt26doUOH5u23387xxx/f4Bnrl156KSNHjmzUYx1wwAFJku9973t11l966aW5//77622//M3Pfvvb39b5ZczcuXPz3//935U3i1vX9tprrxxyyCH529/+ljPPPDNvvfVWvW2mTp2aP/zhDw3uf9FFF1Vex56893r9888/P0ly5plnrpOZV+Xzn/98WrdundGjR9eJ4cWLF2fIkCGZP39+g/s19c9vVdbmsdYGl7gDAMAaGjNmTD73uc9l3Lhx2WWXXdK7d+9ss802eeutt3L//ffnrbfeypZbbpk777xzpW+E9WFq0aJF5U3wmmrLLbfMfffdl2OOOSa//vWvM3r06Oy1117ZcsstM3/+/EydOjUzZsxIy5Ytc9ZZZ63RY7Rs2TKjR4/O0qVLc8stt+SYY47JHXfckdra2nzjG9/IU089lZEjR+bjH/94PvnJT2brrbfOokWL8vTTT+fJJ5/MrrvumlNPPXW1j/P1r389N998c6666qpMnDgx2267baZNm5YXX3wx//M//5Nrrrmmzva9evXKIYcckrvvvjvbb799DjzwwCTJxIkT06lTpxx77LG57bbb1ug5N9WoUaNy+OGH55prrsmNN96Y3XbbLZtvvnnefPPNPPbYY3nxxRdz9tln1/sc9O7du2fXXXfNzjvvnE9/+tPZYIMNcs8992Tu3Lk56KCD1vjP7IPYeuutc/nll+crX/lKDjvssOy///7ZbLPN8sADD+SNN97IySefnNGjR9fbr6l/fquyNo+1NjiDDgAAa6i2tjY33XRTJkyYkBNOOCEvvfRSfvvb32bSpEnZaaed8qMf/ShPPfVU5U3lmrsdd9wxjz/+eK6//vocdNBBeeaZZ3LzzTfnL3/5SzbZZJOcd955efLJJ/O5z31ujR+jpqYmY8eOzXHHHZc//elPOfbYY7Nw4cK0aNEiI0aMyG233ZZDDjkkzz//fG655Zbcf//9qa2tzfnnn59f/epXjXqMnXfeOffcc08OPPDAPPPMM7n77ruz7bbbZtKkSendu3eD+9x222359re/nc6dO2fChAl5+OGHM2DAgDzwwAPp0KHDGj/fpurSpUv+/ve/5+qrr85OO+2URx55JDfffHMee+yxbLPNNvnxj3+c8847r95+pVIpN998c772ta9l2rRpufPOO9O+fft8+9vfzu9///vU1FTn3O2ZZ56ZW2+9Nb17986DDz6Yu+66Kz179swDDzyQj33sYw3usyZ/fiuzNo+1NpTKDb3VIEBBnH766fnlL3+ZJOnQoUPlNWB8uA488MDce++9K72/VCqlbdu26dSpU3r27JkjjzwyAwYMWOnHufDhOO644yqfH7vtttvmX//6V3UHAgBWyRl0AD6wcrmcefPm5YUXXshtt92WL33pS9luu+1y++23V3s0AIBmw2vQAWiS3r17Z88996yzbtmyZZk7d26mTp2aJ598Mknyyiuv5Pjjj8/vfve7HHXUUdUYFQCgWRHoADRJ3759c+GFF670/r/97W8ZMGBAZs6cmaVLl+bLX/5ynn/++WywwQYf3pAAAM2QS9wBWKv23XffjBs3rrL80ksvZeLEidUbCACgmRDoAKx1e++9d7beeuvK8vLL3gEAWDmBDsA60a1bt8rt+fPnV3ESAIDmQaADsE7MmjWrcnuzzTar4iQAAM2DQAdgrZsyZUqee+65yvJ+++1XxWkAAJoHgQ7AWjV58uSceOKJleXjjjsu2223XRUnAgBoHnzMGgBNMn78+MyePbvOumXLluXNN9/MY489lscff7yy/rjjjsuoUaM+7BEBAJolgQ5Ak0yePDmTJ09e5TbdunXLNddck379+n04QwEArAdc4g7AWvef//wnn/nMZ3LqqafmjTfeqPY4AADNgkAHoEkuuOCClMvlel/z5s3L448/nh//+Mfp3Llzli1bllGjRmW//fYT6QAAjSDQAVgr2rZtm5133jnnnXdeHnnkkWyxxRZJkieeeCLnnHNOlacDACg+gQ7AWrfFFlvkggsuqCyPGjWqzueiAwBQn0AHYJ047LDDKreXLFmSe++9t4rTAAAUn0AHYJ3o1q1bneUZM2ZUaRIAgOZBoAOwTrzzzjt1llu08L8cAIBV8a8lANaJf/zjH3WWl79pHAAADRPoAKwTV155ZeV2qVTKwQcfXMVpAACKT6ADsFbNnTs3Z5xxRu64447KupNOOildu3at4lQAAMVXU+0BAGhexo8fn9mzZ9db/8477+SFF17IAw88kAULFlTWb7/99rniiis+zBEBAJolgQ5Ak0yePDmTJ09u1LbHHHNMrr/++nTp0mUdTwUA0PwJdADWitatW6d9+/b52Mc+lr333jsnnXRS9thjj2qPBQDQbAh0AFZr4sSJ1R4BAGC9503iAAAAoAAEOgAAABSAQAcAAIACEOgAAABQAAIdAAAACkCgAwAAQAEIdAAAACgAgQ4AAAAFINABAACgAAQ6AAAAFIBABwAAgAIQ6AAAAFAAAh0AAAAKQKADAABAAQh0AAAAKACBDgAAAAUg0AEAAKAABDoAAAAUgEAHAACAAhDoAAAAUAACHQAAAApAoAMAAEABCHQAAAAoAIEOAAAABSDQAQAAoAAEOgAAABSAQAcAAIACEOhAs1Eul6s9AjQrfmYAoHkR6ECh1dbWVm7Pnz9fcEATzJs3r3J7xZ8lAKCYBDpQaF26dKncXrJkSaZMmVLFaaD5WLhwYR5++OHK8oo/SwBAMQl0oNCOOOKIOstXXnmls+jQCMOHD8/cuXMry3379q3eMABAo5TK/qULFFi5XE7Pnj0zbdq0yrr+/ftnyJAh6d27d1q2bFnF6aBYyuVypk+fntGjR+eSSy6p/DKrpqYmM2fOTNeuXas8IQCwKgIdKLzrrrsugwcPrre+Y8eO6d69ezbccMOUSqUqTAbF8e677+aVV17JzJkz6903YMCAjBkzpgpTAQBNIdCBwiuXy7niiity/vnnu7wdmuizn/1shg0b5k3iAKAZ8Bp0oPBKpVLOPffcjBs3Lptvvnm1x4FmYaONNsp3vvOd3HjjjeIcAJoJZ9CBZqVcLmfatGkZP358Hnroobz55ptZuHBhtceCqqupqUn79u2zww47pG/fvtl3333TqlWrao8FADSBQAcAAIACcIk7AAAAFIBABwAAgAIQ6AAAAFAAAh0AAAAKQKADAABAAQh0AAAAKACBDgAAAAVQU+0BAJqiXC7nsccey/jx4zN58uTMnTs37777brXHgqqrqanJxhtvnB122CF9+/ZNnz590qpVq2qPBQA0QalcLperPQRAY9xyyy0566yz8vLLL1d7FCi8du3a5eyzz87FF1+cFi1cMAcAzYFABwqvXC7n8ssvz9ChQ+OvLGia/v37Z/jw4amtra32KADAagh0oPCuu+66DB48uN76TTbZJN27d0+bNm1SKpWqMBkUx6JFizJr1qzMnDmz3n0DBgzImDFjqjAVANAUAh0otHK5nJ49e2batGmVdf37988555yTXr16pWXLllWcDopn+vTpGTVqVC655JLKFSc1NTWZOXNmunbtWuXpAIBV8aI0oNCmTJlSJ84HDhyYsWPHZq+99hLn0IDtttsuF110Ua699trKuiVLlmTkyJFVnAoAaAyBDhTahAkT6iwPGTLE5ezQCIMGDUqHDh0qy+PHj6/eMABAowh0oNBeffXVyu2ampr06tWritNA81FbW5s99tijsrzizxIAUEwCHSi0hQsXVm63bdvW2XNognbt2lVur/izBAAUk0AHmg1xDk3jZwYAmheBDgAAAAUg0AEAAKAABDoAAAAUgEAHAACAAhDoAAAAUAACHQAAAApAoAMAAEABCHQAAAAoAIEOAAAABSDQAQAAoAAEOgAAABSAQAcAAIACEOgAAABQAAIdAAAACkCgAwAAQAEIdAAAACgAgQ4AAAAFINABAACgAAQ6AAAAFIBABwAAgAIQ6AAAAFAAAh0AAAAKQKADsMZOOeWUlEqlytePfvSjao8EANBsCXQA1sjbb7+dW2+9tc664cOHV2kaAIDmT6ADsEbGjRuXd955p866f/7zn5k8eXKVJgIAaN4EOgBrZMWz5W3atGlwPQAAjSfQAWiy559/Pvfdd1+SpFQq5bLLLqvcN2bMmCxatKhaowEANFsCHYAmGzFiRMrlcpLkgAMOyJe+9KV07tw5STJnzpzceeed1RwPAKBZEugANEm5XM6IESMqy6eeempqamoyYMCAyjqXuQMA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d9yRJNlqq63ywgsvNLgdAEDVlQEopCTlhv6aXrp0afnrX/96OUl50003LS9atKjO/bfeemu5VCqVW7VqVb7++uvLy5Ytq3P/bbfdVm7fvn05Sfnqq69e5Qy//vWvy0nKBxxwQKPn3mqrrcpJyn/5y19Wud2QIUPKScpbbLFF+d57761z3+LFi8uXXHJJ5XlMnjy53v5Jyi1btizvsssu5U6dOpUXL15cb5vZs2eXN9hgg/Luu+9eTlLeaqutGv08AAA+bC5xB2hmWrRokYsvvjg1NTV5/fXX88QTT1TumzdvXr74xS+mXC7nhhtuyJe+9KU6Z5qT984o33rrrSmVSjn//PMzY8aMD/spZNKkSbnqqqtSW1ubP/3pT9l///3r3F9TU5PvfOc7+e53v5tFixZl0KBBKa/kgq+TTz45s2fPzl133VXvvt/85jdZvHhxTjnllHXyPAAA1iaBDtAMtWrVKu3bt0+SLFmypLJ+xIgRmT17dnr37l3n0vj3O+igg3L88cfn3Xffzc9//vN1Pu/7XXnllSmXy/nKV76SHXfccaXbfetb30q3bt3y5JNPZsKECQ1uc9JJJ1Uu93+/UaNGpV27djn22GPX2uwAAOuKQAdohp5//vm8/vrr2WCDDfKxj32ssv73v/99kjT4uvT3O/nkk5NkpeG7rixdurRytnv5DCvTqlWrnHjiiUlWPud//dd/Zf/998/tt9+eefPmVdY/99xzmTRpUo477rhsuOGGa2l6AIB1R6ADNCPz5s3L/fffn/79+ydJBg8enA4dOlTunzp1apKkV69eqz3WHnvskSR54oknsnjx4rU/7Eo8//zzeeutt9KqVavssssuq91++ZyPPvroSrc55ZRT8s477+S3v/1tZd3o0aMr9wEANAcCHaDgVvw4sY022ij77bdfnn766fz0pz/NVVddVWfb5R9L1rlz59Uet0uXLkmScrmcOXPmrPW5V2b5jJtssklatmy52u2Xzzl79uyVbnPCCSekdevWlShP3gv0bt26NfgO8AAARVRT7QEAWLUVX0v+7rvvZsaMGXnwwQdz8cUXZ9ttt80RRxxRxemKoUOHDjnyyCNz2223ZdasWXnxxRfz9NNPZ8iQIY36JQAAQBEIdICCGzZsWL11jzzySA444IAcc8wxefzxx7PDDjskSTbddNO89NJLee211yrrVubVV19N8t4Z+k022WStz70ym266aZLkjTfeyNKlS1cb0MvnfP/nrb/fKaeckt/+9rcZO3Zsnn/++co6AIDmwiXuAM3QJz/5yZxxxhlZsmRJrr322sr6nj17JkmmTJmy2mP84x//SJLsvPPO2WCDDdbNoA3Yeuuts9FGG+Xdd9/NtGnTVrv98jl32223VW7Xt2/fdOjQISNGjMhvfvObfPzjH8/uu+++NkYGAPhQCHSAZmrrrbdOkkyfPr2yrm/fvkmSMWPGrHb/G2+8MUk+9EvkW7ZsmcMOOyzJ6udcvHhxxo0bl2T1c7Zu3TonnnhiHnnkkbzyyivOngMAzY5AB2imnnvuuSRJu3btKusGDRqUTTfdNA899FBGjhy50n3vvffe3HzzzWndunXOPPPMdT7r+w0ZMiRJ8tOf/jTPPPPMSrf74Q9/mJdffjk77bRTo36RcOqpp2bTTTdNp06dVvsRbgAARSPQAZqhRx55JDfccEOS/3fWPHkv1n/xi1+kVCrl9NNPzy9/+cuUy+U6+955553p169fyuVyLr300my11VYf6uxJ8qlPfSpf+9rXsmDBgvyf//N/8re//a3O/UuWLMkPfvCDXHDBBWnVqlWGDRuWUqm02uPut99+mT17dl577bWqPC8AgA/Cm8QBFNxpp51Wub1o0aLMmDEjDzzwQJYtW5ajjz46p556ap3t+/XrlxEjRuRLX/pSTj/99Fx44YXZc88907Jly0ydOjXPPPNMWrZsmR/+8Ic566yzPuRn8/9cfvnlWbZsWa6++ur06dMnu+66az7+8Y9nwYIFmTRpUl577bV06NAh48aNS+/evas2JwDAh0WgAxTc8OHDK7dbtGiRDh06ZP/998+pp56a0047LS1a1L8Y6pRTTskBBxyQn/zkJ5kwYULuuuuuLFu2LJtvvnnOOOOMfPWrX83OO+/8YT6Nelq0aJGf/OQnGThwYK699trce++9+d3vfpfWrVtnm222yZe//OWcffbZlXd9BwBY35XK77/2EQAAAPjQeQ06AAAAFIBABwAAgAIQ6AAAAFAAAh0AAAAKQKADAABAAQh0AAAAKACBDgAAAAUg0AEAAKAABDoAAAAUgEAHAACAAhDoAAAAUAACHQAAAApAoAMAAEABCHQAAAAoAIEOAAAABSDQAQAAoAAEOgAAABSAQAcAAIACEOgAAABQAAIdAAAACkCgAwAAQAEIdAAAACgAgQ4AAAAFINABAACgAAQ6AAAAFIBABwAAgAIQ6AAAAFAAAh0AAAAKQKADAABAAQh0AAAAKACBDgAAAAUg0AEAAKAA/n//KTTh4/bn2wAAAABJRU5ErkJggg==" /></p>
+<section id="tracing-ekspresi-a-b-c">
+<h3>Tracing ekspresi <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C</span></code><a class="headerlink" href="#tracing-ekspresi-a-b-c" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tahap</p></th>
+<th class="head"><p>Token</p></th>
+<th class="head"><p>Tindakan</p></th>
+<th class="head"><p>Hasil sementara</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>A</p></td>
+<td><p>Operand ditambahkan ke hasil</p></td>
+<td><p>A</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>+</p></td>
+<td><p>Operator masuk Stack</p></td>
+<td><p>A</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>B</p></td>
+<td><p>Operand ditambahkan ke hasil</p></td>
+<td><p>A B</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>*</p></td>
+<td><p>Prioritas <code class="docutils literal notranslate"><span class="pre">*</span></code> lebih tinggi, masuk Stack</p></td>
+<td><p>A B</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>C</p></td>
+<td><p>Operand ditambahkan ke hasil</p></td>
+<td><p>A B C</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Selesai</p></td>
+<td><p>Keluarkan <code class="docutils literal notranslate"><span class="pre">*</span></code>, lalu <code class="docutils literal notranslate"><span class="pre">+</span></code></p></td>
+<td><p>A B C * +</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Dari simulasi tersebut, dapat dilihat bahwa Stack membantu mengatur urutan operator berdasarkan prioritasnya. Operator yang memiliki prioritas lebih tinggi akan dikeluarkan lebih dahulu.</p>
+<p>Konversi ini penting karena Postfix dapat diproses dengan cara yang lebih sederhana, yaitu membaca operand dan operator secara berurutan tanpa perlu memeriksa tanda kurung lagi.</p>
+</section>
+</section>
+<section id="implementasi-program-infix-ke-postfix">
+<h2>7. Implementasi Program Infix ke Postfix<a class="headerlink" href="#implementasi-program-infix-ke-postfix" title="Link to this heading">#</a></h2>
+<p>Berikut adalah program Python untuk mengubah ekspresi Infix menjadi Postfix. Program menggunakan list Python sebagai Stack dan memanfaatkan aturan prioritas operator.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">infix_ke_postfix</span><span class="p">(</span><span class="n">ekspresi</span><span class="p">):</span>
+    <span class="n">prioritas</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'+'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'*'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+    <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">hasil</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">ekspresi</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">token</span><span class="o">.</span><span class="n">isalnum</span><span class="p">():</span>
+            <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">token</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">token</span> <span class="o">==</span> <span class="s1">')'</span><span class="p">:</span>
+            <span class="k">while</span> <span class="n">stack</span> <span class="ow">and</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'('</span><span class="p">:</span>
+                <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">while</span> <span class="p">(</span><span class="n">stack</span> <span class="ow">and</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'('</span> <span class="ow">and</span>
+                   <span class="n">prioritas</span><span class="p">[</span><span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span> <span class="o">&gt;=</span> <span class="n">prioritas</span><span class="p">[</span><span class="n">token</span><span class="p">]):</span>
+                <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+
+    <span class="k">while</span> <span class="n">stack</span><span class="p">:</span>
+        <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+
+    <span class="k">return</span> <span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">hasil</span><span class="p">)</span>
+
+
+<span class="n">ekspresi</span> <span class="o">=</span> <span class="s2">"A + B * C"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Infix  :"</span><span class="p">,</span> <span class="n">ekspresi</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Postfix:"</span><span class="p">,</span> <span class="n">infix_ke_postfix</span><span class="p">(</span><span class="n">ekspresi</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Infix  : A + B * C
+Postfix: A B C * +
+</pre></div>
+</div>
+</div>
+</div>
+<section id="penjelasan-alur-program">
+<h3>Penjelasan alur program<a class="headerlink" href="#penjelasan-alur-program" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">prioritas</span></code> menyimpan tingkat prioritas operator.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stack</span></code> digunakan untuk menampung operator sementara.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hasil</span></code> digunakan untuk menyimpan susunan Postfix.</p></li>
+<li><p>Program membaca ekspresi menggunakan <code class="docutils literal notranslate"><span class="pre">split()</span></code> agar setiap operand dan operator menjadi token.</p></li>
+<li><p>Operand langsung dimasukkan ke hasil.</p></li>
+<li><p>Operator disimpan di Stack sesuai aturan prioritas.</p></li>
+<li><p>Setelah semua token dibaca, operator yang tersisa dipindahkan ke hasil.</p></li>
+</ol>
+<p>Kode di atas menggunakan token yang dipisahkan spasi, misalnya <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C</span></code>.</p>
+<p>Hasil tersebut menunjukkan bahwa perkalian B dengan C diletakkan sebelum penjumlahan dengan A.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">infix_ke_postfix</span><span class="p">(</span><span class="n">ekspresi</span><span class="p">):</span>
+    <span class="n">prioritas</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'+'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'*'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+    <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">hasil</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">ekspresi</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">token</span><span class="o">.</span><span class="n">isalnum</span><span class="p">():</span>
+            <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">token</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">token</span> <span class="o">==</span> <span class="s1">')'</span><span class="p">:</span>
+            <span class="k">while</span> <span class="n">stack</span> <span class="ow">and</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'('</span><span class="p">:</span>
+                <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">stack</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Tanda kurung tidak seimbang"</span><span class="p">)</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">token</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">prioritas</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Operator tidak dikenal: "</span> <span class="o">+</span> <span class="n">token</span><span class="p">)</span>
+            <span class="k">while</span> <span class="p">(</span><span class="n">stack</span> <span class="ow">and</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'('</span> <span class="ow">and</span>
+                   <span class="n">prioritas</span><span class="p">[</span><span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span> <span class="o">&gt;=</span> <span class="n">prioritas</span><span class="p">[</span><span class="n">token</span><span class="p">]):</span>
+                <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+
+    <span class="k">while</span> <span class="n">stack</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Tanda kurung tidak seimbang"</span><span class="p">)</span>
+        <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+
+    <span class="k">return</span> <span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">hasil</span><span class="p">)</span>
+
+<span class="n">ekspresi</span> <span class="o">=</span> <span class="s2">"A + B * C"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Infix  :"</span><span class="p">,</span> <span class="n">ekspresi</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Postfix:"</span><span class="p">,</span> <span class="n">infix_ke_postfix</span><span class="p">(</span><span class="n">ekspresi</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Contoh lain:"</span><span class="p">,</span> <span class="n">infix_ke_postfix</span><span class="p">(</span><span class="s2">"( A + B ) * C"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Infix  : A + B * C
+Postfix: A B C * +
+Contoh lain: A B + C *
+</pre></div>
+</div>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+</section>
+</section>
+<section id="postfix-evaluation-evaluasi-postfix">
+<h2>8. Postfix Evaluation (Evaluasi Postfix)<a class="headerlink" href="#postfix-evaluation-evaluasi-postfix" title="Link to this heading">#</a></h2>
+<p>Postfix Evaluation adalah proses menghitung hasil dari ekspresi yang sudah berbentuk Postfix. Proses ini menggunakan Stack yang berfungsi menyimpan operand atau angka sementara.</p>
+<p>Berbeda dengan konversi Infix ke Postfix, pada evaluasi Postfix Stack digunakan untuk menyimpan nilai yang akan dihitung.</p>
+<section id="langkah-langkah-evaluasi">
+<h3>Langkah-langkah evaluasi<a class="headerlink" href="#langkah-langkah-evaluasi" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Buat Stack kosong.</p></li>
+<li><p>Baca ekspresi Postfix dari kiri ke kanan.</p></li>
+<li><p>Jika token berupa angka, ubah menjadi bilangan dan masukkan (<em>push</em>) ke Stack.</p></li>
+<li><p>Jika token berupa operator, keluarkan (<em>pop</em>) dua angka teratas dari Stack.</p></li>
+<li><p>Lakukan operasi sesuai operator. Angka yang keluar pertama menjadi operand kedua, sedangkan angka yang keluar kedua menjadi operand pertama.</p></li>
+<li><p>Masukkan hasil perhitungan kembali ke Stack.</p></li>
+<li><p>Setelah seluruh token diproses, nilai yang tersisa di Stack merupakan hasil akhir.</p></li>
+</ol>
+</section>
+<section id="id1">
+<h3>Contoh manual<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>Ekspresi Postfix: <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">5</span> <span class="pre">6</span> <span class="pre">*</span> <span class="pre">+</span></code></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Token</p></th>
+<th class="head"><p>Proses</p></th>
+<th class="head"><p>Isi Stack</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>Push 4</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>Push 5</p></td>
+<td><p>4, 5</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>Push 6</p></td>
+<td><p>4, 5, 6</p></td>
+</tr>
+<tr class="row-odd"><td><p>*</p></td>
+<td><p>5 × 6 = 30</p></td>
+<td><p>4, 30</p></td>
+</tr>
+<tr class="row-even"><td><p>+</p></td>
+<td><p>4 + 30 = 34</p></td>
+<td><p>34</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Hasil akhir adalah 34.</strong></p>
+<p>Contoh tersebut memperlihatkan bahwa angka dimasukkan terlebih dahulu. Ketika operator ditemukan, dua angka teratas diambil untuk dihitung, kemudian hasilnya disimpan kembali ke Stack.</p>
+</section>
+</section>
+<section id="program-postfix-evaluation">
+<h2>9. Program Postfix Evaluation<a class="headerlink" href="#program-postfix-evaluation" title="Link to this heading">#</a></h2>
+<p>Berikut adalah implementasi Python untuk menghitung ekspresi Postfix. Program ini menggunakan Stack untuk menyimpan angka sementara dan fungsi hitung() untuk melakukan operasi matematika.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hitung</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">angka1</span><span class="p">,</span> <span class="n">angka2</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">operator</span> <span class="o">==</span> <span class="s1">'+'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">angka1</span> <span class="o">+</span> <span class="n">angka2</span>
+    <span class="k">elif</span> <span class="n">operator</span> <span class="o">==</span> <span class="s1">'-'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">angka1</span> <span class="o">-</span> <span class="n">angka2</span>
+    <span class="k">elif</span> <span class="n">operator</span> <span class="o">==</span> <span class="s1">'*'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">angka1</span> <span class="o">*</span> <span class="n">angka2</span>
+    <span class="k">elif</span> <span class="n">operator</span> <span class="o">==</span> <span class="s1">'/'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">angka1</span> <span class="o">/</span> <span class="n">angka2</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluasi_postfix</span><span class="p">(</span><span class="n">ekspresi</span><span class="p">):</span>
+    <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">ekspresi</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">token</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">'-'</span><span class="p">)</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">token</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">angka2</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">angka1</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">hasil</span> <span class="o">=</span> <span class="n">hitung</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">angka1</span><span class="p">,</span> <span class="n">angka2</span><span class="p">)</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">hasil</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+
+
+<span class="n">ekspresi</span> <span class="o">=</span> <span class="s2">"4 5 6 * +"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Postfix:"</span><span class="p">,</span> <span class="n">ekspresi</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Hasil  :"</span><span class="p">,</span> <span class="n">evaluasi_postfix</span><span class="p">(</span><span class="n">ekspresi</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Postfix: 4 5 6 * +
+Hasil  : 34.0
+</pre></div>
+</div>
+</div>
+</div>
+<section id="id2">
+<h3>Penjelasan alur program<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Fungsi <code class="docutils literal notranslate"><span class="pre">hitung()</span></code> menentukan operasi berdasarkan operator yang ditemukan.</p></li>
+<li><p>Fungsi <code class="docutils literal notranslate"><span class="pre">evaluasi_postfix()</span></code> membuat Stack kosong.</p></li>
+<li><p>Program membaca token dari kiri ke kanan.</p></li>
+<li><p>Jika token angka, angka dimasukkan ke Stack.</p></li>
+<li><p>Jika token operator, dua angka diambil dari Stack dan dihitung.</p></li>
+<li><p>Hasil perhitungan dimasukkan kembali ke Stack.</p></li>
+<li><p>Nilai terakhir yang tersisa dikembalikan sebagai hasil.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hitung</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">angka1</span><span class="p">,</span> <span class="n">angka2</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">operator</span> <span class="o">==</span> <span class="s1">'+'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">angka1</span> <span class="o">+</span> <span class="n">angka2</span>
+    <span class="k">elif</span> <span class="n">operator</span> <span class="o">==</span> <span class="s1">'-'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">angka1</span> <span class="o">-</span> <span class="n">angka2</span>
+    <span class="k">elif</span> <span class="n">operator</span> <span class="o">==</span> <span class="s1">'*'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">angka1</span> <span class="o">*</span> <span class="n">angka2</span>
+    <span class="k">elif</span> <span class="n">operator</span> <span class="o">==</span> <span class="s1">'/'</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">angka1</span> <span class="o">/</span> <span class="n">angka2</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Operator tidak dikenal"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluasi_postfix</span><span class="p">(</span><span class="n">ekspresi</span><span class="p">):</span>
+    <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">ekspresi</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">token</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">'-'</span><span class="p">)</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">token</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">angka2</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">angka1</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">hitung</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">angka1</span><span class="p">,</span> <span class="n">angka2</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Ekspresi Postfix tidak valid"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+
+<span class="n">ekspresi</span> <span class="o">=</span> <span class="s2">"4 5 6 * +"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Postfix:"</span><span class="p">,</span> <span class="n">ekspresi</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Hasil  :"</span><span class="p">,</span> <span class="n">evaluasi_postfix</span><span class="p">(</span><span class="n">ekspresi</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Contoh lain (10 - 2):"</span><span class="p">,</span> <span class="n">evaluasi_postfix</span><span class="p">(</span><span class="s2">"10 2 -"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Postfix: 4 5 6 * +
+Hasil  : 34.0
+Contoh lain (10 - 2): 8.0
+</pre></div>
+</div>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+</section>
+</section>
+<section id="konversi-infix-ke-prefix">
+<h2>10. Konversi Infix ke Prefix<a class="headerlink" href="#konversi-infix-ke-prefix" title="Link to this heading">#</a></h2>
+<p>Konversi Infix ke Prefix adalah proses mengubah ekspresi yang operatornya berada di tengah operand menjadi ekspresi yang operatornya berada di depan operand.</p>
+<p>Berdasarkan materi, konversi dapat dilakukan dengan tiga langkah utama:</p>
+<ol class="arabic simple">
+<li><p><strong>Balik ekspresi Infix.</strong> Contohnya <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C</span></code> menjadi <code class="docutils literal notranslate"><span class="pre">C</span> <span class="pre">*</span> <span class="pre">B</span> <span class="pre">+</span> <span class="pre">A</span></code>. Ketika membalik ekspresi yang memiliki tanda kurung, tanda <code class="docutils literal notranslate"><span class="pre">(</span></code> diubah menjadi <code class="docutils literal notranslate"><span class="pre">)</span></code> dan tanda <code class="docutils literal notranslate"><span class="pre">)</span></code> diubah menjadi <code class="docutils literal notranslate"><span class="pre">(</span></code>.</p></li>
+<li><p><strong>Ubah ekspresi hasil pembalikan menjadi Postfix.</strong> Dengan contoh tersebut, hasilnya adalah <code class="docutils literal notranslate"><span class="pre">C</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">A</span> <span class="pre">+</span></code>.</p></li>
+<li><p><strong>Balik hasil Postfix.</strong> Hasil akhirnya menjadi Prefix, yaitu <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B</span> <span class="pre">C</span></code>.</p></li>
+</ol>
+<section id="contoh">
+<h3>Contoh<a class="headerlink" href="#contoh" title="Link to this heading">#</a></h3>
+<p>Ekspresi awal: <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C</span></code></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tahap</p></th>
+<th class="head"><p>Hasil</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Infix awal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Dibalik</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">C</span> <span class="pre">*</span> <span class="pre">B</span> <span class="pre">+</span> <span class="pre">A</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Menjadi Postfix</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">C</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">A</span> <span class="pre">+</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Dibalik kembali</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B</span> <span class="pre">C</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Hasil Prefix:</strong> <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">A</span> <span class="pre">*</span> <span class="pre">B</span> <span class="pre">C</span></code></p>
+<p>Artinya, komputer menjumlahkan A dengan hasil perkalian B dan C.</p>
+<p>Cara ini memanfaatkan proses konversi Postfix yang sudah dipelajari sebelumnya. Jadi, pemahaman tentang Stack dan prioritas operator sangat membantu dalam melakukan konversi Infix ke Prefix.</p>
+</section>
+</section>
+<section id="prefix-evaluation-evaluasi-prefix">
+<h2>11. Prefix Evaluation (Evaluasi Prefix)<a class="headerlink" href="#prefix-evaluation-evaluasi-prefix" title="Link to this heading">#</a></h2>
+<p>Prefix Evaluation adalah proses menghitung ekspresi yang operatornya berada sebelum operand. Berdasarkan materi, proses evaluasi Prefix dilakukan dengan membaca ekspresi dari <strong>kanan ke kiri</strong>.</p>
+<section id="langkah-langkah-evaluasi-prefix">
+<h3>Langkah-langkah evaluasi Prefix<a class="headerlink" href="#langkah-langkah-evaluasi-prefix" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Letakkan pembacaan pada bagian paling kanan ekspresi.</p></li>
+<li><p>Jika karakter atau token merupakan operand, masukkan ke Stack.</p></li>
+<li><p>Jika token merupakan operator, keluarkan dua operand dari Stack.</p></li>
+<li><p>Lakukan operasi sesuai operator, kemudian masukkan hasilnya kembali ke Stack.</p></li>
+<li><p>Lanjutkan pembacaan ke arah kiri sampai seluruh token selesai diproses.</p></li>
+<li><p>Nilai yang tersisa di Stack merupakan hasil akhir.</p></li>
+</ol>
+</section>
+<section id="id3">
+<h3>Contoh manual<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>Ekspresi Prefix: <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">4</span> <span class="pre">*</span> <span class="pre">5</span> <span class="pre">6</span></code></p>
+<p>Pembacaan dilakukan dari kanan ke kiri.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Token dibaca</p></th>
+<th class="head"><p>Proses</p></th>
+<th class="head"><p>Isi Stack</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>Push 6</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>Push 5</p></td>
+<td><p>6, 5</p></td>
+</tr>
+<tr class="row-even"><td><p>*</p></td>
+<td><p>5 × 6 = 30</p></td>
+<td><p>30</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Push 4</p></td>
+<td><p>30, 4</p></td>
+</tr>
+<tr class="row-even"><td><p>+</p></td>
+<td><p>4 + 30 = 34</p></td>
+<td><p>34</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Hasil akhir adalah 34.</strong></p>
+<p>Pada evaluasi Prefix, urutan pengambilan operand perlu diperhatikan. Program membaca dari kanan ke kiri sehingga operand pertama yang diambil dari Stack menjadi operand pertama untuk operasi.</p>
+</section>
+</section>
+<section id="program-infix-ke-prefix-evaluasi-prefix-dan-kesimpulan">
+<h2>12. Program Infix ke Prefix, Evaluasi Prefix, dan Kesimpulan<a class="headerlink" href="#program-infix-ke-prefix-evaluasi-prefix-dan-kesimpulan" title="Link to this heading">#</a></h2>
+<section id="a-program-infix-ke-prefix">
+<h3>A. Program Infix ke Prefix<a class="headerlink" href="#a-program-infix-ke-prefix" title="Link to this heading">#</a></h3>
+<p>Program berikut menerapkan cara membalik ekspresi, menukar tanda kurung, mengubahnya menjadi Postfix, lalu membalik hasilnya. Untuk menjaga urutan operasi pada operator dengan prioritas sama, konversi Postfix pada ekspresi yang sudah dibalik menggunakan aturan khusus.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">infix_ke_prefix</span><span class="p">(</span><span class="n">ekspresi</span><span class="p">):</span>
+    <span class="n">token</span> <span class="o">=</span> <span class="n">ekspresi</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="n">token_balik</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">bagian</span> <span class="ow">in</span> <span class="n">token</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">bagian</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
+            <span class="n">token_balik</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">')'</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">bagian</span> <span class="o">==</span> <span class="s1">')'</span><span class="p">:</span>
+            <span class="n">token_balik</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'('</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">token_balik</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bagian</span><span class="p">)</span>
+
+    <span class="n">prioritas</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'+'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'*'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+    <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">hasil</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">bagian</span> <span class="ow">in</span> <span class="n">token_balik</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">bagian</span><span class="o">.</span><span class="n">isalnum</span><span class="p">():</span>
+            <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bagian</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">bagian</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bagian</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">bagian</span> <span class="o">==</span> <span class="s1">')'</span><span class="p">:</span>
+            <span class="k">while</span> <span class="n">stack</span> <span class="ow">and</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'('</span><span class="p">:</span>
+                <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">while</span> <span class="p">(</span><span class="n">stack</span> <span class="ow">and</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'('</span> <span class="ow">and</span>
+                   <span class="n">prioritas</span><span class="p">[</span><span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span> <span class="o">&gt;</span> <span class="n">prioritas</span><span class="p">[</span><span class="n">bagian</span><span class="p">]):</span>
+                <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bagian</span><span class="p">)</span>
+
+    <span class="k">while</span> <span class="n">stack</span><span class="p">:</span>
+        <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+
+    <span class="k">return</span> <span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">hasil</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">infix_ke_prefix</span><span class="p">(</span><span class="s2">"A + B * C"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>+ A * B C
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="b-program-evaluasi-prefix">
+<h3>B. Program Evaluasi Prefix<a class="headerlink" href="#b-program-evaluasi-prefix" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">evaluasi_prefix</span><span class="p">(</span><span class="n">ekspresi</span><span class="p">):</span>
+    <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">ekspresi</span><span class="o">.</span><span class="n">split</span><span class="p">()[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">token</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">'-'</span><span class="p">)</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">token</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">angka1</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">angka2</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">hitung</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">angka1</span><span class="p">,</span> <span class="n">angka2</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Hasil Prefix:"</span><span class="p">,</span> <span class="n">evaluasi_prefix</span><span class="p">(</span><span class="s2">"+ 4 * 5 6"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hasil Prefix: 34.0
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">infix_ke_prefix</span><span class="p">(</span><span class="n">ekspresi</span><span class="p">):</span>
+    <span class="n">token</span> <span class="o">=</span> <span class="n">ekspresi</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="n">token_balik</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">bagian</span> <span class="ow">in</span> <span class="n">token</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">bagian</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
+            <span class="n">token_balik</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">')'</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">bagian</span> <span class="o">==</span> <span class="s1">')'</span><span class="p">:</span>
+            <span class="n">token_balik</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'('</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">token_balik</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bagian</span><span class="p">)</span>
+
+    <span class="n">prioritas</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'+'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'-'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'*'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+    <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">hasil</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">bagian</span> <span class="ow">in</span> <span class="n">token_balik</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">bagian</span><span class="o">.</span><span class="n">isalnum</span><span class="p">():</span>
+            <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bagian</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">bagian</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bagian</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">bagian</span> <span class="o">==</span> <span class="s1">')'</span><span class="p">:</span>
+            <span class="k">while</span> <span class="n">stack</span> <span class="ow">and</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'('</span><span class="p">:</span>
+                <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">stack</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Tanda kurung tidak seimbang"</span><span class="p">)</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">while</span> <span class="p">(</span><span class="n">stack</span> <span class="ow">and</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s1">'('</span> <span class="ow">and</span>
+                   <span class="n">prioritas</span><span class="p">[</span><span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span> <span class="o">&gt;</span> <span class="n">prioritas</span><span class="p">[</span><span class="n">bagian</span><span class="p">]):</span>
+                <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bagian</span><span class="p">)</span>
+
+    <span class="k">while</span> <span class="n">stack</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'('</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Tanda kurung tidak seimbang"</span><span class="p">)</span>
+        <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">())</span>
+
+    <span class="k">return</span> <span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">hasil</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluasi_prefix</span><span class="p">(</span><span class="n">ekspresi</span><span class="p">):</span>
+    <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">ekspresi</span><span class="o">.</span><span class="n">split</span><span class="p">()[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">token</span><span class="o">.</span><span class="n">lstrip</span><span class="p">(</span><span class="s1">'-'</span><span class="p">)</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">token</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">angka1</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">angka2</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">hitung</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">angka1</span><span class="p">,</span> <span class="n">angka2</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">stack</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Ekspresi Prefix tidak valid"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Infix  :"</span><span class="p">,</span> <span class="s2">"A + B * C"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Prefix :"</span><span class="p">,</span> <span class="n">infix_ke_prefix</span><span class="p">(</span><span class="s2">"A + B * C"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Evaluasi Prefix + 4 * 5 6 ="</span><span class="p">,</span> <span class="n">evaluasi_prefix</span><span class="p">(</span><span class="s2">"+ 4 * 5 6"</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Infix  : A + B * C
+Prefix : + A * B C
+Evaluasi Prefix + 4 * 5 6 = 34.0
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="c-kesimpulan">
+<h3>C. Kesimpulan<a class="headerlink" href="#c-kesimpulan" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Infix menempatkan operator di antara operand, Prefix menempatkan operator sebelum operand, sedangkan Postfix menempatkan operator setelah operand.</p></li>
+<li><p>Operator precedence digunakan untuk menentukan urutan pengerjaan operasi.</p></li>
+<li><p>Stack berperan penting dalam proses konversi Infix ke Postfix serta evaluasi ekspresi Postfix dan Prefix.</p></li>
+<li><p>Konversi Infix ke Prefix dapat dilakukan dengan membalik ekspresi, menyesuaikan tanda kurung, mengubahnya menjadi Postfix, lalu membalik hasilnya.</p></li>
+<li><p>Evaluasi Postfix dilakukan dari kiri ke kanan, sedangkan evaluasi Prefix dilakukan dari kanan ke kiri.</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="1_Stack.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><strong>1. STACK</strong></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="3_1_Sorting.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><strong>3.1 Sorting</strong></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pendahuluan-ekspresi-matematika">1. Pendahuluan Ekspresi Matematika</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pengertian-infix-prefix-dan-postfix">2. Pengertian Infix, Prefix, dan Postfix</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-infix-expression">A. Infix Expression</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-prefix-expression">B. Prefix Expression</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-postfix-expression">C. Postfix Expression</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operator-precedence-prioritas-operator">3. Operator Precedence (Prioritas Operator)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contoh-penerapan">Contoh penerapan</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-dan-contoh-ketiga-notasi">4. Perbandingan dan Contoh Ketiga Notasi</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simulasi-sederhana">Simulasi sederhana</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#konversi-infix-ke-postfix">5. Konversi Infix ke Postfix</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#langkah-langkah-konversi">Langkah-langkah konversi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contoh-manual">Contoh manual</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ilustrasi-proses-stack-pada-konversi-postfix">6. Ilustrasi Proses Stack pada Konversi Postfix</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tracing-ekspresi-a-b-c">Tracing ekspresi <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span> <span class="pre">*</span> <span class="pre">C</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementasi-program-infix-ke-postfix">7. Implementasi Program Infix ke Postfix</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#penjelasan-alur-program">Penjelasan alur program</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#postfix-evaluation-evaluasi-postfix">8. Postfix Evaluation (Evaluasi Postfix)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#langkah-langkah-evaluasi">Langkah-langkah evaluasi</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Contoh manual</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#program-postfix-evaluation">9. Program Postfix Evaluation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Penjelasan alur program</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#konversi-infix-ke-prefix">10. Konversi Infix ke Prefix</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contoh">Contoh</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prefix-evaluation-evaluasi-prefix">11. Prefix Evaluation (Evaluasi Prefix)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#langkah-langkah-evaluasi-prefix">Langkah-langkah evaluasi Prefix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Contoh manual</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#program-infix-ke-prefix-evaluasi-prefix-dan-kesimpulan">12. Program Infix ke Prefix, Evaluasi Prefix, dan Kesimpulan</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-program-infix-ke-prefix">A. Program Infix ke Prefix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#b-program-evaluasi-prefix">B. Program Evaluasi Prefix</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c-kesimpulan">C. Kesimpulan</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

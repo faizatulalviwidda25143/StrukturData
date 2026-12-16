@@ -1,0 +1,86 @@
+Traceback (most recent call last):
+  File "/usr/local/python/3.14.2/lib/python3.14/site-packages/jupyter_cache/executors/utils.py", line 58, in single_nb_execution
+    executenb(
+    ~~~~~~~~~^
+        nb,
+        ^^^
+    ...<4 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/home/codespace/.local/lib/python3.14/site-packages/nbclient/client.py", line 1323, in execute
+    return NotebookClient(nb=nb, resources=resources, km=km, **kwargs).execute()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/codespace/.local/lib/python3.14/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/python/3.14.2/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/codespace/.local/lib/python3.14/site-packages/nbclient/client.py", line 709, in async_execute
+    await self.async_execute_cell(
+        cell, index, execution_count=self.code_cells_executed + 1
+    )
+  File "/home/codespace/.local/lib/python3.14/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/home/codespace/.local/lib/python3.14/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+import matplotlib.pyplot as plt
+
+def visualisasi_binary_search(arr, target):
+    arr = sorted(arr)
+    first, last = 0, len(arr) - 1
+    langkah = []
+
+    while first <= last:
+        mid = (first + last) // 2
+        langkah.append((first, mid, last, arr[mid] == target))
+        if arr[mid] == target:
+            break
+        elif target < arr[mid]:
+            last = mid - 1
+        else:
+            first = mid + 1
+
+    fig, axes = plt.subplots(len(langkah), 1, figsize=(9, 1.6 * len(langkah)))
+    if len(langkah) == 1:
+        axes = [axes]
+
+    for idx, (f, m, l, ketemu) in enumerate(langkah):
+        ax = axes[idx]
+        ax.set_title(f"Langkah {idx+1}: first={f}, mid={m} (nilai={arr[m]}), last={l}", fontsize=10)
+        for i, val in enumerate(arr):
+            if i == m:
+                c = '#66BB6A' if ketemu else '#FFEE58'
+            elif f <= i <= l:
+                c = '#90CAF9'
+            else:
+                c = '#E0E0E0'
+            rect = plt.Rectangle((i, 0), 0.85, 0.7, facecolor=c, edgecolor='black')
+            ax.add_patch(rect)
+            ax.text(i + 0.425, 0.35, str(val), ha='center', va='center', fontweight='bold')
+        ax.set_xlim(-0.2, len(arr))
+        ax.set_ylim(-0.1, 0.9)
+        ax.axis('off')
+
+    plt.tight_layout()
+    plt.show()
+
+visualisasi_binary_search([1, 7, 11, 23, 39, 43, 56], 39)
+
+------------------
+
+
+[31m---------------------------------------------------------------------------[39m
+[31mModuleNotFoundError[39m                       Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[10][39m[32m, line 1[39m
+[32m----> [39m[32m1[39m [38;5;28;01mimport[39;00m matplotlib.pyplot [38;5;28;01mas[39;00m plt
+[32m      2[39m 
+[32m      3[39m [38;5;28;01mdef[39;00m visualisasi_binary_search(arr, target):
+[32m      4[39m     arr = sorted(arr)
+
+[31mModuleNotFoundError[39m: No module named 'matplotlib'
+

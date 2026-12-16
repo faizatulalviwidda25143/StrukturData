@@ -1,0 +1,1330 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6. Linked List &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '6_Linked_List';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="7. Tree, Binary Tree &amp; Parsing" href="7_Tree_Binary_Tree_%26_Parsing.html" />
+    <link rel="prev" title="5. Hashing" href="5_Hashing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/zoom.png" class="logo__image only-light" alt="My sample book - Home"/>
+    <img src="_static/zoom.png" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome to your Jupyter Book
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_Stack.html"><strong>1. STACK</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="2_Infix_Prefix_dan_Postfix.html"><strong>2. INFIX PREFIX dan POSTFIX</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_1_Sorting.html"><strong>3.1 Sorting</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="3_2_Sorting.html"><strong>3.2 Sorting</strong></a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="3_3_Sorting.html"><strong>3.3 Sorting</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="4_Searching.html"><strong>4. Searching</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="5_Hashing.html"><strong>5. Hashing</strong></a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>6. Linked List</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="7_Tree_Binary_Tree_%26_Parsing.html"><strong>7. Tree, Binary Tree &amp; Parsing</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="8_Graph_dan_Graph_Traversal.html"><strong>8. Graph dan Graph Traversal</strong></a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2F6_Linked_List.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/6_Linked_List.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6. Linked List</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#konsep-dasar">1. Konsep Dasar</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#node">1.2 Node</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#head">1.3 Head</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#satu-node-dan-contoh-linked-list-50-20-12-3-9">Satu node, dan contoh linked list 50 -&gt; 20 -&gt; 12 -&gt; 3 -&gt; 9</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-node">2. Class Node</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-linked-list">3. Class Linked List</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-menambah-node-di-awal">4. Add: Menambah Node di Awal</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prinsip">4.1 Prinsip</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kesalahan-umum-head-diubah-terlalu-awal">4.2 Kesalahan umum: <code class="docutils literal notranslate"><span class="pre">head</span></code> diubah terlalu awal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simulasi-add-bertahap">4.3 Simulasi <code class="docutils literal notranslate"><span class="pre">add()</span></code> bertahap</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#traversal-size-dan-search">5. Traversal, Size, dan Search</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#traversal">5.1 Traversal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#size-menghitung-jumlah-node">5.2 size(): menghitung jumlah node</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#search-mencari-data">5.3 search(): mencari data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#remove-menghapus-node">6. Remove: Menghapus Node</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mengapa-perlu-previous">6.1 Mengapa perlu <code class="docutils literal notranslate"><span class="pre">previous</span></code>?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menyisipkan-node-insertnext-dan-insertprevious">7. Menyisipkan Node (insertNext dan insertPrevious)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#insertnext-target-item">7.1 insertNext(target, item)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#insertprevious-target-item">7.2 insertPrevious(target, item)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ordered-linked-list-list-terurut">8. Ordered Linked List (List Terurut)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-mencari-posisi-penyisipan">8.1 add(): mencari posisi penyisipan</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#search-yang-berhenti-lebih-cepat">8.2 search() yang berhenti lebih cepat</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#double-linked-list">9. Double Linked List</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-dan-kompleksitas">10. Perbandingan dan Kompleksitas</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linked-list-dan-array">10.1 Linked list dan array</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kompleksitas-operasi">10.2 Kompleksitas operasi</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="linked-list">
+<h1><strong>6. Linked List</strong><a class="headerlink" href="#linked-list" title="Link to this heading">#</a></h1>
+<section id="konsep-dasar">
+<h2>1. Konsep Dasar<a class="headerlink" href="#konsep-dasar" title="Link to this heading">#</a></h2>
+<p>Linked list adalah salah satu struktur data utama, bersama <em>stack/queue</em>, <em>hash</em>, <em>heap</em>, dan <em>tree</em>. Berbeda dengan array yang menyimpan data berurutan di memori, pada linked list data <strong>terpisah tetapi saling terhubung</strong>: alamat node tidak harus berurutan, dan urutan logisnya ditentukan oleh relasi <code class="docutils literal notranslate"><span class="pre">next</span></code>.</p>
+<section id="node">
+<h3>1.2 Node<a class="headerlink" href="#node" title="Link to this heading">#</a></h3>
+<p>Satu <strong>node</strong> menyimpan dua hal:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data</span></code>: nilai yang disimpan</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">next</span></code>: referensi (pointer) ke node berikutnya, atau <code class="docutils literal notranslate"><span class="pre">None</span></code> jika node itu yang terakhir</p></li>
+</ul>
+</section>
+<section id="head">
+<h3>1.3 Head<a class="headerlink" href="#head" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">head</span></code> adalah referensi eksternal yang menunjuk ke <strong>node pertama</strong>. Jika <code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">=</span> <span class="pre">None</span></code>, list kosong. Node terakhir punya <code class="docutils literal notranslate"><span class="pre">next</span> <span class="pre">=</span> <span class="pre">None</span></code>.</p>
+</section>
+</section>
+<section id="satu-node-dan-contoh-linked-list-50-20-12-3-9">
+<h2>Satu node, dan contoh linked list 50 -&gt; 20 -&gt; 12 -&gt; 3 -&gt; 9<a class="headerlink" href="#satu-node-dan-contoh-linked-list-50-20-12-3-9" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Anatomi satu Node: data | next"</span><span class="p">,</span> <span class="p">[</span><span class="mi">93</span><span class="p">],</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="p">(</span><span class="s2">"data menyimpan nilai, next menyimpan node berikutnya"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)})])</span>
+<span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Linked list dengan 5 node"</span><span class="p">,</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="p">{})],</span> <span class="s2">"Panah = referensi antar-node, bukan alamat memori fisik"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">NameError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Anatomi satu Node: data | next"</span><span class="p">,</span> <span class="p">[</span><span class="mi">93</span><span class="p">],</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="p">(</span><span class="s2">"data menyimpan nilai, next menyimpan node berikutnya"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)})])</span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Linked list dengan 5 node"</span><span class="p">,</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="p">{})],</span> <span class="s2">"Panah = referensi antar-node, bukan alamat memori fisik"</span><span class="p">)</span>
+
+<span class="ne">NameError</span>: name 'draw_rows' is not defined
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="class-node">
+<h2>2. Class Node<a class="headerlink" href="#class-node" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Node</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">getData</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">getNext</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">next</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setData</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_data</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">new_data</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setNext</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_next</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="n">new_next</span>
+
+<span class="n">a</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="mi">93</span><span class="p">)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">a</span><span class="o">.</span><span class="n">setNext</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span><span class="o">.</span><span class="n">getData</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>20
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="class-linked-list">
+<h2>3. Class Linked List<a class="headerlink" href="#class-linked-list" title="Link to this heading">#</a></h2>
+<p>Class <code class="docutils literal notranslate"><span class="pre">LinkedList</span></code> hanya menyimpan <code class="docutils literal notranslate"><span class="pre">head</span></code>. Pada slide, class ini bernama <code class="docutils literal notranslate"><span class="pre">UnorderedList</span></code> (list tak terurut). Method lain ditambahkan satu per satu di bagian berikutnya.</p>
+<p>Agar bisa menambahkan method per sel, kita pakai decorator kecil <code class="docutils literal notranslate"><span class="pre">&#64;method_of(LinkedList)</span></code>. Ini hanya trik supaya notebook bisa dijelaskan bertahap; di file <code class="docutils literal notranslate"><span class="pre">.py</span></code> biasa, semua method cukup ditulis di dalam class.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">method_of</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Menempelkan fungsi sebagai method pada class (khusus agar notebook bisa bertahap)."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tempel</span><span class="p">(</span><span class="n">fn</span><span class="p">):</span>
+        <span class="nb">setattr</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">fn</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">fn</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">fn</span>
+    <span class="k">return</span> <span class="n">tempel</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LinkedList</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">isEmpty</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="ow">is</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Cetak dalam bentuk: Head -&gt; 21 -&gt; 45 -&gt; None"""</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Head -&gt; "</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+        <span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">getData</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">" -&gt; "</span><span class="p">)</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"None"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">toList</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Pembantu: ubah isi list menjadi list Python (dipakai untuk menggambar)."""</span>
+        <span class="n">hasil</span><span class="p">,</span> <span class="n">current</span> <span class="o">=</span> <span class="p">[],</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span>
+        <span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">getData</span><span class="p">())</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">hasil</span>
+
+<span class="n">mylist</span> <span class="o">=</span> <span class="n">LinkedList</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mylist</span><span class="o">.</span><span class="n">head</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mylist</span><span class="o">.</span><span class="n">isEmpty</span><span class="p">())</span>
+<span class="n">mylist</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>None
+True
+Head -&gt; None
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="add-menambah-node-di-awal">
+<h2>4. Add: Menambah Node di Awal<a class="headerlink" href="#add-menambah-node-di-awal" title="Link to this heading">#</a></h2>
+<section id="prinsip">
+<h3>4.1 Prinsip<a class="headerlink" href="#prinsip" title="Link to this heading">#</a></h3>
+<p>Menambah di awal (<em>prepend</em>) hanya butuh dua langkah, dan <strong>urutannya wajib</strong>:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">temp.next</span> <span class="pre">=</span> <span class="pre">head</span></code>: tautkan node baru ke list lama</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">=</span> <span class="pre">temp</span></code>: ubah <code class="docutils literal notranslate"><span class="pre">head</span></code> agar menunjuk node baru</p></li>
+</ol>
+<p>Contoh: list <code class="docutils literal notranslate"><span class="pre">30</span> <span class="pre">→</span> <span class="pre">25</span> <span class="pre">→</span> <span class="pre">40</span></code>, lalu <code class="docutils literal notranslate"><span class="pre">add(32)</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nd">@method_of</span><span class="p">(</span><span class="n">LinkedList</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+    <span class="n">temp</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+    <span class="n">temp</span><span class="o">.</span><span class="n">setNext</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">)</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">temp</span>
+
+<span class="n">contoh</span> <span class="o">=</span> <span class="n">LinkedList</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">30</span><span class="p">]:</span>
+    <span class="n">contoh</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="n">draw_rows</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"Sebelum add(32)"</span><span class="p">,</span> <span class="n">contoh</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="p">{}),</span>
+<span class="p">])</span>
+<span class="n">contoh</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+<span class="n">draw_rows</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"Sesudah add(32): 32 -&gt; 30 -&gt; 25 -&gt; 40 -&gt; None"</span><span class="p">,</span> <span class="n">contoh</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="p">(</span><span class="s2">"node baru"</span><span class="p">,</span> <span class="n">HIJAU</span><span class="p">)}),</span>
+<span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/6e6512268f860a000fe6d0dee218a89349d5f2be79e88a6a214f4b21cd0e553c.png" src="_images/6e6512268f860a000fe6d0dee218a89349d5f2be79e88a6a214f4b21cd0e553c.png" />
+<img alt="_images/fe7bfdee9c8c6191f0ff7145328c8cac33e5b78df84e233101291ec33066817e.png" src="_images/fe7bfdee9c8c6191f0ff7145328c8cac33e5b78df84e233101291ec33066817e.png" />
+</div>
+</div>
+<p>Semua node lama tetap terhubung, karena node baru lebih dulu ditautkan ke list lama.</p>
+</section>
+<section id="kesalahan-umum-head-diubah-terlalu-awal">
+<h3>4.2 Kesalahan umum: <code class="docutils literal notranslate"><span class="pre">head</span></code> diubah terlalu awal<a class="headerlink" href="#kesalahan-umum-head-diubah-terlalu-awal" title="Link to this heading">#</a></h3>
+<p>Jika urutan dibalik:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">temp</span>          <span class="c1"># head sudah pindah ke node baru</span>
+<span class="n">temp</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span>     <span class="c1"># head sekarang adalah temp itu sendiri!</span>
+</pre></div>
+</div>
+<p>maka <code class="docutils literal notranslate"><span class="pre">temp.next</span></code> menunjuk <strong>dirinya sendiri</strong>, dan rangkaian lama (30 → 25 → 40) tidak terjangkau lagi dari <code class="docutils literal notranslate"><span class="pre">head</span></code>. Buktikan dengan kode:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">salah</span> <span class="o">=</span> <span class="n">LinkedList</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">30</span><span class="p">]:</span>
+    <span class="n">salah</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="n">temp</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+<span class="n">salah</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">temp</span>
+<span class="n">temp</span><span class="o">.</span><span class="n">setNext</span><span class="p">(</span><span class="n">salah</span><span class="o">.</span><span class="n">head</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"temp menunjuk dirinya sendiri?"</span><span class="p">,</span> <span class="n">temp</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span> <span class="ow">is</span> <span class="n">temp</span><span class="p">)</span>
+
+<span class="n">current</span><span class="p">,</span> <span class="n">jalan</span> <span class="o">=</span> <span class="n">salah</span><span class="o">.</span><span class="n">head</span><span class="p">,</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="n">jalan</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">getData</span><span class="p">());</span> <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Penelusuran 5 langkah:"</span><span class="p">,</span> <span class="n">jalan</span><span class="p">,</span> <span class="s2">"...tidak pernah mencapai 30, 25, 40"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>temp menunjuk dirinya sendiri? True
+Penelusuran 5 langkah: [32, 32, 32, 32, 32] ...tidak pernah mencapai 30, 25, 40
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="simulasi-add-bertahap">
+<h3>4.3 Simulasi <code class="docutils literal notranslate"><span class="pre">add()</span></code> bertahap<a class="headerlink" href="#simulasi-add-bertahap" title="Link to this heading">#</a></h3>
+<p>Memasukkan <code class="docutils literal notranslate"><span class="pre">34</span></code>, <code class="docutils literal notranslate"><span class="pre">45</span></code>, <code class="docutils literal notranslate"><span class="pre">21</span></code> berturut-turut. Perhatikan bahwa <strong>data terakhir yang dimasukkan berada paling depan</strong>, sehingga urutan akhirnya <code class="docutils literal notranslate"><span class="pre">21</span> <span class="pre">→</span> <span class="pre">45</span> <span class="pre">→</span> <span class="pre">34</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sim</span> <span class="o">=</span> <span class="n">LinkedList</span><span class="p">()</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">34</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">21</span><span class="p">]:</span>
+    <span class="n">sim</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="sa">f</span><span class="s2">"add(</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">sim</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="p">(</span><span class="s2">"baru"</span><span class="p">,</span> <span class="n">HIJAU</span><span class="p">)}))</span>
+<span class="n">draw_rows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/551c5e26de7168c8c6d82616216fdba46138da5fbaaed3f0f372f265cc59267b.png" src="_images/551c5e26de7168c8c6d82616216fdba46138da5fbaaed3f0f372f265cc59267b.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Head -&gt; 21 -&gt; 45 -&gt; 34 -&gt; None
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="traversal-size-dan-search">
+<h2>5. Traversal, Size, dan Search<a class="headerlink" href="#traversal-size-dan-search" title="Link to this heading">#</a></h2>
+<section id="traversal">
+<h3>5.1 Traversal<a class="headerlink" href="#traversal" title="Link to this heading">#</a></h3>
+<p><strong>Traversal</strong> adalah menelusuri node satu per satu, dimulai dari <code class="docutils literal notranslate"><span class="pre">head</span></code> sampai <code class="docutils literal notranslate"><span class="pre">None</span></code>. Pointer bantu <code class="docutils literal notranslate"><span class="pre">current</span></code> yang bergerak (<code class="docutils literal notranslate"><span class="pre">current</span> <span class="pre">=</span> <span class="pre">current.getNext()</span></code>), sedangkan <code class="docutils literal notranslate"><span class="pre">head</span></code> tidak diubah.</p>
+<p>Kerangka dasarnya:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span>
+<span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># proses data pada current</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="size-menghitung-jumlah-node">
+<h3>5.2 size(): menghitung jumlah node<a class="headerlink" href="#size-menghitung-jumlah-node" title="Link to this heading">#</a></h3>
+<p>Setiap node yang dikunjungi menaikkan <code class="docutils literal notranslate"><span class="pre">count</span></code> satu kali. Saat <code class="docutils literal notranslate"><span class="pre">current</span> <span class="pre">=</span> <span class="pre">None</span></code>, penelusuran berhenti.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nd">@method_of</span><span class="p">(</span><span class="n">LinkedList</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">count</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">LinkedList</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">45</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">84</span><span class="p">]:</span>
+    <span class="n">data</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="c1"># Visualisasi: posisi current dan nilai count di tiap langkah</span>
+<span class="n">nilai</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">toList</span><span class="p">()</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[(</span><span class="sa">f</span><span class="s2">"current di node </span><span class="si">{</span><span class="n">nilai</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">  -&gt;  count = </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">nilai</span><span class="p">,</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="p">(</span><span class="s2">"current"</span><span class="p">,</span> <span class="n">KUNING</span><span class="p">)})</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nilai</span><span class="p">))]</span>
+<span class="n">draw_rows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"size() ="</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">size</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/89b3d5d5de20e699dc9cad0f74c688e72d24313156ba327a2b6d03fed228071e.png" src="_images/89b3d5d5de20e699dc9cad0f74c688e72d24313156ba327a2b6d03fed228071e.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>size() = 4
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="search-mencari-data">
+<h3>5.3 search(): mencari data<a class="headerlink" href="#search-mencari-data" title="Link to this heading">#</a></h3>
+<p>Periksa data pada <code class="docutils literal notranslate"><span class="pre">current</span></code>. Jika cocok, kembalikan <code class="docutils literal notranslate"><span class="pre">True</span></code>; jika sampai <code class="docutils literal notranslate"><span class="pre">None</span></code>, kembalikan <code class="docutils literal notranslate"><span class="pre">False</span></code>. Pada slide, ini ditulis dengan variabel bantu <code class="docutils literal notranslate"><span class="pre">found</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">found</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="k">while</span> <span class="n">current</span> <span class="o">!=</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">found</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">current</span><span class="o">.</span><span class="n">getData</span><span class="p">()</span> <span class="o">==</span> <span class="n">item</span><span class="p">:</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+<span class="k">return</span> <span class="n">found</span>
+</pre></div>
+</div>
+<p>Di sini dipakai versi dari PDF yang langsung <code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">True</span></code> begitu ketemu (hasilnya sama).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nd">@method_of</span><span class="p">(</span><span class="n">LinkedList</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">search</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span>
+    <span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">current</span><span class="o">.</span><span class="n">getData</span><span class="p">()</span> <span class="o">==</span> <span class="n">item</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+<span class="n">nilai</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">toList</span><span class="p">()</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[(</span><span class="sa">f</span><span class="s2">"cari 34: periksa </span><span class="si">{</span><span class="n">nilai</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"  -&gt; KETEMU"</span> <span class="k">if</span> <span class="n">nilai</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="mi">34</span> <span class="k">else</span> <span class="s2">""</span><span class="p">),</span>
+         <span class="n">nilai</span><span class="p">,</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="p">(</span><span class="s2">"current"</span><span class="p">,</span> <span class="n">HIJAU</span> <span class="k">if</span> <span class="n">nilai</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="mi">34</span> <span class="k">else</span> <span class="n">KUNING</span><span class="p">)})</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+<span class="n">draw_rows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="mi">34</span><span class="p">),</span> <span class="n">data</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="mi">99</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/535da761504a7dd2ae1019df650107902019cf80b6656df7bb4fb2b4470e4174.png" src="_images/535da761504a7dd2ae1019df650107902019cf80b6656df7bb4fb2b4470e4174.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True False
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="remove-menghapus-node">
+<h2>6. Remove: Menghapus Node<a class="headerlink" href="#remove-menghapus-node" title="Link to this heading">#</a></h2>
+<section id="mengapa-perlu-previous">
+<h3>6.1 Mengapa perlu <code class="docutils literal notranslate"><span class="pre">previous</span></code>?<a class="headerlink" href="#mengapa-perlu-previous" title="Link to this heading">#</a></h3>
+<p>Agar node di tengah bisa dihapus, kita butuh node <strong>sebelumnya</strong> (<code class="docutils literal notranslate"><span class="pre">previous</span></code>) supaya bisa ditautkan langsung ke <code class="docutils literal notranslate"><span class="pre">current.next</span></code>. Dengan begitu node yang dihapus tidak lagi berada dalam rantai.</p>
+<p>Ada empat kasus yang harus ditangani:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Kasus</p></th>
+<th class="head"><p>Penanganan</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>List kosong</p></td>
+<td><p>langsung <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Node pertama (<code class="docutils literal notranslate"><span class="pre">previous</span></code> = <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">head</span> <span class="pre">=</span> <span class="pre">current.next</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Node tengah atau akhir</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">previous.next</span> <span class="pre">=</span> <span class="pre">current.next</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Nilai tidak ada</p></td>
+<td><p>berhenti di <code class="docutils literal notranslate"><span class="pre">None</span></code>, kembalikan <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nd">@method_of</span><span class="p">(</span><span class="n">LinkedList</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span>
+    <span class="n">previous</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">current</span><span class="o">.</span><span class="n">getData</span><span class="p">()</span> <span class="o">==</span> <span class="n">item</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">previous</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">previous</span><span class="o">.</span><span class="n">setNext</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">())</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="n">current</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+<span class="n">lst</span> <span class="o">=</span> <span class="n">LinkedList</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">30</span><span class="p">]:</span>
+    <span class="n">lst</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Sebelum remove(40)"</span><span class="p">,</span> <span class="n">lst</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="s2">"previous"</span><span class="p">,</span> <span class="n">KUNING</span><span class="p">),</span> <span class="mi">2</span><span class="p">:</span> <span class="p">(</span><span class="s2">"current (hapus)"</span><span class="p">,</span> <span class="n">MERAH</span><span class="p">)})])</span>
+<span class="n">lst</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
+<span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Sesudah: 40 tidak lagi dalam rantai"</span><span class="p">,</span> <span class="n">lst</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="p">{})])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/50a2b1ebe0a2496c0f107834ffb660d057b6c8e760bcb3e0987de0967ae18fac.png" src="_images/50a2b1ebe0a2496c0f107834ffb660d057b6c8e760bcb3e0987de0967ae18fac.png" />
+<img alt="_images/d73be535d5c87ee486b9efdc46f3bd229d7e00ef2ea8efdf377b5ead502fb821.png" src="_images/d73be535d5c87ee486b9efdc46f3bd229d7e00ef2ea8efdf377b5ead502fb821.png" />
+</div>
+</div>
+<p>Untuk menghapus <strong>node pertama</strong>, <code class="docutils literal notranslate"><span class="pre">previous</span></code> masih <code class="docutils literal notranslate"><span class="pre">None</span></code>, sehingga <code class="docutils literal notranslate"><span class="pre">head</span></code> dipindah ke node berikutnya.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Sebelum remove(30)  (node pertama)"</span><span class="p">,</span> <span class="n">lst</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="p">(</span><span class="s2">"current (hapus)"</span><span class="p">,</span> <span class="n">MERAH</span><span class="p">)})])</span>
+<span class="n">lst</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Sesudah: head pindah ke 25"</span><span class="p">,</span> <span class="n">lst</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="p">{})])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">lst</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">99</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">LinkedList</span><span class="p">()</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/db4aeda7892622370da924d8c9c1fef515fda2b5fe6fcf6d14351cedbe7e3942.png" src="_images/db4aeda7892622370da924d8c9c1fef515fda2b5fe6fcf6d14351cedbe7e3942.png" />
+<img alt="_images/cec7ac9919d3948f2589429f0f33ea2123927d5996a87d4a21de9dccf31e55ac.png" src="_images/cec7ac9919d3948f2589429f0f33ea2123927d5996a87d4a21de9dccf31e55ac.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>False
+False
+</pre></div>
+</div>
+</div>
+</div>
+<blockquote>
+<div><p><strong>Catatan:</strong> pada slide, <code class="docutils literal notranslate"><span class="pre">remove</span></code> memakai <code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">not</span> <span class="pre">found</span></code> tanpa memeriksa <code class="docutils literal notranslate"><span class="pre">None</span></code>. Jika data tidak ada, <code class="docutils literal notranslate"><span class="pre">current</span></code> menjadi <code class="docutils literal notranslate"><span class="pre">None</span></code> lalu program error saat memanggil <code class="docutils literal notranslate"><span class="pre">current.getNext()</span></code>. Versi di atas sudah aman untuk kasus itu.</p>
+</div></blockquote>
+</section>
+</section>
+<hr class="docutils" />
+<section id="menyisipkan-node-insertnext-dan-insertprevious">
+<h2>7. Menyisipkan Node (insertNext dan insertPrevious)<a class="headerlink" href="#menyisipkan-node-insertnext-dan-insertprevious" title="Link to this heading">#</a></h2>
+<section id="insertnext-target-item">
+<h3>7.1 insertNext(target, item)<a class="headerlink" href="#insertnext-target-item" title="Link to this heading">#</a></h3>
+<p>Menyisipkan <code class="docutils literal notranslate"><span class="pre">item</span></code> <strong>setelah</strong> node bernilai <code class="docutils literal notranslate"><span class="pre">target</span></code>. Urutannya: node baru menunjuk ke <code class="docutils literal notranslate"><span class="pre">current.next</span></code> dulu, baru <code class="docutils literal notranslate"><span class="pre">current.next</span></code> diarahkan ke node baru (alasannya sama dengan urutan pada <code class="docutils literal notranslate"><span class="pre">add</span></code>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nd">@method_of</span><span class="p">(</span><span class="n">LinkedList</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">insertNext</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+    <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span>
+    <span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">current</span><span class="o">.</span><span class="n">getData</span><span class="p">()</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+            <span class="n">temp</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+            <span class="n">temp</span><span class="o">.</span><span class="n">setNext</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">())</span>
+            <span class="n">current</span><span class="o">.</span><span class="n">setNext</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+<span class="n">lst2</span> <span class="o">=</span> <span class="n">LinkedList</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">30</span><span class="p">]:</span>
+    <span class="n">lst2</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Sebelum insertNext(25, 27)"</span><span class="p">,</span> <span class="n">lst2</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="s2">"target"</span><span class="p">,</span> <span class="n">KUNING</span><span class="p">)})])</span>
+<span class="n">lst2</span><span class="o">.</span><span class="n">insertNext</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">27</span><span class="p">)</span>
+<span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Sesudah: 25.next -&gt; 27, 27.next -&gt; 40"</span><span class="p">,</span> <span class="n">lst2</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="p">{</span><span class="mi">2</span><span class="p">:</span> <span class="p">(</span><span class="s2">"baru"</span><span class="p">,</span> <span class="n">HIJAU</span><span class="p">)})])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/b6e6040b9088adf6aa799fee426cceb9704e0922dc556d452517b4dc573bc1dc.png" src="_images/b6e6040b9088adf6aa799fee426cceb9704e0922dc556d452517b4dc573bc1dc.png" />
+<img alt="_images/d6e4596df3f41f350dc37bc4c5fd41647a688754681320872b08ce8a1483035f.png" src="_images/d6e4596df3f41f350dc37bc4c5fd41647a688754681320872b08ce8a1483035f.png" />
+</div>
+</div>
+</section>
+<section id="insertprevious-target-item">
+<h3>7.2 insertPrevious(target, item)<a class="headerlink" href="#insertprevious-target-item" title="Link to this heading">#</a></h3>
+<p>Menyisipkan <code class="docutils literal notranslate"><span class="pre">item</span></code> <strong>sebelum</strong> node bernilai <code class="docutils literal notranslate"><span class="pre">target</span></code>. Di sini <code class="docutils literal notranslate"><span class="pre">previous</span></code> diperlukan. Jika <code class="docutils literal notranslate"><span class="pre">target</span></code> adalah node pertama (<code class="docutils literal notranslate"><span class="pre">previous</span></code> = <code class="docutils literal notranslate"><span class="pre">None</span></code>), <code class="docutils literal notranslate"><span class="pre">head</span></code> yang diganti.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nd">@method_of</span><span class="p">(</span><span class="n">LinkedList</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">insertPrevious</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+    <span class="n">previous</span><span class="p">,</span> <span class="n">current</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span>
+    <span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">current</span><span class="o">.</span><span class="n">getData</span><span class="p">()</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+            <span class="n">temp</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+            <span class="n">temp</span><span class="o">.</span><span class="n">setNext</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">previous</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">temp</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">previous</span><span class="o">.</span><span class="n">setNext</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="n">previous</span><span class="p">,</span> <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="p">,</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+<span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Sebelum insertPrevious(25, 20)"</span><span class="p">,</span> <span class="n">lst2</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="s2">"target"</span><span class="p">,</span> <span class="n">KUNING</span><span class="p">)})])</span>
+<span class="n">lst2</span><span class="o">.</span><span class="n">insertPrevious</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Sesudah: previous.next -&gt; 20, 20.next -&gt; 25"</span><span class="p">,</span> <span class="n">lst2</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="s2">"baru"</span><span class="p">,</span> <span class="n">HIJAU</span><span class="p">)})])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/f30b2a692a8cdda7f17269e161f7d5c6594f2242f35081d9581446ecd1b4f038.png" src="_images/f30b2a692a8cdda7f17269e161f7d5c6594f2242f35081d9581446ecd1b4f038.png" />
+<img alt="_images/fb72ca97b0b08db33b023481ad462c1a35e2e4eef65755489786640356192597.png" src="_images/fb72ca97b0b08db33b023481ad462c1a35e2e4eef65755489786640356192597.png" />
+</div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="ordered-linked-list-list-terurut">
+<h2>8. Ordered Linked List (List Terurut)<a class="headerlink" href="#ordered-linked-list-list-terurut" title="Link to this heading">#</a></h2>
+<p>Pada <strong>ordered linked list</strong>, urutan menaik dipertahankan setiap kali <code class="docutils literal notranslate"><span class="pre">add()</span></code>. Karena itu <code class="docutils literal notranslate"><span class="pre">add</span></code> tidak lagi menaruh node di awal, tetapi mencari posisi yang tepat dulu.</p>
+<p>Contoh <code class="docutils literal notranslate"><span class="pre">add(14),</span> <span class="pre">add(9),</span> <span class="pre">add(100),</span> <span class="pre">add(32)</span></code> menghasilkan <code class="docutils literal notranslate"><span class="pre">9</span> <span class="pre">→</span> <span class="pre">14</span> <span class="pre">→</span> <span class="pre">32</span> <span class="pre">→</span> <span class="pre">100</span></code>.</p>
+<section id="add-mencari-posisi-penyisipan">
+<h3>8.1 add(): mencari posisi penyisipan<a class="headerlink" href="#add-mencari-posisi-penyisipan" title="Link to this heading">#</a></h3>
+<p>Telusuri selama <code class="docutils literal notranslate"><span class="pre">current</span></code> masih <code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">item</span></code>, sambil mencatat <code class="docutils literal notranslate"><span class="pre">previous</span></code>. Saat berhenti, sisipkan node baru di antara <code class="docutils literal notranslate"><span class="pre">previous</span></code> dan <code class="docutils literal notranslate"><span class="pre">current</span></code>. Contoh menambah <strong>20</strong> pada <code class="docutils literal notranslate"><span class="pre">9</span> <span class="pre">→</span> <span class="pre">14</span> <span class="pre">→</span> <span class="pre">32</span> <span class="pre">→</span> <span class="pre">100</span></code>: <code class="docutils literal notranslate"><span class="pre">previous</span> <span class="pre">=</span> <span class="pre">14</span></code>, <code class="docutils literal notranslate"><span class="pre">current</span> <span class="pre">=</span> <span class="pre">32</span></code>.</p>
+</section>
+<section id="search-yang-berhenti-lebih-cepat">
+<h3>8.2 search() yang berhenti lebih cepat<a class="headerlink" href="#search-yang-berhenti-lebih-cepat" title="Link to this heading">#</a></h3>
+<p>Karena data terurut, pencarian bisa berhenti begitu <code class="docutils literal notranslate"><span class="pre">current</span></code> lebih besar dari yang dicari. Mencari <strong>20</strong> pada <code class="docutils literal notranslate"><span class="pre">9</span> <span class="pre">→</span> <span class="pre">14</span> <span class="pre">→</span> <span class="pre">32</span> <span class="pre">→</span> <span class="pre">100</span></code>: ketika <code class="docutils literal notranslate"><span class="pre">current</span> <span class="pre">=</span> <span class="pre">32</span></code>, pencarian dihentikan, sebab semua node setelah 32 pasti <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">32</span></code> sehingga 20 tidak mungkin ada. Pada list tak terurut, kita harus menelusuri sampai ujung.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="double-linked-list">
+<h2>9. Double Linked List<a class="headerlink" href="#double-linked-list" title="Link to this heading">#</a></h2>
+<p>Pada <strong>double linked list</strong>, setiap node punya dua pointer: <code class="docutils literal notranslate"><span class="pre">next</span></code> (ke node sesudahnya) dan <code class="docutils literal notranslate"><span class="pre">prev</span></code> (ke node sebelumnya). Keuntungannya, list bisa ditelusuri <strong>dua arah</strong>, dan node bisa dihapus tanpa mencari <code class="docutils literal notranslate"><span class="pre">previous</span></code> lebih dulu.</p>
+<p>Perubahan pada <code class="docutils literal notranslate"><span class="pre">add()</span></code>: selain mengatur <code class="docutils literal notranslate"><span class="pre">next</span></code> node baru, <code class="docutils literal notranslate"><span class="pre">prev</span></code> node lama (yang sekarang kedua) harus ikut diarahkan ke node baru, dan <code class="docutils literal notranslate"><span class="pre">prev</span></code> node baru bernilai <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">DNode</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">prev</span> <span class="o">=</span> <span class="kc">None</span>          <span class="c1"># tambahan: pointer ke node sebelumnya</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">getData</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getNext</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">next</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">getPrev</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">prev</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setData</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">d</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setNext</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="n">n</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setPrev</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">prev</span> <span class="o">=</span> <span class="n">p</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DoubleLinkedList</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">isEmpty</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="ow">is</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+        <span class="n">temp</span> <span class="o">=</span> <span class="n">DNode</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+        <span class="n">temp</span><span class="o">.</span><span class="n">setNext</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">)</span>           <span class="c1"># node baru -&gt; head lama</span>
+        <span class="n">temp</span><span class="o">.</span><span class="n">setPrev</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>                <span class="c1"># node baru adalah yang pertama</span>
+        <span class="n">nxt</span> <span class="o">=</span> <span class="n">temp</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">nxt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">nxt</span><span class="o">.</span><span class="n">setPrev</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span>             <span class="c1"># head lama &lt;- node baru</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">temp</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">current</span><span class="p">,</span> <span class="n">count</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">,</span> <span class="mi">0</span>
+        <span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">count</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">search</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span>
+        <span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">current</span><span class="o">.</span><span class="n">getData</span><span class="p">()</span> <span class="o">==</span> <span class="n">item</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">True</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">remove</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span>
+        <span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">current</span><span class="o">.</span><span class="n">getData</span><span class="p">()</span> <span class="o">==</span> <span class="n">item</span><span class="p">:</span>
+                <span class="n">prev</span><span class="p">,</span> <span class="n">nxt</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getPrev</span><span class="p">(),</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">prev</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">nxt</span>                <span class="c1"># hapus node pertama</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">prev</span><span class="o">.</span><span class="n">setNext</span><span class="p">(</span><span class="n">nxt</span><span class="p">)</span>              <span class="c1"># lewati current ke depan</span>
+                <span class="k">if</span> <span class="n">nxt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">nxt</span><span class="o">.</span><span class="n">setPrev</span><span class="p">(</span><span class="n">prev</span><span class="p">)</span>              <span class="c1"># lewati current ke belakang</span>
+                <span class="k">return</span> <span class="kc">True</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Data not in list"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">toList</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">hasil</span><span class="p">,</span> <span class="n">current</span> <span class="o">=</span> <span class="p">[],</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span>
+        <span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">getData</span><span class="p">());</span> <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">hasil</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">toListBackward</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Telusuri mundur: pergi ke node terakhir, lalu ikuti prev."""</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span>
+        <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[]</span>
+        <span class="k">while</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getNext</span><span class="p">()</span>
+        <span class="n">hasil</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">while</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">hasil</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">getData</span><span class="p">());</span> <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">getPrev</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">hasil</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">isi</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">toList</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"None &lt;-&gt; "</span> <span class="o">+</span> <span class="p">(</span><span class="s2">" &lt;-&gt; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">isi</span><span class="p">))</span> <span class="o">+</span> <span class="s2">" &lt;-&gt; "</span> <span class="k">if</span> <span class="n">isi</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"None"</span><span class="p">)</span>
+
+<span class="n">dl</span> <span class="o">=</span> <span class="n">DoubleLinkedList</span><span class="p">()</span>
+<span class="n">dl</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">15</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">]:</span>
+    <span class="n">dl</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">dl</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Maju :"</span><span class="p">,</span> <span class="n">dl</span><span class="o">.</span><span class="n">toList</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Mundur:"</span><span class="p">,</span> <span class="n">dl</span><span class="o">.</span><span class="n">toListBackward</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>None &lt;-&gt; None
+None &lt;-&gt; 100 &lt;-&gt; 10 &lt;-&gt; 15 &lt;-&gt; None
+Maju : [100, 10, 15]
+Mundur: [15, 10, 100]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Double linked list setelah add(15), add(10), add(100)"</span><span class="p">,</span> <span class="n">dl</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="p">{})],</span> <span class="n">doubly</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">dl</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">draw_rows</span><span class="p">([(</span><span class="s2">"Setelah remove(10): next dan prev ikut dirapikan"</span><span class="p">,</span> <span class="n">dl</span><span class="o">.</span><span class="n">toList</span><span class="p">(),</span> <span class="p">{})],</span> <span class="n">doubly</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">dl</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">101</span><span class="p">)</span>                    <span class="c1"># data tidak ada -&gt; pesan, tidak error</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dl</span><span class="o">.</span><span class="n">size</span><span class="p">(),</span> <span class="n">dl</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="mi">15</span><span class="p">),</span> <span class="n">dl</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/c3cdf5927d03d6a0b9df3bf9a6aee92debe4648fc57626ee4122ed1ee87f20fa.png" src="_images/c3cdf5927d03d6a0b9df3bf9a6aee92debe4648fc57626ee4122ed1ee87f20fa.png" />
+<img alt="_images/4bc4c851b392145a95388f13df8acbb24754986393dc0700d9ea40fea4f79d4e.png" src="_images/4bc4c851b392145a95388f13df8acbb24754986393dc0700d9ea40fea4f79d4e.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data not in list
+2 True False
+</pre></div>
+</div>
+</div>
+</div>
+<blockquote>
+<div><p><strong>Catatan:</strong> kode double linked list di slide punya beberapa kekurangan: <code class="docutils literal notranslate"><span class="pre">next.setPrev(current.getPrev)</span></code> lupa tanda kurung (menyimpan fungsi, bukan nilai), dan <code class="docutils literal notranslate"><span class="pre">remove</span></code> bisa error ketika data tidak ditemukan. Versi di atas sudah memperbaikinya.</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="perbandingan-dan-kompleksitas">
+<h2>10. Perbandingan dan Kompleksitas<a class="headerlink" href="#perbandingan-dan-kompleksitas" title="Link to this heading">#</a></h2>
+<section id="linked-list-dan-array">
+<h3>10.1 Linked list dan array<a class="headerlink" href="#linked-list-dan-array" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Aspek</p></th>
+<th class="head"><p>Array / list Python</p></th>
+<th class="head"><p>Linked list</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Penyimpanan</p></td>
+<td><p>berurutan di memori</p></td>
+<td><p>tersebar, dihubungkan pointer</p></td>
+</tr>
+<tr class="row-odd"><td><p>Akses ke indeks ke-<em>i</em></p></td>
+<td><p>cepat, O(1)</p></td>
+<td><p>lambat, O(n) (harus menelusuri)</p></td>
+</tr>
+<tr class="row-even"><td><p>Tambah di awal</p></td>
+<td><p>O(n) (data digeser)</p></td>
+<td><p><strong>O(1)</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sisip/hapus setelah posisi diketahui</p></td>
+<td><p>O(n) (data digeser)</p></td>
+<td><p><strong>O(1)</strong> (ubah pointer)</p></td>
+</tr>
+<tr class="row-even"><td><p>Memori tambahan</p></td>
+<td><p>tidak ada</p></td>
+<td><p>satu pointer tiap node</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="kompleksitas-operasi">
+<h3>10.2 Kompleksitas operasi<a class="headerlink" href="#kompleksitas-operasi" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Operasi</p></th>
+<th class="head"><p>Waktu</p></th>
+<th class="head"><p>Keterangan</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add</span></code> (awal)</p></td>
+<td><p>O(1)</p></td>
+<td><p>hanya mengubah dua pointer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">size</span></code></p></td>
+<td><p>O(n)</p></td>
+<td><p>harus menelusuri semua node (bisa O(1) bila jumlah disimpan di variabel)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">search</span></code></p></td>
+<td><p>O(n)</p></td>
+<td><p>pada ordered list bisa berhenti lebih cepat, tetapi tetap O(n) terburuk</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">remove</span></code></p></td>
+<td><p>O(n)</p></td>
+<td><p>O(n) untuk mencari, O(1) untuk melepas</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">insertNext</span></code> / <code class="docutils literal notranslate"><span class="pre">insertPrevious</span></code></p></td>
+<td><p>O(n)</p></td>
+<td><p>O(n) untuk mencari target, O(1) untuk menyisipkan</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ordered <code class="docutils literal notranslate"><span class="pre">add</span></code></p></td>
+<td><p>O(n)</p></td>
+<td><p>mencari posisi yang tepat</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="5_Hashing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><strong>5. Hashing</strong></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="7_Tree_Binary_Tree_%26_Parsing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><strong>7. Tree, Binary Tree &amp; Parsing</strong></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#konsep-dasar">1. Konsep Dasar</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#node">1.2 Node</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#head">1.3 Head</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#satu-node-dan-contoh-linked-list-50-20-12-3-9">Satu node, dan contoh linked list 50 -&gt; 20 -&gt; 12 -&gt; 3 -&gt; 9</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-node">2. Class Node</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-linked-list">3. Class Linked List</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-menambah-node-di-awal">4. Add: Menambah Node di Awal</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prinsip">4.1 Prinsip</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kesalahan-umum-head-diubah-terlalu-awal">4.2 Kesalahan umum: <code class="docutils literal notranslate"><span class="pre">head</span></code> diubah terlalu awal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#simulasi-add-bertahap">4.3 Simulasi <code class="docutils literal notranslate"><span class="pre">add()</span></code> bertahap</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#traversal-size-dan-search">5. Traversal, Size, dan Search</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#traversal">5.1 Traversal</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#size-menghitung-jumlah-node">5.2 size(): menghitung jumlah node</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#search-mencari-data">5.3 search(): mencari data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#remove-menghapus-node">6. Remove: Menghapus Node</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mengapa-perlu-previous">6.1 Mengapa perlu <code class="docutils literal notranslate"><span class="pre">previous</span></code>?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menyisipkan-node-insertnext-dan-insertprevious">7. Menyisipkan Node (insertNext dan insertPrevious)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#insertnext-target-item">7.1 insertNext(target, item)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#insertprevious-target-item">7.2 insertPrevious(target, item)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ordered-linked-list-list-terurut">8. Ordered Linked List (List Terurut)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#add-mencari-posisi-penyisipan">8.1 add(): mencari posisi penyisipan</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#search-yang-berhenti-lebih-cepat">8.2 search() yang berhenti lebih cepat</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#double-linked-list">9. Double Linked List</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-dan-kompleksitas">10. Perbandingan dan Kompleksitas</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linked-list-dan-array">10.1 Linked list dan array</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kompleksitas-operasi">10.2 Kompleksitas operasi</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
