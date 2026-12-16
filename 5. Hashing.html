@@ -1,0 +1,1785 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Hashing &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '5. Hashing';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/zoom.png" class="logo__image only-light" alt="My sample book - Home"/>
+    <img src="_static/zoom.png" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome to your Jupyter Book
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1.%20Stack.html">1. Pendahuluan dan Definisi Stack</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="2.%20Infix%20Prefix%20dan%20Postfix.html"><strong>INFIX, PREFIX, DAN POSTFIX EXPRESSIONS</strong></a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2F5. Hashing.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/5. Hashing.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Hashing</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Hashing</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#konsep-hashing">1. Konsep Hashing</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#apa-itu-hashing">1.1 Apa itu hashing?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#istilah-penting">1.2 Istilah penting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fungsi-hash-metode-pembagian">1.3 Fungsi hash (metode pembagian)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menyisipkan-tanpa-tabrakan">1.4 Menyisipkan tanpa tabrakan</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#collision-tabrakan">2. Collision (Tabrakan)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#open-addressing">3. Open Addressing</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-probing">3.1 Linear Probing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quadratic-probing">3.2 Quadratic Probing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mencari-data-pada-open-addressing">3.3 Mencari data pada open addressing</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-address-chaining">4. Closed Address: Chaining</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-ketiga-metode">5. Perbandingan Ketiga Metode</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="hashing">
+<h1>Hashing<a class="headerlink" href="#hashing" title="Link to this heading">#</a></h1>
+</section>
+<hr class="docutils" />
+<section class="tex2jax_ignore mathjax_ignore" id="konsep-hashing">
+<h1>1. Konsep Hashing<a class="headerlink" href="#konsep-hashing" title="Link to this heading">#</a></h1>
+<section id="apa-itu-hashing">
+<h2>1.1 Apa itu hashing?<a class="headerlink" href="#apa-itu-hashing" title="Link to this heading">#</a></h2>
+<p><strong>Hashing</strong> adalah proses mengindeks dan mengambil elemen (data) dalam sebuah struktur data agar pencarian lebih cepat, dengan memakai <strong>hash key</strong>.</p>
+<p>Bayangkan lemari arsip dengan laci bernomor. Daripada membuka laci satu per satu, kita punya aturan (fungsi hash) yang langsung memberi tahu data bernomor tertentu harus ada di laci nomor berapa.</p>
+</section>
+<section id="istilah-penting">
+<h2>1.2 Istilah penting<a class="headerlink" href="#istilah-penting" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Istilah</p></th>
+<th class="head"><p>Arti</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Key</strong></p></td>
+<td><p>nilai yang ingin disimpan atau dicari</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Hash function</strong></p></td>
+<td><p>aturan yang mengubah key menjadi nomor slot</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Hash table</strong></p></td>
+<td><p>array tempat data disimpan</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Slot</strong></p></td>
+<td><p>satu posisi (indeks) pada hash table</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Collision</strong></p></td>
+<td><p>dua key berbeda menghasilkan slot yang sama</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="fungsi-hash-metode-pembagian">
+<h2>1.3 Fungsi hash (metode pembagian)<a class="headerlink" href="#fungsi-hash-metode-pembagian" title="Link to this heading">#</a></h2>
+<p>Pada slide, rumusnya:</p>
+<div class="math notranslate nohighlight">
+\[\text{Hash Value} = \text{Key} \bmod (n+1)\]</div>
+<p>Dengan n = 10 (indeks terakhir), <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">+</span> <span class="pre">1</span> <span class="pre">=</span> <span class="pre">11</span></code> adalah <strong>ukuran tabel</strong>. Jadi <code class="docutils literal notranslate"><span class="pre">slot</span> <span class="pre">=</span> <span class="pre">key</span> <span class="pre">%</span> <span class="pre">11</span></code>. Hasilnya selalu antara 0 dan 10, tepat sesuai indeks tabel.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpatches</span>
+
+<span class="n">M</span> <span class="o">=</span> <span class="mi">11</span>
+<span class="n">KEYS</span> <span class="o">=</span> <span class="p">[</span><span class="mi">54</span><span class="p">,</span> <span class="mi">26</span><span class="p">,</span> <span class="mi">93</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">77</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">44</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">20</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">hash_fn</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="n">M</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Fungsi hash: key mod ukuran tabel."""</span>
+    <span class="k">return</span> <span class="n">key</span> <span class="o">%</span> <span class="n">m</span>
+
+<span class="n">rows</span><span class="p">,</span> <span class="n">terpakai</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">KEYS</span><span class="p">:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">hash_fn</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">k</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> mod </span><span class="si">{</span><span class="n">M</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="s2">"TABRAKAN dengan </span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="n">terpakai</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="k">if</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">terpakai</span> <span class="k">else</span> <span class="s2">"-"</span><span class="p">])</span>
+    <span class="n">terpakai</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Key"</span><span class="p">,</span> <span class="s2">"Perhitungan"</span><span class="p">,</span> <span class="s2">"Slot"</span><span class="p">,</span> <span class="s2">"Keterangan"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">ModuleNotFoundError</span><span class="g g-Whitespace">                       </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpatches</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span> 
+
+<span class="ne">ModuleNotFoundError</span>: No module named 'pandas'
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="menyisipkan-tanpa-tabrakan">
+<h2>1.4 Menyisipkan tanpa tabrakan<a class="headerlink" href="#menyisipkan-tanpa-tabrakan" title="Link to this heading">#</a></h2>
+<p>Lebih dulu kita masukkan hanya key yang tidak bertabrakan: <code class="docutils literal notranslate"><span class="pre">54,</span> <span class="pre">26,</span> <span class="pre">93,</span> <span class="pre">17,</span> <span class="pre">77,</span> <span class="pre">31</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tabel</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">M</span>
+<span class="n">steps</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">54</span><span class="p">,</span> <span class="mi">26</span><span class="p">,</span> <span class="mi">93</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">77</span><span class="p">,</span> <span class="mi">31</span><span class="p">]:</span>
+    <span class="n">tabel</span><span class="p">[</span><span class="n">hash_fn</span><span class="p">(</span><span class="n">k</span><span class="p">)]</span> <span class="o">=</span> <span class="n">k</span>
+    <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">k</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">tabel</span><span class="p">),</span> <span class="p">[</span><span class="n">hash_fn</span><span class="p">(</span><span class="n">k</span><span class="p">)]))</span>
+
+<span class="n">draw_steps</span><span class="p">(</span><span class="n">steps</span><span class="p">,</span> <span class="s2">"Penyisipan tanpa tabrakan"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tabel</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/d1bfc315077003effbf8c3d7fe30ac9a402c55cc5ca4eded3fb499bcd21b8e5b.png" src="_images/d1bfc315077003effbf8c3d7fe30ac9a402c55cc5ca4eded3fb499bcd21b8e5b.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[77, None, None, None, 26, 93, 17, None, None, 31, 54]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Tiap key langsung masuk ke slot hasil <code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">mod</span> <span class="pre">11</span></code>. Pencarian pun mudah: untuk mencari 93, hitung <code class="docutils literal notranslate"><span class="pre">93</span> <span class="pre">mod</span> <span class="pre">11</span> <span class="pre">=</span> <span class="pre">5</span></code> lalu buka slot 5. Tidak perlu memeriksa elemen satu per satu, sehingga rata-rata hanya butuh waktu konstan <strong>O(1)</strong>.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section class="tex2jax_ignore mathjax_ignore" id="collision-tabrakan">
+<h1>2. Collision (Tabrakan)<a class="headerlink" href="#collision-tabrakan" title="Link to this heading">#</a></h1>
+<p><strong>Collision</strong> terjadi ketika dua item mendapat slot hash yang sama. Kita perlu cara yang sistematis untuk menempatkan item kedua.</p>
+<p>Apa jadinya kalau tabrakan diabaikan? Coba masukkan <code class="docutils literal notranslate"><span class="pre">44</span></code> setelah <code class="docutils literal notranslate"><span class="pre">77</span></code> dengan cara yang sama seperti tadi:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tabel</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">M</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">KEYS</span><span class="p">:</span>
+    <span class="n">tabel</span><span class="p">[</span><span class="n">hash_fn</span><span class="p">(</span><span class="n">k</span><span class="p">)]</span> <span class="o">=</span> <span class="n">k</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tabel</span><span class="p">)</span>
+<span class="n">hilang</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">KEYS</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">tabel</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Key yang hilang tertimpa:"</span><span class="p">,</span> <span class="n">hilang</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Key <code class="docutils literal notranslate"><span class="pre">77</span></code>, <code class="docutils literal notranslate"><span class="pre">44</span></code>, <code class="docutils literal notranslate"><span class="pre">55</span></code> semuanya menuju slot 0 sehingga saling menimpa, dan <code class="docutils literal notranslate"><span class="pre">31</span></code> tertimpa <code class="docutils literal notranslate"><span class="pre">20</span></code> di slot 9. Data hilang, jadi <strong>harus ada metode penanganan collision</strong>. Ada dua kelompok:</p>
+<ol class="arabic simple">
+<li><p><strong>Open addressing</strong>: cari slot kosong lain di dalam tabel (linear probing, quadratic probing).</p></li>
+<li><p><strong>Closed addressing / chaining</strong>: satu slot boleh menampung banyak item.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section class="tex2jax_ignore mathjax_ignore" id="open-addressing">
+<h1>3. Open Addressing<a class="headerlink" href="#open-addressing" title="Link to this heading">#</a></h1>
+<p>Pada <em>open addressing</em>, jika slot tujuan penuh, kita mencari <strong>slot terbuka (kosong) berikutnya</strong> di dalam tabel. Urutan slot yang dicoba disebut <strong>probe sequence</strong>.</p>
+<section id="linear-probing">
+<h2>3.1 Linear Probing<a class="headerlink" href="#linear-probing" title="Link to this heading">#</a></h2>
+<p>Kita memeriksa <strong>berurutan, slot demi slot</strong>, sampai ketemu posisi kosong. Jika sampai ujung tabel, kembali ke indeks 0 (<em>wrap-around</em>).</p>
+<p>Rumus slot ke-<em>i</em> yang dicoba: <code class="docutils literal notranslate"><span class="pre">(h</span> <span class="pre">+</span> <span class="pre">i)</span> <span class="pre">mod</span> <span class="pre">11</span></code>, dengan i = 0, 1, 2, 3, …</p>
+<p>Contoh <code class="docutils literal notranslate"><span class="pre">55</span></code> (h = 0): coba 0 (penuh), 1 (penuh, ada 44), <strong>2 (kosong, masuk)</strong>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">insert_linear</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Sisipkan key dengan linear probing. Mengembalikan daftar slot yang dicoba."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">key</span> <span class="o">%</span> <span class="n">m</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">i</span><span class="p">)</span> <span class="o">%</span> <span class="n">m</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">table</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">table</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
+            <span class="k">return</span> <span class="n">path</span>
+    <span class="k">raise</span> <span class="ne">OverflowError</span><span class="p">(</span><span class="s2">"tabel penuh"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span><span class="n">insert_fn</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="n">M</span><span class="p">):</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">m</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">insert_fn</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">k</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">table</span><span class="p">),</span> <span class="n">path</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">table</span><span class="p">,</span> <span class="n">steps</span>
+
+<span class="n">tabel_linear</span><span class="p">,</span> <span class="n">steps_linear</span> <span class="o">=</span> <span class="n">simulate</span><span class="p">(</span><span class="n">insert_linear</span><span class="p">,</span> <span class="n">KEYS</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Linear probing:"</span><span class="p">,</span> <span class="n">tabel_linear</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Linear probing: [77, 44, 55, 20, 26, 93, 17, None, None, 31, 54]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Hasilnya <code class="docutils literal notranslate"><span class="pre">[77,</span> <span class="pre">44,</span> <span class="pre">55,</span> <span class="pre">20,</span> <span class="pre">26,</span> <span class="pre">93,</span> <span class="pre">17,</span> <span class="pre">None,</span> <span class="pre">None,</span> <span class="pre">31,</span> <span class="pre">54]</span></code>, sama dengan hasil pada slide 7 (di slide 6 tertulis <code class="docutils literal notranslate"><span class="pre">20</span></code> dan <code class="docutils literal notranslate"><span class="pre">55</span></code> tertukar, tetapi hasil yang benar adalah seperti ini).</p>
+<p>Berikut penelusuran tiap key: slot mana saja yang dicoba sebelum data masuk.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">tabel_penelusuran</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">steps</span><span class="p">:</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">key</span><span class="p">,</span> <span class="n">key</span> <span class="o">%</span> <span class="n">M</span><span class="p">,</span> <span class="s2">" → "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">)),</span> <span class="n">path</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)])</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Key"</span><span class="p">,</span> <span class="s2">"Slot awal (h)"</span><span class="p">,</span> <span class="s2">"Slot yang dicoba"</span><span class="p">,</span> <span class="s2">"Slot akhir"</span><span class="p">,</span> <span class="s2">"Jumlah percobaan"</span><span class="p">])</span>
+
+<span class="n">tabel_penelusuran</span><span class="p">(</span><span class="n">steps_linear</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+  <div id="df-b6a9e7a3-c474-4f13-a5e4-2c119f248305" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Key</th>
+      <th>Slot awal (h)</th>
+      <th>Slot yang dicoba</th>
+      <th>Slot akhir</th>
+      <th>Jumlah percobaan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>54</td>
+      <td>10</td>
+      <td>10</td>
+      <td>10</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>26</td>
+      <td>4</td>
+      <td>4</td>
+      <td>4</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>93</td>
+      <td>5</td>
+      <td>5</td>
+      <td>5</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>17</td>
+      <td>6</td>
+      <td>6</td>
+      <td>6</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>77</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>31</td>
+      <td>9</td>
+      <td>9</td>
+      <td>9</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>44</td>
+      <td>0</td>
+      <td>0 → 1</td>
+      <td>1</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>55</td>
+      <td>0</td>
+      <td>0 → 1 → 2</td>
+      <td>2</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>20</td>
+      <td>9</td>
+      <td>9 → 10 → 0 → 1 → 2 → 3</td>
+      <td>3</td>
+      <td>6</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-b6a9e7a3-c474-4f13-a5e4-2c119f248305')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-b6a9e7a3-c474-4f13-a5e4-2c119f248305 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-b6a9e7a3-c474-4f13-a5e4-2c119f248305');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+</div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">draw_steps</span><span class="p">(</span><span class="n">steps_linear</span><span class="p">,</span> <span class="s2">"Linear Probing: isi tabel setelah tiap penyisipan"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/cd4ff7b3df0a8aad0f8a94dfe97f0354239e342987e142da430cb0435988b579.png" src="_images/cd4ff7b3df0a8aad0f8a94dfe97f0354239e342987e142da430cb0435988b579.png" />
+</div>
+</div>
+<p><strong>Catatan:</strong> <code class="docutils literal notranslate"><span class="pre">20</span></code> (h = 9) mencoba 9 (ada 31), 10 (ada 54), lalu kembali ke 0 (ada 77), 1 (ada 44), 2 (ada 55), dan baru <strong>3</strong> kosong. Rangkaian slot terisi yang menumpuk seperti ini disebut <em><strong>primary clustering</strong></em>, kelemahan utama linear probing.</p>
+</section>
+<section id="quadratic-probing">
+<h2>3.2 Quadratic Probing<a class="headerlink" href="#quadratic-probing" title="Link to this heading">#</a></h2>
+<p>Untuk mengurangi penumpukan, lompatannya dibuat membesar secara kuadrat. Jika nilai hash awal adalah <em>h</em>, slot yang dicoba berturut-turut adalah:</p>
+<p><code class="docutils literal notranslate"><span class="pre">h,</span> <span class="pre">h+1,</span> <span class="pre">h+4,</span> <span class="pre">h+9,</span> <span class="pre">h+16,</span> <span class="pre">...</span></code>  atau  <code class="docutils literal notranslate"><span class="pre">(h</span> <span class="pre">+</span> <span class="pre">i²)</span> <span class="pre">mod</span> <span class="pre">11</span></code></p>
+<p>Jika hasilnya melewati ujung tabel, kita kurangi dengan ukuran tabel (mod 11). Contoh pada slide untuk <code class="docutils literal notranslate"><span class="pre">55</span></code> (h = 0):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>i</p></th>
+<th class="head"><p>h + i²</p></th>
+<th class="head"><p>mod 11</p></th>
+<th class="head"><p>Isi slot</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>0</p></td>
+<td><p><strong>0</strong></p></td>
+<td><p>77, penuh</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>1</p></td>
+<td><p><strong>1</strong></p></td>
+<td><p>44, penuh</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>4</p></td>
+<td><p><strong>4</strong></p></td>
+<td><p>26, penuh</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>9</p></td>
+<td><p><strong>9</strong></p></td>
+<td><p>31, penuh</p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>16 − 11</p></td>
+<td><p><strong>5</strong></p></td>
+<td><p>93, penuh</p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>25 − 22</p></td>
+<td><p><strong>3</strong></p></td>
+<td><p>kosong, <code class="docutils literal notranslate"><span class="pre">55</span></code> masuk</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">insert_quadratic</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Sisipkan key dengan quadratic probing. Slot yang dicoba: (h + i*i) mod m."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">key</span> <span class="o">%</span> <span class="n">m</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">i</span><span class="p">)</span> <span class="o">%</span> <span class="n">m</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">table</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">table</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
+            <span class="k">return</span> <span class="n">path</span>
+    <span class="k">raise</span> <span class="ne">OverflowError</span><span class="p">(</span><span class="s2">"tidak menemukan slot kosong"</span><span class="p">)</span>
+
+<span class="n">tabel_quad</span><span class="p">,</span> <span class="n">steps_quad</span> <span class="o">=</span> <span class="n">simulate</span><span class="p">(</span><span class="n">insert_quadratic</span><span class="p">,</span> <span class="n">KEYS</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Quadratic probing:"</span><span class="p">,</span> <span class="n">tabel_quad</span><span class="p">)</span>
+<span class="n">tabel_penelusuran</span><span class="p">(</span><span class="n">steps_quad</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Quadratic probing: [77, 44, 20, 55, 26, 93, 17, None, None, 31, 54]
+</pre></div>
+</div>
+<div class="output text_html">
+  <div id="df-e6589ce4-7e26-4ed0-83de-6c2096ee2698" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Key</th>
+      <th>Slot awal (h)</th>
+      <th>Slot yang dicoba</th>
+      <th>Slot akhir</th>
+      <th>Jumlah percobaan</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>54</td>
+      <td>10</td>
+      <td>10</td>
+      <td>10</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>26</td>
+      <td>4</td>
+      <td>4</td>
+      <td>4</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>93</td>
+      <td>5</td>
+      <td>5</td>
+      <td>5</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>17</td>
+      <td>6</td>
+      <td>6</td>
+      <td>6</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>77</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>31</td>
+      <td>9</td>
+      <td>9</td>
+      <td>9</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>44</td>
+      <td>0</td>
+      <td>0 → 1</td>
+      <td>1</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>55</td>
+      <td>0</td>
+      <td>0 → 1 → 4 → 9 → 5 → 3</td>
+      <td>3</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>20</td>
+      <td>9</td>
+      <td>9 → 10 → 2</td>
+      <td>2</td>
+      <td>3</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-e6589ce4-7e26-4ed0-83de-6c2096ee2698')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-e6589ce4-7e26-4ed0-83de-6c2096ee2698 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-e6589ce4-7e26-4ed0-83de-6c2096ee2698');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+</div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">draw_steps</span><span class="p">(</span><span class="n">steps_quad</span><span class="p">,</span> <span class="s2">"Quadratic Probing: isi tabel setelah tiap penyisipan"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/0e5c160c8d8da291c6e5564d19d7003c6749180e29034fbe008c5f77b2aebca5.png" src="_images/0e5c160c8d8da291c6e5564d19d7003c6749180e29034fbe008c5f77b2aebca5.png" />
+</div>
+</div>
+<p>Hasilnya <code class="docutils literal notranslate"><span class="pre">[77,</span> <span class="pre">44,</span> <span class="pre">20,</span> <span class="pre">55,</span> <span class="pre">26,</span> <span class="pre">93,</span> <span class="pre">17,</span> <span class="pre">None,</span> <span class="pre">None,</span> <span class="pre">31,</span> <span class="pre">54]</span></code>, sama dengan hasil slide 6. Bandingkan dengan linear: <code class="docutils literal notranslate"><span class="pre">55</span></code> masuk slot <strong>3</strong> dan <code class="docutils literal notranslate"><span class="pre">20</span></code> masuk slot <strong>2</strong> (urutannya berbeda karena lompatan tidak lagi berurutan).</p>
+<p><strong>Perhatikan:</strong> quadratic probing tidak selalu bisa menemukan slot kosong meski tabel belum penuh, karena lompatannya bisa berputar pada slot yang sama. Aturan praktis: pakai ukuran tabel <strong>bilangan prima</strong> (11 sudah prima) dan jaga tabel terisi <strong>kurang dari separuh</strong>.</p>
+</section>
+<section id="mencari-data-pada-open-addressing">
+<h2>3.3 Mencari data pada open addressing<a class="headerlink" href="#mencari-data-pada-open-addressing" title="Link to this heading">#</a></h2>
+<p>Mencari mengikuti probe sequence yang sama dengan saat menyisipkan. Berhenti jika data ditemukan atau bertemu slot <strong>kosong</strong> (artinya data tidak ada).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">search_probing</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">langkah</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""langkah(h, i, m) -&gt; slot ke-i dari probe sequence."""</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">);</span> <span class="n">h</span> <span class="o">=</span> <span class="n">key</span> <span class="o">%</span> <span class="n">m</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">langkah</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">table</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">table</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">==</span> <span class="n">key</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">idx</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">m</span>
+
+<span class="n">linear_step</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">h</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="n">i</span><span class="p">)</span> <span class="o">%</span> <span class="n">m</span>
+<span class="n">quad_step</span>   <span class="o">=</span> <span class="k">lambda</span> <span class="n">h</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="p">(</span><span class="n">h</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="n">i</span><span class="p">)</span> <span class="o">%</span> <span class="n">m</span>
+
+<span class="k">for</span> <span class="n">cari</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">25</span><span class="p">]:</span>
+    <span class="n">sl</span><span class="p">,</span> <span class="n">nl</span> <span class="o">=</span> <span class="n">search_probing</span><span class="p">(</span><span class="n">tabel_linear</span><span class="p">,</span> <span class="n">cari</span><span class="p">,</span> <span class="n">linear_step</span><span class="p">)</span>
+    <span class="n">sq</span><span class="p">,</span> <span class="n">nq</span> <span class="o">=</span> <span class="n">search_probing</span><span class="p">(</span><span class="n">tabel_quad</span><span class="p">,</span> <span class="n">cari</span><span class="p">,</span> <span class="n">quad_step</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cari </span><span class="si">{</span><span class="n">cari</span><span class="si">:</span><span class="s2">&gt;2</span><span class="si">}</span><span class="s2">: linear -&gt; slot </span><span class="si">{</span><span class="n">sl</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">nl</span><span class="si">}</span><span class="s2"> percobaan) | quadratic -&gt; slot </span><span class="si">{</span><span class="n">sq</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">nq</span><span class="si">}</span><span class="s2"> percobaan)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cari 20: linear -&gt; slot 3 (6 percobaan) | quadratic -&gt; slot 2 (3 percobaan)
+cari 55: linear -&gt; slot 2 (3 percobaan) | quadratic -&gt; slot 3 (6 percobaan)
+cari 25: linear -&gt; slot None (5 percobaan) | quadratic -&gt; slot None (3 percobaan)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section class="tex2jax_ignore mathjax_ignore" id="closed-address-chaining">
+<h1>4. Closed Address: Chaining<a class="headerlink" href="#closed-address-chaining" title="Link to this heading">#</a></h1>
+<p>Pada <strong>chaining</strong>, banyak item boleh berada di slot yang sama. Ketika terjadi collision, item tetap ditempatkan pada slot hash yang sesuai, hanya saja slot itu berisi <strong>list</strong> (rantai) yang menampung semua item bertabrakan.</p>
+<p>Cara kerjanya sederhana: tabel dibuat dari list kosong, lalu <code class="docutils literal notranslate"><span class="pre">insert</span></code> cukup menambahkan (<code class="docutils literal notranslate"><span class="pre">append</span></code>) item ke list pada slot hasil hash.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tabel_chain</span> <span class="o">=</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">M</span><span class="p">)]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">insert_chain</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+    <span class="n">table</span><span class="p">[</span><span class="n">hash_fn</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">))]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">KEYS</span><span class="p">:</span>
+    <span class="n">insert_chain</span><span class="p">(</span><span class="n">tabel_chain</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">tabel_chain</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[[77, 44, 55], [], [], [], [26], [93], [17], [], [], [31, 20], [54]]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">draw_chain</span><span class="p">(</span><span class="n">tabel_chain</span><span class="p">,</span> <span class="s2">"Chaining: tiap slot menampung list"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/4e67b48a7f79c6067fd4d0270164fa5c71888e47ab6c6f381c9031895bbe7981.png" src="_images/4e67b48a7f79c6067fd4d0270164fa5c71888e47ab6c6f381c9031895bbe7981.png" />
+</div>
+</div>
+<p>Hasilnya <code class="docutils literal notranslate"><span class="pre">[[77,</span> <span class="pre">44,</span> <span class="pre">55],</span> <span class="pre">[],</span> <span class="pre">[],</span> <span class="pre">[],</span> <span class="pre">[26],</span> <span class="pre">[93],</span> <span class="pre">[17],</span> <span class="pre">[],</span> <span class="pre">[],</span> <span class="pre">[31,</span> <span class="pre">20],</span> <span class="pre">[54]]</span></code>, sama dengan slide 9 dan 10. Slot 0 berisi tiga item <code class="docutils literal notranslate"><span class="pre">77,</span> <span class="pre">44,</span> <span class="pre">55</span></code> dan slot 9 berisi <code class="docutils literal notranslate"><span class="pre">31,</span> <span class="pre">20</span></code>.</p>
+<p><strong>Mencari</strong> pada chaining: hitung slot, lalu telusuri list di slot itu.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">search_chain</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+    <span class="n">slot</span> <span class="o">=</span> <span class="n">hash_fn</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">pos</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="n">slot</span><span class="p">]):</span>
+        <span class="k">if</span> <span class="n">v</span> <span class="o">==</span> <span class="n">key</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">slot</span><span class="p">,</span> <span class="n">pos</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="n">slot</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">search_chain</span><span class="p">(</span><span class="n">tabel_chain</span><span class="p">,</span> <span class="mi">55</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">search_chain</span><span class="p">(</span><span class="n">tabel_chain</span><span class="p">,</span> <span class="mi">25</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(0, 3)
+(None, 0)
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Kelebihan chaining:</strong> tabel tidak pernah “penuh”, penghapusan mudah (cukup hapus dari list), dan tidak ada clustering.
+<strong>Kekurangan:</strong> butuh memori tambahan untuk list, dan jika banyak data jatuh pada slot yang sama, list menjadi panjang sehingga pencarian melambat.</p>
+</section>
+<hr class="docutils" />
+<section class="tex2jax_ignore mathjax_ignore" id="perbandingan-ketiga-metode">
+<h1>5. Perbandingan Ketiga Metode<a class="headerlink" href="#perbandingan-ketiga-metode" title="Link to this heading">#</a></h1>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Aspek</p></th>
+<th class="head"><p>Linear Probing</p></th>
+<th class="head"><p>Quadratic Probing</p></th>
+<th class="head"><p>Chaining</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Jenis</p></td>
+<td><p>Open addressing</p></td>
+<td><p>Open addressing</p></td>
+<td><p>Closed addressing</p></td>
+</tr>
+<tr class="row-odd"><td><p>Slot yang dicoba</p></td>
+<td><p>h, h+1, h+2, …</p></td>
+<td><p>h, h+1, h+4, h+9, …</p></td>
+<td><p>satu slot, banyak item</p></td>
+</tr>
+<tr class="row-even"><td><p>Data disimpan</p></td>
+<td><p>di dalam tabel</p></td>
+<td><p>di dalam tabel</p></td>
+<td><p>di list pada tiap slot</p></td>
+</tr>
+<tr class="row-odd"><td><p>Penumpukan</p></td>
+<td><p>primary clustering</p></td>
+<td><p>secondary clustering (lebih ringan)</p></td>
+<td><p>tidak ada</p></td>
+</tr>
+<tr class="row-even"><td><p>Tabel bisa penuh</p></td>
+<td><p>ya</p></td>
+<td><p>ya (bahkan sebelum penuh)</p></td>
+<td><p>tidak</p></td>
+</tr>
+<tr class="row-odd"><td><p>Memori tambahan</p></td>
+<td><p>tidak</p></td>
+<td><p>tidak</p></td>
+<td><p>ya (list)</p></td>
+</tr>
+<tr class="row-even"><td><p>Rata-rata pencarian</p></td>
+<td><p>O(1)</p></td>
+<td><p>O(1)</p></td>
+<td><p>O(1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Terburuk</p></td>
+<td><p>O(n)</p></td>
+<td><p>O(n)</p></td>
+<td><p>O(n)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Hasil akhir ketiga metode untuk data yang sama:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"Slot"</span><span class="p">:</span> <span class="nb">range</span><span class="p">(</span><span class="n">M</span><span class="p">),</span>
+    <span class="s2">"Linear"</span><span class="p">:</span> <span class="n">tabel_linear</span><span class="p">,</span>
+    <span class="s2">"Quadratic"</span><span class="p">:</span> <span class="n">tabel_quad</span><span class="p">,</span>
+    <span class="s2">"Chaining"</span><span class="p">:</span> <span class="n">tabel_chain</span><span class="p">,</span>
+<span class="p">})</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Slot"</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+  <div id="df-2c37e71f-16b3-4b44-b36c-0386058d8fc2" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Slot</th>
+      <th>0</th>
+      <th>1</th>
+      <th>2</th>
+      <th>3</th>
+      <th>4</th>
+      <th>5</th>
+      <th>6</th>
+      <th>7</th>
+      <th>8</th>
+      <th>9</th>
+      <th>10</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Linear</th>
+      <td>77.0</td>
+      <td>44.0</td>
+      <td>55.0</td>
+      <td>20.0</td>
+      <td>26.0</td>
+      <td>93.0</td>
+      <td>17.0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>31.0</td>
+      <td>54.0</td>
+    </tr>
+    <tr>
+      <th>Quadratic</th>
+      <td>77.0</td>
+      <td>44.0</td>
+      <td>20.0</td>
+      <td>55.0</td>
+      <td>26.0</td>
+      <td>93.0</td>
+      <td>17.0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>31.0</td>
+      <td>54.0</td>
+    </tr>
+    <tr>
+      <th>Chaining</th>
+      <td>[77, 44, 55]</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>[26]</td>
+      <td>[93]</td>
+      <td>[17]</td>
+      <td>[]</td>
+      <td>[]</td>
+      <td>[31, 20]</td>
+      <td>[54]</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-2c37e71f-16b3-4b44-b36c-0386058d8fc2')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-2c37e71f-16b3-4b44-b36c-0386058d8fc2 button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-2c37e71f-16b3-4b44-b36c-0386058d8fc2');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+</div></div>
+</div>
+<p><strong>Load factor</strong> (α) = jumlah data / ukuran tabel. Makin besar α, makin sering terjadi collision. Eksperimen ini memasukkan data acak ke tabel berukuran 1009 (bilangan prima) dan menghitung rata-rata jumlah slot yang diperiksa per penyisipan.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">UKURAN</span> <span class="o">=</span> <span class="mi">1009</span>
+<span class="n">loads</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rata_rata_percobaan</span><span class="p">(</span><span class="n">metode</span><span class="p">,</span> <span class="n">load</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">load</span> <span class="o">*</span> <span class="n">UKURAN</span><span class="p">)</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">metode</span> <span class="o">==</span> <span class="s2">"chaining"</span><span class="p">:</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">UKURAN</span><span class="p">)]</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="n">k</span> <span class="o">%</span> <span class="n">UKURAN</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="n">t</span><span class="p">[</span><span class="n">k</span> <span class="o">%</span> <span class="n">UKURAN</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">total</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">UKURAN</span>
+    <span class="n">fn</span> <span class="o">=</span> <span class="n">insert_linear</span> <span class="k">if</span> <span class="n">metode</span> <span class="o">==</span> <span class="s2">"linear"</span> <span class="k">else</span> <span class="n">insert_quadratic</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">fn</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+        <span class="k">except</span> <span class="ne">OverflowError</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">total</span> <span class="o">/</span> <span class="n">n</span>
+
+<span class="n">hasil</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="p">[</span><span class="n">rata_rata_percobaan</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">loads</span><span class="p">]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"quadratic"</span><span class="p">,</span> <span class="s2">"chaining"</span><span class="p">]}</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">hasil</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">loads</span><span class="p">)</span><span class="o">.</span><span class="n">rename_axis</span><span class="p">(</span><span class="s2">"load factor"</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html">
+  <div id="df-170597a5-7100-4c24-924d-79dab7d3601c" class="colab-df-container">
+    <div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>linear</th>
+      <th>quadratic</th>
+      <th>chaining</th>
+    </tr>
+    <tr>
+      <th>load factor</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0.1</th>
+      <td>1.04</td>
+      <td>1.04</td>
+      <td>1.08</td>
+    </tr>
+    <tr>
+      <th>0.2</th>
+      <td>1.12</td>
+      <td>1.12</td>
+      <td>1.09</td>
+    </tr>
+    <tr>
+      <th>0.3</th>
+      <td>1.22</td>
+      <td>1.22</td>
+      <td>1.14</td>
+    </tr>
+    <tr>
+      <th>0.4</th>
+      <td>1.39</td>
+      <td>1.23</td>
+      <td>1.20</td>
+    </tr>
+    <tr>
+      <th>0.5</th>
+      <td>1.44</td>
+      <td>1.49</td>
+      <td>1.26</td>
+    </tr>
+    <tr>
+      <th>0.6</th>
+      <td>1.75</td>
+      <td>1.59</td>
+      <td>1.30</td>
+    </tr>
+    <tr>
+      <th>0.7</th>
+      <td>1.94</td>
+      <td>1.84</td>
+      <td>1.32</td>
+    </tr>
+    <tr>
+      <th>0.8</th>
+      <td>2.58</td>
+      <td>2.04</td>
+      <td>1.42</td>
+    </tr>
+    <tr>
+      <th>0.9</th>
+      <td>5.17</td>
+      <td>2.75</td>
+      <td>1.44</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+    <div class="colab-df-buttons">
+
+  <div class="colab-df-container">
+    <button class="colab-df-convert" onclick="convertToInteractive('df-170597a5-7100-4c24-924d-79dab7d3601c')"
+            title="Convert this dataframe to an interactive table."
+            style="display:none;">
+
+  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960">
+    <path d="M120-120v-720h720v720H120Zm60-500h600v-160H180v160Zm220 220h160v-160H400v160Zm0 220h160v-160H400v160ZM180-400h160v-160H180v160Zm440 0h160v-160H620v160ZM180-180h160v-160H180v160Zm440 0h160v-160H620v160Z"/>
+  </svg>
+    </button>
+
+  <style>
+    .colab-df-container {
+      display:flex;
+      gap: 12px;
+    }
+
+    .colab-df-convert {
+      background-color: #E8F0FE;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      fill: #1967D2;
+      height: 32px;
+      padding: 0 0 0 0;
+      width: 32px;
+    }
+
+    .colab-df-convert:hover {
+      background-color: #E2EBFA;
+      box-shadow: 0px 1px 2px rgba(60, 64, 67, 0.3), 0px 1px 3px 1px rgba(60, 64, 67, 0.15);
+      fill: #174EA6;
+    }
+
+    .colab-df-buttons div {
+      margin-bottom: 4px;
+    }
+
+    [theme=dark] .colab-df-convert {
+      background-color: #3B4455;
+      fill: #D2E3FC;
+    }
+
+    [theme=dark] .colab-df-convert:hover {
+      background-color: #434B5C;
+      box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      filter: drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.3));
+      fill: #FFFFFF;
+    }
+  </style>
+
+    <script>
+      const buttonEl =
+        document.querySelector('#df-170597a5-7100-4c24-924d-79dab7d3601c button.colab-df-convert');
+      buttonEl.style.display =
+        google.colab.kernel.accessAllowed ? 'block' : 'none';
+
+      async function convertToInteractive(key) {
+        const element = document.querySelector('#df-170597a5-7100-4c24-924d-79dab7d3601c');
+        const dataTable =
+          await google.colab.kernel.invokeFunction('convertToInteractive',
+                                                    [key], {});
+        if (!dataTable) return;
+
+        const docLinkHtml = 'Like what you see? Visit the ' +
+          '<a target="_blank" href=https://colab.research.google.com/notebooks/data_table.ipynb>data table notebook</a>'
+          + ' to learn more about interactive tables.';
+        element.innerHTML = '';
+        dataTable['output_type'] = 'display_data';
+        await google.colab.output.renderOutput(dataTable, element);
+        const docLink = document.createElement('div');
+        docLink.innerHTML = docLinkHtml;
+        element.appendChild(docLink);
+      }
+    </script>
+  </div>
+
+
+    </div>
+  </div>
+</div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">nama</span><span class="p">,</span> <span class="n">nilai</span> <span class="ow">in</span> <span class="n">hasil</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">xs</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">loads</span><span class="p">,</span> <span class="n">nilai</span><span class="p">)</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">ys</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">nilai</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">nama</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Load factor (data / ukuran tabel)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Rata-rata slot diperiksa per penyisipan"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Biaya penyisipan makin mahal saat tabel penuh"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/f73bf1ea0d01fc86017e4f3d1482fc46d9821126e7b6270cce0338a240f02df6.png" src="_images/f73bf1ea0d01fc86017e4f3d1482fc46d9821126e7b6270cce0338a240f02df6.png" />
+</div>
+</div>
+<p>Terlihat linear probing melonjak paling tajam ketika tabel hampir penuh (akibat primary clustering), quadratic lebih landai, dan chaining tumbuh paling lambat. Pada percobaan ini quadratic probing belum gagal, tetapi secara teori hanya dijamin menemukan slot kosong selama load factor di bawah 0,5 (dengan ukuran tabel prima), seperti catatan sebelumnya.</p>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Hashing</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#konsep-hashing">1. Konsep Hashing</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#apa-itu-hashing">1.1 Apa itu hashing?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#istilah-penting">1.2 Istilah penting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fungsi-hash-metode-pembagian">1.3 Fungsi hash (metode pembagian)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menyisipkan-tanpa-tabrakan">1.4 Menyisipkan tanpa tabrakan</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#collision-tabrakan">2. Collision (Tabrakan)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#open-addressing">3. Open Addressing</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-probing">3.1 Linear Probing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quadratic-probing">3.2 Quadratic Probing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mencari-data-pada-open-addressing">3.3 Mencari data pada open addressing</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#closed-address-chaining">4. Closed Address: Chaining</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#perbandingan-ketiga-metode">5. Perbandingan Ketiga Metode</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

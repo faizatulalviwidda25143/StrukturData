@@ -1,0 +1,92 @@
+Traceback (most recent call last):
+  File "/usr/local/python/3.14.2/lib/python3.14/site-packages/jupyter_cache/executors/utils.py", line 58, in single_nb_execution
+    executenb(
+    ~~~~~~~~~^
+        nb,
+        ^^^
+    ...<4 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/home/codespace/.local/lib/python3.14/site-packages/nbclient/client.py", line 1323, in execute
+    return NotebookClient(nb=nb, resources=resources, km=km, **kwargs).execute()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/codespace/.local/lib/python3.14/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/python/3.14.2/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/codespace/.local/lib/python3.14/site-packages/nbclient/client.py", line 709, in async_execute
+    await self.async_execute_cell(
+        cell, index, execution_count=self.code_cells_executed + 1
+    )
+  File "/home/codespace/.local/lib/python3.14/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/home/codespace/.local/lib/python3.14/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+#@title Persiapan: fungsi penggambar graph (jalankan sekali) {display-mode: "form"}
+import matplotlib.pyplot as plt
+
+TEAL, AMBER, GRAY, DARK = '#0f8085', '#f0b445', '#8a9bab', '#1f2937'
+
+def draw_graph(ax, pos, edges, directed=False, weights=None, hl=(), path=None, title=None, fs=11, ns=650):
+    # pos: {simpul: (x, y)} ; edges: [(u, v), ...] ; weights: {(u, v): bobot}
+    # hl: simpul berwarna kuning ; path: urutan simpul yang disorot (sisi tebal berwarna teal)
+    pe = set()
+    if path:
+        for u, v in zip(path, path[1:]):
+            pe.add((u, v))
+            if not directed: pe.add((v, u))
+    for u, v in edges:
+        (x1, y1), (x2, y2) = pos[u], pos[v]
+        on = (u, v) in pe
+        col, lw = (TEAL, 3.8) if on else (GRAY, 2.2)
+        if directed:
+            ax.annotate('', xy=(x2, y2), xytext=(x1, y1), zorder=1,
+                        arrowprops=dict(arrowstyle='-|>', color=col, lw=lw, shrinkA=14, shrinkB=14, mutation_scale=16))
+        else:
+            ax.plot([x1, x2], [y1, y2], color=col, lw=lw, zorder=1, solid_capstyle='round')
+        if weights:
+            w = weights.get((u, v), weights.get((v, u)))
+            ax.text((x1 + x2) / 2, (y1 + y2) / 2, str(w), ha='center', va='center', fontsize=fs - 1, fontweight='bold',
+                    color=DARK, zorder=2, bbox=dict(boxstyle='square,pad=0.25', fc='white', ec='#cbd5e1'))
+    for n, (x, y) in pos.items():
+        ax.scatter([x], [y], s=ns, color=AMBER if n in hl else TEAL, zorder=3)
+        ax.text(x, y, n, ha='center', va='center', fontsize=fs, fontweight='bold',
+                color=DARK if n in hl else 'white', zorder=4)
+    xs, ys = [p[0] for p in pos.values()], [p[1] for p in pos.values()]
+    ax.set_xlim(min(xs) - 0.45, max(xs) + 0.45); ax.set_ylim(min(ys) - 0.45, max(ys) + 0.45)
+    ax.set_aspect('equal'); ax.axis('off')
+    if title: ax.set_title(title, fontsize=fs - 1, color=DARK)
+
+def edges_of(g):
+    # daftar sisi unik dari dictionary tetangga (graph tidak berarah)
+    seen, out = set(), []
+    for u in g:
+        for v in g[u]:
+            if (v, u) not in seen:
+                seen.add((u, v)); out.append((u, v))
+    return out
+
+# posisi simpul yang dipakai berulang
+SQ  = {'a': (0, 1), 'd': (1.6, 1), 'b': (0, 0), 'c': (1.6, 0)}       # persegi
+TRI = {'a': (0, 1), 'b': (0, 0), 'd': (1.2, 0.5), 'c': (2.4, 0.5)}   # segitiga + ekor
+print('Siap.')
+------------------
+
+
+[31m---------------------------------------------------------------------------[39m
+[31mModuleNotFoundError[39m                       Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[1][39m[32m, line 2[39m
+[32m      1[39m [38;5;66;03m#@title Persiapan: fungsi penggambar graph (jalankan sekali) {display-mode: "form"}[39;00m
+[32m----> [39m[32m2[39m [38;5;28;01mimport[39;00m matplotlib.pyplot [38;5;28;01mas[39;00m plt
+[32m      3[39m 
+[32m      4[39m TEAL, AMBER, GRAY, DARK = [33m'#0f8085'[39m, [33m'#f0b445'[39m, [33m'#8a9bab'[39m, [33m'#1f2937'[39m
+[32m      5[39m 
+
+[31mModuleNotFoundError[39m: No module named 'matplotlib'
+
